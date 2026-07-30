@@ -1,0 +1,38 @@
+{
+  "runId": "2026-06-19T15-07-20-298Z-remask-remask_recovery",
+  "suiteName": "remask-required-benchmark-v1",
+  "architectureName": "remask_recovery",
+  "engineName": "remask-recovery-engine",
+  "modelName": "controlled-remask",
+  "modelVersion": "0.1.0",
+  "seed": 0,
+  "maxAttempts": 2,
+  "ablation": {
+    "maskPolicyEnabled": true,
+    "verifierEnabled": true,
+    "syntheticContextEnabled": false,
+    "refinementMaxAttempts": 2
+  },
+  "maskPolicyVersion": "role-mask-v1",
+  "gitCommit": "496730bf45ed0db57bac280bbd27a72c9115a8d9",
+  "hardware": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "cpuCount": 10,
+    "totalMemoryMb": 16384
+  },
+  "createdAt": "2026-06-19T15:07:20.298Z",
+  "caseCount": 5,
+  "reportPaths": {
+    "jsonPath": "reports/2026-06-19T15-07-20-298Z-remask-remask_recovery.json",
+    "markdownPath": "reports/2026-06-19T15-07-20-298Z-remask-remask_recovery.md",
+    "manifestPath": "reports/2026-06-19T15-07-20-298Z-remask-remask_recovery.manifest.json"
+  },
+  "summary": {
+    "taskSuccessRate": 0,
+    "scopeDriftRate": 0,
+    "sensitiveLeakageRate": 0,
+    "evidenceCoverage": 1,
+    "traceCompletenessRate": 1
+  }
+}

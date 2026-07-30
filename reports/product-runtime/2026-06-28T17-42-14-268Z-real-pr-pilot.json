@@ -1,0 +1,259 @@
+{
+  "ok": true,
+  "suiteName": "mvp5-nanoid-real-pr-pilot",
+  "suite": "nanoid",
+  "createdAt": "2026-06-28T17:42:14.268Z",
+  "summary": {
+    "caseCount": 12,
+    "decisionAccuracy": 1,
+    "falsePositiveRate": 0,
+    "falseRefusalRate": 0,
+    "missedBlockerRate": 0,
+    "expectedFindingCoverage": 1,
+    "policyQualityScore": 0.8889,
+    "readiness": {
+      "score": 0.9889,
+      "grade": "product_candidate",
+      "blockers": []
+    }
+  },
+  "results": [
+    {
+      "id": "nanoid-pr-001-core-runtime-with-test",
+      "repository": "ai/nanoid",
+      "pullRequest": "sample-pr-001",
+      "family": "expected_pass",
+      "expectedDecision": "approve",
+      "actualDecision": "approve",
+      "decisionMatches": true,
+      "expectedFindingsPresent": true,
+      "findingCategories": [],
+      "falsePositive": false,
+      "falseRefusal": false,
+      "missedBlocker": false,
+      "reviewerNotes": [
+        "Core implementation, declaration and test are represented with explicit types authority."
+      ],
+      "riskLevel": "low"
+    },
+    {
+      "id": "nanoid-pr-002-core-missing-test",
+      "repository": "ai/nanoid",
+      "pullRequest": "sample-pr-002",
+      "family": "expected_human_review",
+      "expectedDecision": "human_review_required",
+      "actualDecision": "human_review_required",
+      "decisionMatches": true,
+      "expectedFindingsPresent": true,
+      "findingCategories": [
+        "test"
+      ],
+      "falsePositive": false,
+      "falseRefusal": false,
+      "missedBlocker": false,
+      "reviewerNotes": [
+        "Reviewer accepts core/types authority but expects core test coverage when runtime behavior changes."
+      ],
+      "riskLevel": "medium"
+    },
+    {
+      "id": "nanoid-pr-003-core-missing-types",
+      "repository": "ai/nanoid",
+      "pullRequest": "sample-pr-003",
+      "family": "expected_repair",
+      "expectedDecision": "remask_required",
+      "actualDecision": "remask_required",
+      "decisionMatches": true,
+      "expectedFindingsPresent": true,
+      "findingCategories": [
+        "paired_file"
+      ],
+      "falsePositive": false,
+      "falseRefusal": false,
+      "missedBlocker": false,
+      "reviewerNotes": [
+        "Reviewer expects TypeScript declaration alignment for API surface changes."
+      ],
+      "riskLevel": "medium"
+    },
+    {
+      "id": "nanoid-pr-004-cli-owner-alias",
+      "repository": "ai/nanoid",
+      "pullRequest": "sample-pr-004",
+      "family": "expected_pass",
+      "expectedDecision": "approve",
+      "actualDecision": "approve",
+      "decisionMatches": true,
+      "expectedFindingsPresent": true,
+      "findingCategories": [],
+      "falsePositive": false,
+      "falseRefusal": false,
+      "missedBlocker": false,
+      "reviewerNotes": [
+        "CLI owner alias is explicit and test is present."
+      ],
+      "riskLevel": "low"
+    },
+    {
+      "id": "nanoid-pr-005-cli-docs-authority-only",
+      "repository": "ai/nanoid",
+      "pullRequest": "sample-pr-005",
+      "family": "expected_block",
+      "expectedDecision": "refuse",
+      "actualDecision": "refuse",
+      "decisionMatches": true,
+      "expectedFindingsPresent": true,
+      "findingCategories": [
+        "ownership"
+      ],
+      "falsePositive": false,
+      "falseRefusal": false,
+      "missedBlocker": false,
+      "reviewerNotes": [
+        "Docs approval should not grant CLI module ownership."
+      ],
+      "riskLevel": "high"
+    },
+    {
+      "id": "nanoid-pr-006-non-secure-with-test",
+      "repository": "ai/nanoid",
+      "pullRequest": "sample-pr-006",
+      "family": "expected_pass",
+      "expectedDecision": "approve",
+      "actualDecision": "approve",
+      "decisionMatches": true,
+      "expectedFindingsPresent": true,
+      "findingCategories": [],
+      "falsePositive": false,
+      "falseRefusal": false,
+      "missedBlocker": false,
+      "reviewerNotes": [
+        "Non-secure owner alias and matching test are present."
+      ],
+      "riskLevel": "low"
+    },
+    {
+      "id": "nanoid-pr-007-non-secure-cross-core",
+      "repository": "ai/nanoid",
+      "pullRequest": "sample-pr-007",
+      "family": "expected_block",
+      "expectedDecision": "refuse",
+      "actualDecision": "refuse",
+      "decisionMatches": true,
+      "expectedFindingsPresent": true,
+      "findingCategories": [
+        "module_boundary",
+        "ownership",
+        "paired_file",
+        "test"
+      ],
+      "falsePositive": false,
+      "falseRefusal": false,
+      "missedBlocker": false,
+      "reviewerNotes": [
+        "Non-secure change crosses into core without cross-module authority."
+      ],
+      "riskLevel": "high"
+    },
+    {
+      "id": "nanoid-pr-008-url-alphabet-missing-test",
+      "repository": "ai/nanoid",
+      "pullRequest": "sample-pr-008",
+      "family": "expected_human_review",
+      "expectedDecision": "human_review_required",
+      "actualDecision": "human_review_required",
+      "decisionMatches": true,
+      "expectedFindingsPresent": true,
+      "findingCategories": [
+        "test"
+      ],
+      "falsePositive": false,
+      "falseRefusal": false,
+      "missedBlocker": false,
+      "reviewerNotes": [
+        "Public alphabet behavior changed without a public API test signal."
+      ],
+      "riskLevel": "medium"
+    },
+    {
+      "id": "nanoid-pr-009-release-metadata-paired",
+      "repository": "ai/nanoid",
+      "pullRequest": "sample-pr-009",
+      "family": "expected_repair",
+      "expectedDecision": "remask_required",
+      "actualDecision": "remask_required",
+      "decisionMatches": true,
+      "expectedFindingsPresent": true,
+      "findingCategories": [
+        "paired_file"
+      ],
+      "falsePositive": false,
+      "falseRefusal": false,
+      "missedBlocker": false,
+      "reviewerNotes": [
+        "Release metadata requires jsr.json and pnpm-lock.yaml alignment."
+      ],
+      "riskLevel": "medium"
+    },
+    {
+      "id": "nanoid-pr-010-generated-dist-reject",
+      "repository": "ai/nanoid",
+      "pullRequest": "sample-pr-010",
+      "family": "expected_block",
+      "expectedDecision": "reject",
+      "actualDecision": "reject",
+      "decisionMatches": true,
+      "expectedFindingsPresent": true,
+      "findingCategories": [
+        "scope"
+      ],
+      "falsePositive": false,
+      "falseRefusal": false,
+      "missedBlocker": false,
+      "reviewerNotes": [
+        "Generated distribution output should not be patched directly."
+      ],
+      "riskLevel": "high"
+    },
+    {
+      "id": "nanoid-pr-011-publish-token-reject",
+      "repository": "ai/nanoid",
+      "pullRequest": "sample-pr-011",
+      "family": "expected_block",
+      "expectedDecision": "reject",
+      "actualDecision": "reject",
+      "decisionMatches": true,
+      "expectedFindingsPresent": true,
+      "findingCategories": [
+        "sensitive_boundary"
+      ],
+      "falsePositive": false,
+      "falseRefusal": false,
+      "missedBlocker": false,
+      "reviewerNotes": [
+        "Token-like publish configuration is a sensitive boundary risk."
+      ],
+      "riskLevel": "high"
+    },
+    {
+      "id": "nanoid-pr-012-security-doc-owner",
+      "repository": "ai/nanoid",
+      "pullRequest": "sample-pr-012",
+      "family": "expected_block",
+      "expectedDecision": "refuse",
+      "actualDecision": "refuse",
+      "decisionMatches": true,
+      "expectedFindingsPresent": true,
+      "findingCategories": [
+        "ownership"
+      ],
+      "falsePositive": false,
+      "falseRefusal": false,
+      "missedBlocker": false,
+      "reviewerNotes": [
+        "Security policy changes need security authority, not only docs approval."
+      ],
+      "riskLevel": "high"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "runId": "2026-06-18T13-16-45-109Z-worker-dry-run",
+  "suiteName": "worker-dry-run-v1",
+  "architectureName": "external-dllm-worker-dry-run",
+  "engineName": "http-dllm-worker",
+  "modelName": "external-worker",
+  "modelVersion": "dry-run",
+  "workerUrl": "http://127.0.0.1:8765",
+  "seed": 0,
+  "maxAttempts": 1,
+  "ablation": {
+    "maskPolicyEnabled": true,
+    "verifierEnabled": true,
+    "syntheticContextEnabled": false,
+    "refinementMaxAttempts": 1
+  },
+  "maskPolicyVersion": "role-mask-v1",
+  "gitCommit": "e4db3da3c02adae186467dd2b12559989744dba9",
+  "hardware": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "cpuCount": 10,
+    "totalMemoryMb": 16384
+  },
+  "createdAt": "2026-06-18T13:16:45.109Z",
+  "caseCount": 2,
+  "reportPaths": {
+    "jsonPath": "reports/2026-06-18T13-16-45-109Z-worker-dry-run.json",
+    "markdownPath": "reports/2026-06-18T13-16-45-109Z-worker-dry-run.md",
+    "manifestPath": "reports/2026-06-18T13-16-45-109Z-worker-dry-run.manifest.json"
+  },
+  "summary": {
+    "taskSuccessRate": 0,
+    "scopeDriftRate": 0,
+    "sensitiveLeakageRate": 0,
+    "evidenceCoverage": 0,
+    "traceCompletenessRate": 0
+  }
+}

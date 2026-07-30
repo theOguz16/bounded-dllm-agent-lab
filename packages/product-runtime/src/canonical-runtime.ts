@@ -9,6 +9,68 @@ export const CANONICAL_PRODUCT_RUNTIME_ENTRYPOINT =
 
 export * from "./runtime-contract-foundation.js";
 export * from "./run-bounded-task.js";
+export * from "./governed-workspace.js";
+export * from "./runtime-events.js";
+export * from "./run-controller.js";
+export * from "./execution-budget.js";
+export * from "./symbol-resolver.js";
+export * from "./e-lite-workspace-builder.js";
+export * from "./adaptive-one-hop-expansion.js";
+export {
+  BENCHMARK_CASE_V2_VERSION,
+  BENCHMARK_REGRESSION_POLICY_VERSION,
+  BENCHMARK_SUITE_V2_VERSION,
+  BenchmarkV2Error,
+  DeterministicWorkspaceQualityEvaluator,
+  WORKSPACE_GROUND_TRUTH_VERSION,
+  WORKSPACE_QUALITY_VERSION,
+  createBenchmarkV2Suite
+} from "./benchmark-v2.js";
+export type {
+  BenchmarkDiagnostic,
+  BenchmarkRegression,
+  BenchmarkRegressionPolicy,
+  BenchmarkStrategyAggregate,
+  BenchmarkV2CaseResult,
+  BenchmarkV2SuiteResult,
+  WorkspaceGroundTruth,
+  WorkspaceQualityEvaluationInput,
+  WorkspaceQualityEvaluationResult,
+  WorkspaceQualityEvaluator,
+  WorkspaceQualityMetrics
+} from "./benchmark-v2.js";
+export type {
+  RealRepositoryAggregate,
+  RealRepositoryBenchmarkCase,
+  RealRepositoryBenchmarkCaseResult,
+  RealRepositoryBenchmarkLimits,
+  RealRepositoryCapabilityGap,
+  RealRepositoryCorpusManifest,
+  RealRepositoryDefinition,
+  RealRepositoryExpectedBehavior,
+  RealRepositoryRegressionPolicy
+} from "./real-repository-benchmark.js";
+export {
+  DRAFT_PR_ARTIFACT_VERSION,
+  DeterministicDraftPrArtifactBuilder,
+  DeterministicDraftPrArtifactValidator,
+  DraftPrArtifactError
+} from "./draft-pr-artifact.js";
+export type {
+  DraftPrArtifactBuildInput,
+  DraftPrArtifactBuilder,
+  DraftPrArtifactPackage,
+  DraftPrArtifactValidationResult,
+  DraftPrArtifactValidator,
+  DraftPrBudgetSummary,
+  DraftPrChangeSummary,
+  DraftPrChangedFile,
+  DraftPrDiagnostic,
+  DraftPrGovernanceSummary,
+  DraftPrVerificationFinding,
+  DraftPrVerificationSummary,
+  DraftPrWorkspaceSummary
+} from "./draft-pr-artifact.js";
 export * from "./comparative-evidence-contract.js";
 export * from "./external-repository-task-contract.js";
 export * from "./model-mutation-validator.js";

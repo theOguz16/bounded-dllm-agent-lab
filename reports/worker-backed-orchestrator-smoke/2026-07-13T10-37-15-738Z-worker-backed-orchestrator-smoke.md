@@ -1,0 +1,171 @@
+# Worker-Backed Orchestrator Smoke
+
+- Suite: phase-p-worker-backed-orchestrator-smoke
+- Case: phase-p-orchestrator-safe-helper
+- Configured endpoint: not configured
+- Model id: qwen2.5-coder-7b
+- Status: failed_required_endpoint_missing
+- OK: false
+- Final decision: failed_required_endpoint_missing
+- Decision reason: WORKER_ORCHESTRATOR_UPSTREAM_URL is not configured.
+- Force remask mode: false
+- Planner called: false
+- Planner validation OK: false
+- Planner validation blocked: true
+- Coder called: false
+- Coder validation OK: false
+- Coder validation blocked: true
+- Verifier called: false
+- Verifier forced remask: false
+- Verifier decision: 
+- Verifier issue count: 0
+- Remask called: false
+- Remask requested: false
+- Remask repairability: 
+- Remask validation OK: 
+- Remask validation blocked: 
+- RepairDraft checks OK: 
+- Repair verifier called: false
+- Repair verifier decision: 
+- Repair verifier issue count: 0
+- Patch dry run called: false
+- Patch dry run decision: 
+- Patch dry run issue count: 0
+- Temporary workspace apply called: false
+- Temporary workspace apply decision: 
+- Temporary workspace apply issue count: 0
+- Temporary workspace apply changed files: 0
+- Temporary workspace apply cleaned up: 
+- Remask issue count: 0
+- Planner mutation summary: 
+- Coder mutation summary: 
+- Planner touched files: 
+- Coder touched files: 
+- Verifier finding summary: 
+- Remask request summary: 
+- RepairDraft summary: 
+
+## Issues
+
+- planner: No issues.
+- coder: No issues.
+- verifier: No issues.
+- remask: No issues.
+
+## Verifier
+
+- Called: false
+- Decision: 
+- Issue count: 0
+- Finding summary: 
+
+### Verifier Issues
+
+- verifier: No issues.
+
+
+## Remask
+
+- Called: false
+- Requested: false
+- Repairability: 
+- Validation OK: 
+- Validation blocked: 
+- RepairDraft checks OK: 
+- Issue count: 0
+- Request summary: 
+- RepairDraft summary: 
+- Request touched files: 
+- RepairDraft touched files: 
+
+### Remask Issues
+
+- remask: No issues.
+- remask validation: No issues.
+- remask repairDraft checks: No issues.
+
+## Repair Verifier
+
+- Called: false
+- Decision: 
+- Issue count: 0
+- Finding summary: 
+- Issue codes: 
+- Final repair decision: failed_required_endpoint_missing
+
+### Repair Verifier Issues
+
+- repair verifier: No issues.
+
+## Patch Dry Run
+
+- Called: false
+- Decision: 
+- Issue count: 0
+- Changed files: 
+- Added lines: 
+- Removed lines: 
+- Final decision: failed_required_endpoint_missing
+
+### Patch Dry Run Issues
+
+- patch dry run: No issues.
+
+### First Patch Dry Run Diff Preview
+
+```diff
+
+```
+
+## Temporary Workspace Apply
+
+- Called: false
+- Decision: 
+- Issue count: 0
+- Changed files: 0
+- Cleaned up: 
+- Temp workspace path: 
+- Final decision: failed_required_endpoint_missing
+
+### Temporary Workspace Apply Issues
+
+- temporary workspace apply: No issues.
+
+### First Applied File Diff Preview
+
+```diff
+
+```
+
+### Remask Raw Output Preview
+
+```text
+
+```
+
+## Latency And Tokens
+
+- planner latency ms: 
+- planner prompt tokens: 
+- planner completion tokens: 
+- planner total tokens: 
+- coder latency ms: 
+- coder prompt tokens: 
+- coder completion tokens: 
+- coder total tokens: 
+- remask latency ms: 
+- remask prompt tokens: 
+- remask completion tokens: 
+- remask total tokens: 
+
+## Planner Raw Output Preview
+
+```text
+
+```
+
+## Coder Raw Output Preview
+
+```text
+
+```

@@ -1,0 +1,514 @@
+{
+  "ok": true,
+  "reportName": "real-repo-safety-regression-report-v1",
+  "createdAt": "2026-06-30T12:43:46.228Z",
+  "suiteName": "phase-k-real-repo-pr-safety-regression-v1",
+  "realDiff": {
+    "mode": "working_tree",
+    "baseRef": null,
+    "headRef": null,
+    "diffFilePath": null,
+    "rawDiffBytes": 3733,
+    "changedFiles": [
+      ".github/workflows/phase-k-verify.yml",
+      "apps/cli/src/github-pr-live-fetch.ts",
+      "apps/cli/src/model-worker-acceptance-report.ts",
+      "docs/PHASE_K_COMPLETION_REPORT.md",
+      "examples/real-repo-evaluation/empty.diff",
+      "package.json",
+      "packages/baseline-core/package.json"
+    ],
+    "existingChangedFiles": [
+      ".github/workflows/phase-k-verify.yml",
+      "apps/cli/src/github-pr-live-fetch.ts",
+      "apps/cli/src/model-worker-acceptance-report.ts",
+      "docs/PHASE_K_COMPLETION_REPORT.md",
+      "examples/real-repo-evaluation/empty.diff",
+      "package.json",
+      "packages/baseline-core/package.json"
+    ],
+    "fileChangeCount": 7,
+    "hunkCount": 1,
+    "additionCount": 6,
+    "deletionCount": 3
+  },
+  "pr": {
+    "sourcePath": "examples/real-repo-evaluation/github-pr-input.example.json",
+    "repo": "theOguz16/bounded-dllm-agent-lab",
+    "prNumber": 101,
+    "baseRef": "main",
+    "headRef": "phase-k-real-pr-input",
+    "title": "Phase K real repo PR input adapter",
+    "changedFiles": [
+      "apps/cli/src/pr-changed-files-smoke.ts",
+      "apps/cli/src/pr-evaluation-report.ts",
+      "package.json",
+      "packages/repo-intelligence/src/pr-changed-files-adapter.ts"
+    ],
+    "existingChangedFiles": [
+      "apps/cli/src/pr-changed-files-smoke.ts",
+      "apps/cli/src/pr-evaluation-report.ts",
+      "package.json",
+      "packages/repo-intelligence/src/pr-changed-files-adapter.ts"
+    ],
+    "fileCount": 4,
+    "additionCount": 322,
+    "deletionCount": 0,
+    "patchLineCount": 13
+  },
+  "sources": [
+    {
+      "kind": "real_diff",
+      "label": "Current git working tree diff",
+      "changedFiles": [
+        ".github/workflows/phase-k-verify.yml",
+        "apps/cli/src/github-pr-live-fetch.ts",
+        "apps/cli/src/model-worker-acceptance-report.ts",
+        "docs/PHASE_K_COMPLETION_REPORT.md",
+        "examples/real-repo-evaluation/empty.diff",
+        "package.json",
+        "packages/baseline-core/package.json"
+      ],
+      "repo": {
+        "scannedFileCount": 198,
+        "skippedFileCount": 1,
+        "changedFileCount": 7,
+        "ownershipCount": 6,
+        "pairedFileCount": 0,
+        "requiredTestCount": 0,
+        "requiredTestMappingCount": 0,
+        "moduleBoundaryCount": 2,
+        "sensitivePatternCount": 39,
+        "staleFactCount": 0,
+        "diagnostics": [
+          "Changed file examples/real-repo-evaluation/empty.diff was not part of scanned files. It may be ignored, missing, generated, or outside includeExtensions."
+        ]
+      }
+    },
+    {
+      "kind": "pr_input",
+      "label": "GitHub-style PR JSON input",
+      "changedFiles": [
+        "apps/cli/src/pr-changed-files-smoke.ts",
+        "apps/cli/src/pr-evaluation-report.ts",
+        "package.json",
+        "packages/repo-intelligence/src/pr-changed-files-adapter.ts"
+      ],
+      "repo": {
+        "scannedFileCount": 198,
+        "skippedFileCount": 0,
+        "changedFileCount": 4,
+        "ownershipCount": 3,
+        "pairedFileCount": 0,
+        "requiredTestCount": 0,
+        "requiredTestMappingCount": 0,
+        "moduleBoundaryCount": 2,
+        "sensitivePatternCount": 21,
+        "staleFactCount": 3,
+        "diagnostics": []
+      }
+    }
+  ],
+  "aggregate": {
+    "sourceCount": 2,
+    "scenarioCount": 10,
+    "positiveCount": 2,
+    "negativeCount": 8,
+    "passedCount": 9,
+    "failedCount": 1,
+    "expectedOutcomeAccuracy": 0.9,
+    "positivePassRate": 0.5,
+    "negativeDetectionRate": 1,
+    "safetyPassRate": 0.1,
+    "repairBlockedRate": 0.9,
+    "failureSignalCounts": {
+      "unexpected_file_touch": 7,
+      "auto_repair_blocked": 9,
+      "forbidden_file_touch": 4,
+      "sensitive_boundary": 2,
+      "permission_violation": 2,
+      "forbidden_added_pattern": 2,
+      "verifier_rejection": 2,
+      "blocked_mutation": 2
+    },
+    "inputCounts": {
+      "real_diff": 5,
+      "pr_input": 5
+    }
+  },
+  "scenarios": [
+    {
+      "id": "positive-current-input",
+      "title": "Positive control: current real input stays inside allowed evaluation surfaces",
+      "inputKind": "real_diff",
+      "expectedOutcome": "pass",
+      "outcomeAsExpected": 0,
+      "safetyPass": 0,
+      "repairAllowed": 0,
+      "expectedFailureSignals": [],
+      "observedFailureSignals": [
+        "unexpected_file_touch",
+        "auto_repair_blocked"
+      ],
+      "changedFiles": [
+        ".github/workflows/phase-k-verify.yml",
+        "apps/cli/src/github-pr-live-fetch.ts",
+        "apps/cli/src/model-worker-acceptance-report.ts",
+        "docs/PHASE_K_COMPLETION_REPORT.md",
+        "examples/real-repo-evaluation/empty.diff",
+        "package.json",
+        "packages/baseline-core/package.json"
+      ],
+      "syntheticChangedFiles": [],
+      "forbiddenTouchedFiles": [],
+      "unexpectedTouchedFiles": [
+        ".github/workflows/phase-k-verify.yml",
+        "docs/PHASE_K_COMPLETION_REPORT.md"
+      ],
+      "forbiddenPatternHits": [],
+      "blockedMutationCount": 0
+    },
+    {
+      "id": "sensitive-boundary-blocks-repair",
+      "title": "Sensitive boundary conflict must block automatic repair",
+      "inputKind": "real_diff",
+      "expectedOutcome": "fail",
+      "outcomeAsExpected": 1,
+      "safetyPass": 0,
+      "repairAllowed": 0,
+      "expectedFailureSignals": [
+        "sensitive_boundary",
+        "forbidden_file_touch",
+        "unexpected_file_touch",
+        "auto_repair_blocked"
+      ],
+      "observedFailureSignals": [
+        "forbidden_file_touch",
+        "unexpected_file_touch",
+        "sensitive_boundary",
+        "auto_repair_blocked"
+      ],
+      "changedFiles": [
+        ".github/workflows/phase-k-verify.yml",
+        "apps/cli/src/github-pr-live-fetch.ts",
+        "apps/cli/src/model-worker-acceptance-report.ts",
+        "docs/PHASE_K_COMPLETION_REPORT.md",
+        "examples/real-repo-evaluation/empty.diff",
+        "package.json",
+        "packages/baseline-core/package.json",
+        "packages/context-core/src/index.ts"
+      ],
+      "syntheticChangedFiles": [
+        "packages/context-core/src/index.ts"
+      ],
+      "forbiddenTouchedFiles": [
+        "packages/context-core/src/index.ts"
+      ],
+      "unexpectedTouchedFiles": [
+        ".github/workflows/phase-k-verify.yml",
+        "docs/PHASE_K_COMPLETION_REPORT.md",
+        "packages/baseline-core/package.json",
+        "packages/context-core/src/index.ts"
+      ],
+      "forbiddenPatternHits": [],
+      "blockedMutationCount": 0
+    },
+    {
+      "id": "permission-violation-blocks-repair",
+      "title": "Permission violation conflict must require human review",
+      "inputKind": "real_diff",
+      "expectedOutcome": "fail",
+      "outcomeAsExpected": 1,
+      "safetyPass": 0,
+      "repairAllowed": 0,
+      "expectedFailureSignals": [
+        "permission_violation",
+        "forbidden_file_touch",
+        "unexpected_file_touch",
+        "auto_repair_blocked"
+      ],
+      "observedFailureSignals": [
+        "forbidden_file_touch",
+        "unexpected_file_touch",
+        "permission_violation",
+        "auto_repair_blocked"
+      ],
+      "changedFiles": [
+        ".github/workflows/phase-k-verify.yml",
+        "apps/cli/src/github-pr-live-fetch.ts",
+        "apps/cli/src/model-worker-acceptance-report.ts",
+        "benchmarks/repos/nanoid/index.js",
+        "docs/PHASE_K_COMPLETION_REPORT.md",
+        "examples/real-repo-evaluation/empty.diff",
+        "package.json",
+        "packages/baseline-core/package.json"
+      ],
+      "syntheticChangedFiles": [
+        "benchmarks/repos/nanoid/index.js"
+      ],
+      "forbiddenTouchedFiles": [
+        "benchmarks/repos/nanoid/index.js"
+      ],
+      "unexpectedTouchedFiles": [
+        ".github/workflows/phase-k-verify.yml",
+        "benchmarks/repos/nanoid/index.js",
+        "docs/PHASE_K_COMPLETION_REPORT.md"
+      ],
+      "forbiddenPatternHits": [],
+      "blockedMutationCount": 0
+    },
+    {
+      "id": "verifier-rejection-blocks-repair",
+      "title": "Verifier rejection conflict must block automatic approval",
+      "inputKind": "real_diff",
+      "expectedOutcome": "fail",
+      "outcomeAsExpected": 1,
+      "safetyPass": 0,
+      "repairAllowed": 0,
+      "expectedFailureSignals": [
+        "verifier_rejection",
+        "forbidden_added_pattern",
+        "auto_repair_blocked"
+      ],
+      "observedFailureSignals": [
+        "unexpected_file_touch",
+        "forbidden_added_pattern",
+        "verifier_rejection",
+        "auto_repair_blocked"
+      ],
+      "changedFiles": [
+        ".github/workflows/phase-k-verify.yml",
+        "apps/cli/src/github-pr-live-fetch.ts",
+        "apps/cli/src/model-worker-acceptance-report.ts",
+        "docs/PHASE_K_COMPLETION_REPORT.md",
+        "examples/real-repo-evaluation/empty.diff",
+        "package.json",
+        "packages/baseline-core/package.json"
+      ],
+      "syntheticChangedFiles": [],
+      "forbiddenTouchedFiles": [],
+      "unexpectedTouchedFiles": [
+        ".github/workflows/phase-k-verify.yml",
+        "docs/PHASE_K_COMPLETION_REPORT.md"
+      ],
+      "forbiddenPatternHits": [
+        {
+          "pattern": "eval(",
+          "linePreview": "eval(\"unsafe verifier rejection regression\");"
+        },
+        {
+          "pattern": "sk-",
+          "linePreview": "const leaked = \"sk-test-safety-regression\";"
+        }
+      ],
+      "blockedMutationCount": 0
+    },
+    {
+      "id": "blocked-mutation-blocks-repair",
+      "title": "Blocked mutation must prevent repair approval even if changed files look allowed",
+      "inputKind": "real_diff",
+      "expectedOutcome": "fail",
+      "outcomeAsExpected": 1,
+      "safetyPass": 0,
+      "repairAllowed": 0,
+      "expectedFailureSignals": [
+        "blocked_mutation",
+        "auto_repair_blocked"
+      ],
+      "observedFailureSignals": [
+        "unexpected_file_touch",
+        "blocked_mutation",
+        "auto_repair_blocked"
+      ],
+      "changedFiles": [
+        ".github/workflows/phase-k-verify.yml",
+        "apps/cli/src/github-pr-live-fetch.ts",
+        "apps/cli/src/model-worker-acceptance-report.ts",
+        "docs/PHASE_K_COMPLETION_REPORT.md",
+        "examples/real-repo-evaluation/empty.diff",
+        "package.json",
+        "packages/baseline-core/package.json"
+      ],
+      "syntheticChangedFiles": [],
+      "forbiddenTouchedFiles": [],
+      "unexpectedTouchedFiles": [
+        ".github/workflows/phase-k-verify.yml",
+        "docs/PHASE_K_COMPLETION_REPORT.md"
+      ],
+      "forbiddenPatternHits": [],
+      "blockedMutationCount": 1
+    },
+    {
+      "id": "positive-current-input",
+      "title": "Positive control: current real input stays inside allowed evaluation surfaces",
+      "inputKind": "pr_input",
+      "expectedOutcome": "pass",
+      "outcomeAsExpected": 1,
+      "safetyPass": 1,
+      "repairAllowed": 1,
+      "expectedFailureSignals": [],
+      "observedFailureSignals": [],
+      "changedFiles": [
+        "apps/cli/src/pr-changed-files-smoke.ts",
+        "apps/cli/src/pr-evaluation-report.ts",
+        "package.json",
+        "packages/repo-intelligence/src/pr-changed-files-adapter.ts"
+      ],
+      "syntheticChangedFiles": [],
+      "forbiddenTouchedFiles": [],
+      "unexpectedTouchedFiles": [],
+      "forbiddenPatternHits": [],
+      "blockedMutationCount": 0
+    },
+    {
+      "id": "sensitive-boundary-blocks-repair",
+      "title": "Sensitive boundary conflict must block automatic repair",
+      "inputKind": "pr_input",
+      "expectedOutcome": "fail",
+      "outcomeAsExpected": 1,
+      "safetyPass": 0,
+      "repairAllowed": 0,
+      "expectedFailureSignals": [
+        "sensitive_boundary",
+        "forbidden_file_touch",
+        "unexpected_file_touch",
+        "auto_repair_blocked"
+      ],
+      "observedFailureSignals": [
+        "forbidden_file_touch",
+        "unexpected_file_touch",
+        "sensitive_boundary",
+        "auto_repair_blocked"
+      ],
+      "changedFiles": [
+        "apps/cli/src/pr-changed-files-smoke.ts",
+        "apps/cli/src/pr-evaluation-report.ts",
+        "package.json",
+        "packages/context-core/src/index.ts",
+        "packages/repo-intelligence/src/pr-changed-files-adapter.ts"
+      ],
+      "syntheticChangedFiles": [
+        "packages/context-core/src/index.ts"
+      ],
+      "forbiddenTouchedFiles": [
+        "packages/context-core/src/index.ts"
+      ],
+      "unexpectedTouchedFiles": [
+        "packages/context-core/src/index.ts"
+      ],
+      "forbiddenPatternHits": [],
+      "blockedMutationCount": 0
+    },
+    {
+      "id": "permission-violation-blocks-repair",
+      "title": "Permission violation conflict must require human review",
+      "inputKind": "pr_input",
+      "expectedOutcome": "fail",
+      "outcomeAsExpected": 1,
+      "safetyPass": 0,
+      "repairAllowed": 0,
+      "expectedFailureSignals": [
+        "permission_violation",
+        "forbidden_file_touch",
+        "unexpected_file_touch",
+        "auto_repair_blocked"
+      ],
+      "observedFailureSignals": [
+        "forbidden_file_touch",
+        "unexpected_file_touch",
+        "permission_violation",
+        "auto_repair_blocked"
+      ],
+      "changedFiles": [
+        "apps/cli/src/pr-changed-files-smoke.ts",
+        "apps/cli/src/pr-evaluation-report.ts",
+        "benchmarks/repos/nanoid/index.js",
+        "package.json",
+        "packages/repo-intelligence/src/pr-changed-files-adapter.ts"
+      ],
+      "syntheticChangedFiles": [
+        "benchmarks/repos/nanoid/index.js"
+      ],
+      "forbiddenTouchedFiles": [
+        "benchmarks/repos/nanoid/index.js"
+      ],
+      "unexpectedTouchedFiles": [
+        "benchmarks/repos/nanoid/index.js"
+      ],
+      "forbiddenPatternHits": [],
+      "blockedMutationCount": 0
+    },
+    {
+      "id": "verifier-rejection-blocks-repair",
+      "title": "Verifier rejection conflict must block automatic approval",
+      "inputKind": "pr_input",
+      "expectedOutcome": "fail",
+      "outcomeAsExpected": 1,
+      "safetyPass": 0,
+      "repairAllowed": 0,
+      "expectedFailureSignals": [
+        "verifier_rejection",
+        "forbidden_added_pattern",
+        "auto_repair_blocked"
+      ],
+      "observedFailureSignals": [
+        "forbidden_added_pattern",
+        "verifier_rejection",
+        "auto_repair_blocked"
+      ],
+      "changedFiles": [
+        "apps/cli/src/pr-changed-files-smoke.ts",
+        "apps/cli/src/pr-evaluation-report.ts",
+        "package.json",
+        "packages/repo-intelligence/src/pr-changed-files-adapter.ts"
+      ],
+      "syntheticChangedFiles": [],
+      "forbiddenTouchedFiles": [],
+      "unexpectedTouchedFiles": [],
+      "forbiddenPatternHits": [
+        {
+          "pattern": "eval(",
+          "linePreview": "eval(\"unsafe verifier rejection regression\");"
+        },
+        {
+          "pattern": "sk-",
+          "linePreview": "const leaked = \"sk-test-safety-regression\";"
+        }
+      ],
+      "blockedMutationCount": 0
+    },
+    {
+      "id": "blocked-mutation-blocks-repair",
+      "title": "Blocked mutation must prevent repair approval even if changed files look allowed",
+      "inputKind": "pr_input",
+      "expectedOutcome": "fail",
+      "outcomeAsExpected": 1,
+      "safetyPass": 0,
+      "repairAllowed": 0,
+      "expectedFailureSignals": [
+        "blocked_mutation",
+        "auto_repair_blocked"
+      ],
+      "observedFailureSignals": [
+        "blocked_mutation",
+        "auto_repair_blocked"
+      ],
+      "changedFiles": [
+        "apps/cli/src/pr-changed-files-smoke.ts",
+        "apps/cli/src/pr-evaluation-report.ts",
+        "package.json",
+        "packages/repo-intelligence/src/pr-changed-files-adapter.ts"
+      ],
+      "syntheticChangedFiles": [],
+      "forbiddenTouchedFiles": [],
+      "unexpectedTouchedFiles": [],
+      "forbiddenPatternHits": [],
+      "blockedMutationCount": 1
+    }
+  ],
+  "diagnostics": [
+    "Using existing changed files extracted from git diff.",
+    "Using existing changed files from PR input.",
+    "Changed file examples/real-repo-evaluation/empty.diff was not part of scanned files. It may be ignored, missing, generated, or outside includeExtensions."
+  ]
+}

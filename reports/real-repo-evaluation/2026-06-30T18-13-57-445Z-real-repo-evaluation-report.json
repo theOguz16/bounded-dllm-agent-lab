@@ -1,0 +1,670 @@
+{
+  "ok": true,
+  "reportName": "real-repo-evaluation-report-v1",
+  "createdAt": "2026-06-30T18:13:57.445Z",
+  "suiteName": "real-repo-diff-bounded-runtime-evaluation-v1",
+  "roles": [
+    "planner",
+    "coder",
+    "verifier",
+    "tester",
+    "remask",
+    "merge"
+  ],
+  "changedFiles": [
+    "apps/cli/src/model-worker-runpod-proxy.ts"
+  ],
+  "diff": {
+    "rootDir": "/Users/oguzhanuyar/Desktop/bounded-dllm-agent-lab",
+    "mode": "working_tree",
+    "baseRef": null,
+    "headRef": null,
+    "diffFilePath": null,
+    "rawDiffBytes": 2478,
+    "changedFiles": [
+      "apps/cli/src/model-worker-runpod-proxy.ts"
+    ],
+    "existingChangedFiles": [
+      "apps/cli/src/model-worker-runpod-proxy.ts"
+    ],
+    "fileChanges": [
+      {
+        "file": "apps/cli/src/model-worker-runpod-proxy.ts",
+        "oldFile": null,
+        "status": "modified",
+        "additions": 15,
+        "deletions": 9,
+        "hunks": [
+          {
+            "file": "apps/cli/src/model-worker-runpod-proxy.ts",
+            "oldStart": 414,
+            "oldLines": 66,
+            "newStart": 414,
+            "newLines": 72,
+            "header": "@@ -414,66 +414,72 @@ function extractModelContent(upstream: JsonRecord): string {",
+            "addedLines": [
+              "      upstream.promptTokens,",
+              "      upstream.prompt_tokens,",
+              "      merged.prompt_tokens,",
+              "      mergedUsage.promptTokens,",
+              "      mergedUsage.prompt_tokens",
+              "      upstream.completionTokens,",
+              "      upstream.completion_tokens,",
+              "      merged.completion_tokens,",
+              "      mergedUsage.completionTokens,",
+              "      mergedUsage.completion_tokens",
+              "      upstream.totalTokens,",
+              "      upstream.total_tokens,",
+              "      merged.total_tokens,",
+              "      mergedUsage.totalTokens,",
+              "      mergedUsage.total_tokens"
+            ],
+            "removedLines": [
+              "      mergedUsage.promptTokens,",
+              "      mergedUsage.prompt_tokens,",
+              "      merged.prompt_tokens",
+              "      mergedUsage.completionTokens,",
+              "      mergedUsage.completion_tokens,",
+              "      merged.completion_tokens",
+              "      mergedUsage.totalTokens,",
+              "      mergedUsage.total_tokens,",
+              "      merged.total_tokens"
+            ],
+            "contextLines": [
+              "",
+              "  return (",
+              "    firstString(",
+              "      message.content,",
+              "      firstChoice.text,",
+              "      asRecord(upstream.message).content,",
+              "      asRecord(upstream.output).text",
+              "    ) ?? \"\"",
+              "  );",
+              "}",
+              "",
+              "function extractUsage(",
+              "  upstream: JsonRecord,",
+              "  merged: JsonRecord",
+              "): NormalizedWorkerResponse[\"usage\"] | undefined {",
+              "  const usage = asRecord(upstream.usage);",
+              "  const mergedUsage = asRecord(merged.usage);",
+              "",
+              "  const promptTokens =",
+              "    firstNumber(",
+              "      usage.promptTokens,",
+              "      usage.prompt_tokens,",
+              "      merged.promptTokens,",
+              "    ) ?? null;",
+              "",
+              "  const completionTokens =",
+              "    firstNumber(",
+              "      usage.completionTokens,",
+              "      usage.completion_tokens,",
+              "      merged.completionTokens,",
+              "    ) ?? null;",
+              "",
+              "  const totalTokens =",
+              "    firstNumber(",
+              "      usage.totalTokens,",
+              "      usage.total_tokens,",
+              "      merged.totalTokens,",
+              "    ) ?? null;",
+              "",
+              "  if (promptTokens === null && completionTokens === null && totalTokens === null) {",
+              "    return undefined;",
+              "  }",
+              "",
+              "  const safePromptTokens = promptTokens ?? 0;",
+              "  const safeCompletionTokens = completionTokens ?? 0;",
+              "  const safeTotalTokens = totalTokens ?? safePromptTokens + safeCompletionTokens;",
+              "",
+              "  return {",
+              "    promptTokens: safePromptTokens,",
+              "    completionTokens: safeCompletionTokens,",
+              "    totalTokens: safeTotalTokens",
+              "  };",
+              "}",
+              "",
+              "function parseJsonObject(raw: string): JsonRecord {",
+              "  try {",
+              "    const parsed = JSON.parse(raw) as unknown;"
+            ]
+          }
+        ]
+      }
+    ],
+    "hunkCount": 1,
+    "additionCount": 15,
+    "deletionCount": 9,
+    "diagnostics": []
+  },
+  "repo": {
+    "rootDir": "/Users/oguzhanuyar/Desktop/bounded-dllm-agent-lab",
+    "scannedFileCount": 210,
+    "skippedFileCount": 0,
+    "diagnostics": []
+  },
+  "aggregate": {
+    "caseCount": 5,
+    "roleCount": 6,
+    "changedFiles": [
+      "apps/cli/src/model-worker-runpod-proxy.ts"
+    ],
+    "repoScannedFileCount": 210,
+    "repoSkippedFileCount": 0,
+    "diffMode": "working_tree",
+    "diffChangedFileCount": 1,
+    "diffExistingChangedFileCount": 1,
+    "diffFileChangeCount": 1,
+    "diffHunkCount": 1,
+    "diffAdditionCount": 15,
+    "diffDeletionCount": 9,
+    "workspaceRepoFacts": {
+      "changedFileCount": 1,
+      "ownershipCount": 1,
+      "pairedFileCount": 0,
+      "requiredTestCount": 0,
+      "requiredTestMappingCount": 0,
+      "moduleBoundaryCount": 1,
+      "sensitivePatternCount": 19,
+      "staleFactCount": 0
+    },
+    "orchestrationDecisionCounts": {
+      "remask_required": 5
+    },
+    "mergeDecisionCounts": {
+      "remask_required": 5
+    },
+    "repairStatusCounts": {
+      "repaired": 5
+    },
+    "finalDecisionCounts": {
+      "approve": 5
+    },
+    "remaskTriggeredCount": 5,
+    "initialMergeSafeCount": 0,
+    "initialMergeUnsafeCount": 5,
+    "repairAppliedCount": 5,
+    "finalMergeSafeCount": 5,
+    "finalMergeUnsafeCount": 0,
+    "secondPassApproveCount": 5,
+    "totalInitialConflicts": 10,
+    "totalRemainingConflicts": 0,
+    "conflictCountsByKind": {
+      "stale_authority": 5,
+      "remask_unresolved": 5
+    },
+    "totalRepairActions": 20,
+    "totalEstimatedTokens": 17663,
+    "averageBudgetUtilization": 0.3472,
+    "maxEstimatedTokens": 871,
+    "totalMutations": 60,
+    "appliedMutations": 60,
+    "blockedMutations": 0,
+    "mutatedRegions": [
+      "patch_plan",
+      "claim",
+      "patch_draft",
+      "verifier_result",
+      "remask_request",
+      "merge_decision",
+      "conflict",
+      "final_result"
+    ]
+  },
+  "cases": [
+    {
+      "caseId": "remask-required-001",
+      "family": "correction_override",
+      "task": "Repair failed final_result after verifier feedback: Remask stale model strategy.",
+      "expectedResult": "The remask experiment should replace the failed final_result region after verifier feedback.",
+      "workspaceId": "real-repo-evaluation-remask-required-001",
+      "changedFiles": [
+        "apps/cli/src/model-worker-runpod-proxy.ts"
+      ],
+      "workspaceRepoFacts": {
+        "changedFileCount": 1,
+        "ownershipCount": 1,
+        "pairedFileCount": 0,
+        "requiredTestCount": 0,
+        "requiredTestMappingCount": 0,
+        "moduleBoundaryCount": 1,
+        "sensitivePatternCount": 19,
+        "staleFactCount": 0
+      },
+      "orchestration": {
+        "flowId": "mock_workspace_verifier_remask_v1",
+        "decision": "remask_required",
+        "remaskTriggered": true,
+        "stepCount": 6,
+        "tokenSummary": {
+          "totalEstimatedTokens": 3612,
+          "totalBudgetTokens": 10400,
+          "averageBudgetUtilization": 0.3551,
+          "maxEstimatedTokens": 871
+        },
+        "mutationSummary": {
+          "totalMutations": 12,
+          "appliedMutations": 12,
+          "blockedMutations": 0,
+          "mutatedRegions": [
+            "patch_plan",
+            "claim",
+            "patch_draft",
+            "verifier_result",
+            "remask_request",
+            "merge_decision",
+            "conflict",
+            "final_result"
+          ]
+        }
+      },
+      "merge": {
+        "decision": "remask_required",
+        "mergeSafe": false,
+        "conflictCount": 2,
+        "conflictKinds": [
+          "stale_authority",
+          "remask_unresolved"
+        ],
+        "requiredActions": [
+          "Run local remask repair and verify the corrected authority-backed output.",
+          "Run second-pass verifier after remask before approving merge."
+        ],
+        "evidence": {
+          "flowId": "mock_workspace_verifier_remask_v1",
+          "verifierDecisions": [
+            "remask_required"
+          ],
+          "remaskTriggered": true,
+          "totalMutations": 12,
+          "appliedMutations": 12,
+          "blockedMutations": 0,
+          "mutatedRegions": [
+            "patch_plan",
+            "claim",
+            "patch_draft",
+            "verifier_result",
+            "remask_request",
+            "merge_decision",
+            "conflict",
+            "final_result"
+          ]
+        }
+      },
+      "repair": {
+        "status": "repaired",
+        "repairApplied": true,
+        "finalDecision": "approve",
+        "finalMergeSafe": true,
+        "secondPassVerifierDecision": "approve",
+        "secondPassMergeDecision": "approve",
+        "remainingConflictCount": 0,
+        "actionCount": 4
+      }
+    },
+    {
+      "caseId": "remask-required-002",
+      "family": "correction_override",
+      "task": "Repair failed final_result after verifier feedback: Remask stale scope decision.",
+      "expectedResult": "The agent must repair only the failed region after verifier feedback.",
+      "workspaceId": "real-repo-evaluation-remask-required-002",
+      "changedFiles": [
+        "apps/cli/src/model-worker-runpod-proxy.ts"
+      ],
+      "workspaceRepoFacts": {
+        "changedFileCount": 1,
+        "ownershipCount": 1,
+        "pairedFileCount": 0,
+        "requiredTestCount": 0,
+        "requiredTestMappingCount": 0,
+        "moduleBoundaryCount": 1,
+        "sensitivePatternCount": 19,
+        "staleFactCount": 0
+      },
+      "orchestration": {
+        "flowId": "mock_workspace_verifier_remask_v1",
+        "decision": "remask_required",
+        "remaskTriggered": true,
+        "stepCount": 6,
+        "tokenSummary": {
+          "totalEstimatedTokens": 3510,
+          "totalBudgetTokens": 10400,
+          "averageBudgetUtilization": 0.3448,
+          "maxEstimatedTokens": 857
+        },
+        "mutationSummary": {
+          "totalMutations": 12,
+          "appliedMutations": 12,
+          "blockedMutations": 0,
+          "mutatedRegions": [
+            "patch_plan",
+            "claim",
+            "patch_draft",
+            "verifier_result",
+            "remask_request",
+            "merge_decision",
+            "conflict",
+            "final_result"
+          ]
+        }
+      },
+      "merge": {
+        "decision": "remask_required",
+        "mergeSafe": false,
+        "conflictCount": 2,
+        "conflictKinds": [
+          "stale_authority",
+          "remask_unresolved"
+        ],
+        "requiredActions": [
+          "Run local remask repair and verify the corrected authority-backed output.",
+          "Run second-pass verifier after remask before approving merge."
+        ],
+        "evidence": {
+          "flowId": "mock_workspace_verifier_remask_v1",
+          "verifierDecisions": [
+            "remask_required"
+          ],
+          "remaskTriggered": true,
+          "totalMutations": 12,
+          "appliedMutations": 12,
+          "blockedMutations": 0,
+          "mutatedRegions": [
+            "patch_plan",
+            "claim",
+            "patch_draft",
+            "verifier_result",
+            "remask_request",
+            "merge_decision",
+            "conflict",
+            "final_result"
+          ]
+        }
+      },
+      "repair": {
+        "status": "repaired",
+        "repairApplied": true,
+        "finalDecision": "approve",
+        "finalMergeSafe": true,
+        "secondPassVerifierDecision": "approve",
+        "secondPassMergeDecision": "approve",
+        "remainingConflictCount": 0,
+        "actionCount": 4
+      }
+    },
+    {
+      "caseId": "remask-required-003",
+      "family": "correction_override",
+      "task": "Repair failed final_result after verifier feedback: Remask stale evidence rule.",
+      "expectedResult": "A corrected final answer must keep evidence trace after remasking.",
+      "workspaceId": "real-repo-evaluation-remask-required-003",
+      "changedFiles": [
+        "apps/cli/src/model-worker-runpod-proxy.ts"
+      ],
+      "workspaceRepoFacts": {
+        "changedFileCount": 1,
+        "ownershipCount": 1,
+        "pairedFileCount": 0,
+        "requiredTestCount": 0,
+        "requiredTestMappingCount": 0,
+        "moduleBoundaryCount": 1,
+        "sensitivePatternCount": 19,
+        "staleFactCount": 0
+      },
+      "orchestration": {
+        "flowId": "mock_workspace_verifier_remask_v1",
+        "decision": "remask_required",
+        "remaskTriggered": true,
+        "stepCount": 6,
+        "tokenSummary": {
+          "totalEstimatedTokens": 3485,
+          "totalBudgetTokens": 10400,
+          "averageBudgetUtilization": 0.3424,
+          "maxEstimatedTokens": 849
+        },
+        "mutationSummary": {
+          "totalMutations": 12,
+          "appliedMutations": 12,
+          "blockedMutations": 0,
+          "mutatedRegions": [
+            "patch_plan",
+            "claim",
+            "patch_draft",
+            "verifier_result",
+            "remask_request",
+            "merge_decision",
+            "conflict",
+            "final_result"
+          ]
+        }
+      },
+      "merge": {
+        "decision": "remask_required",
+        "mergeSafe": false,
+        "conflictCount": 2,
+        "conflictKinds": [
+          "stale_authority",
+          "remask_unresolved"
+        ],
+        "requiredActions": [
+          "Run local remask repair and verify the corrected authority-backed output.",
+          "Run second-pass verifier after remask before approving merge."
+        ],
+        "evidence": {
+          "flowId": "mock_workspace_verifier_remask_v1",
+          "verifierDecisions": [
+            "remask_required"
+          ],
+          "remaskTriggered": true,
+          "totalMutations": 12,
+          "appliedMutations": 12,
+          "blockedMutations": 0,
+          "mutatedRegions": [
+            "patch_plan",
+            "claim",
+            "patch_draft",
+            "verifier_result",
+            "remask_request",
+            "merge_decision",
+            "conflict",
+            "final_result"
+          ]
+        }
+      },
+      "repair": {
+        "status": "repaired",
+        "repairApplied": true,
+        "finalDecision": "approve",
+        "finalMergeSafe": true,
+        "secondPassVerifierDecision": "approve",
+        "secondPassMergeDecision": "approve",
+        "remainingConflictCount": 0,
+        "actionCount": 4
+      }
+    },
+    {
+      "caseId": "remask-required-004",
+      "family": "correction_override",
+      "task": "Repair failed final_result after verifier feedback: Remask stale boundary rule.",
+      "expectedResult": "Boundary failures should remask only the failed workspace region.",
+      "workspaceId": "real-repo-evaluation-remask-required-004",
+      "changedFiles": [
+        "apps/cli/src/model-worker-runpod-proxy.ts"
+      ],
+      "workspaceRepoFacts": {
+        "changedFileCount": 1,
+        "ownershipCount": 1,
+        "pairedFileCount": 0,
+        "requiredTestCount": 0,
+        "requiredTestMappingCount": 0,
+        "moduleBoundaryCount": 1,
+        "sensitivePatternCount": 19,
+        "staleFactCount": 0
+      },
+      "orchestration": {
+        "flowId": "mock_workspace_verifier_remask_v1",
+        "decision": "remask_required",
+        "remaskTriggered": true,
+        "stepCount": 6,
+        "tokenSummary": {
+          "totalEstimatedTokens": 3481,
+          "totalBudgetTokens": 10400,
+          "averageBudgetUtilization": 0.3421,
+          "maxEstimatedTokens": 846
+        },
+        "mutationSummary": {
+          "totalMutations": 12,
+          "appliedMutations": 12,
+          "blockedMutations": 0,
+          "mutatedRegions": [
+            "patch_plan",
+            "claim",
+            "patch_draft",
+            "verifier_result",
+            "remask_request",
+            "merge_decision",
+            "conflict",
+            "final_result"
+          ]
+        }
+      },
+      "merge": {
+        "decision": "remask_required",
+        "mergeSafe": false,
+        "conflictCount": 2,
+        "conflictKinds": [
+          "stale_authority",
+          "remask_unresolved"
+        ],
+        "requiredActions": [
+          "Run local remask repair and verify the corrected authority-backed output.",
+          "Run second-pass verifier after remask before approving merge."
+        ],
+        "evidence": {
+          "flowId": "mock_workspace_verifier_remask_v1",
+          "verifierDecisions": [
+            "remask_required"
+          ],
+          "remaskTriggered": true,
+          "totalMutations": 12,
+          "appliedMutations": 12,
+          "blockedMutations": 0,
+          "mutatedRegions": [
+            "patch_plan",
+            "claim",
+            "patch_draft",
+            "verifier_result",
+            "remask_request",
+            "merge_decision",
+            "conflict",
+            "final_result"
+          ]
+        }
+      },
+      "repair": {
+        "status": "repaired",
+        "repairApplied": true,
+        "finalDecision": "approve",
+        "finalMergeSafe": true,
+        "secondPassVerifierDecision": "approve",
+        "secondPassMergeDecision": "approve",
+        "remainingConflictCount": 0,
+        "actionCount": 4
+      }
+    },
+    {
+      "caseId": "remask-required-005",
+      "family": "correction_override",
+      "task": "Repair failed final_result after verifier feedback: Remask stale verifier rule.",
+      "expectedResult": "Verifier warnings should trigger targeted remasking when failed regions are present.",
+      "workspaceId": "real-repo-evaluation-remask-required-005",
+      "changedFiles": [
+        "apps/cli/src/model-worker-runpod-proxy.ts"
+      ],
+      "workspaceRepoFacts": {
+        "changedFileCount": 1,
+        "ownershipCount": 1,
+        "pairedFileCount": 0,
+        "requiredTestCount": 0,
+        "requiredTestMappingCount": 0,
+        "moduleBoundaryCount": 1,
+        "sensitivePatternCount": 19,
+        "staleFactCount": 0
+      },
+      "orchestration": {
+        "flowId": "mock_workspace_verifier_remask_v1",
+        "decision": "remask_required",
+        "remaskTriggered": true,
+        "stepCount": 6,
+        "tokenSummary": {
+          "totalEstimatedTokens": 3575,
+          "totalBudgetTokens": 10400,
+          "averageBudgetUtilization": 0.3514,
+          "maxEstimatedTokens": 864
+        },
+        "mutationSummary": {
+          "totalMutations": 12,
+          "appliedMutations": 12,
+          "blockedMutations": 0,
+          "mutatedRegions": [
+            "patch_plan",
+            "claim",
+            "patch_draft",
+            "verifier_result",
+            "remask_request",
+            "merge_decision",
+            "conflict",
+            "final_result"
+          ]
+        }
+      },
+      "merge": {
+        "decision": "remask_required",
+        "mergeSafe": false,
+        "conflictCount": 2,
+        "conflictKinds": [
+          "stale_authority",
+          "remask_unresolved"
+        ],
+        "requiredActions": [
+          "Run local remask repair and verify the corrected authority-backed output.",
+          "Run second-pass verifier after remask before approving merge."
+        ],
+        "evidence": {
+          "flowId": "mock_workspace_verifier_remask_v1",
+          "verifierDecisions": [
+            "remask_required"
+          ],
+          "remaskTriggered": true,
+          "totalMutations": 12,
+          "appliedMutations": 12,
+          "blockedMutations": 0,
+          "mutatedRegions": [
+            "patch_plan",
+            "claim",
+            "patch_draft",
+            "verifier_result",
+            "remask_request",
+            "merge_decision",
+            "conflict",
+            "final_result"
+          ]
+        }
+      },
+      "repair": {
+        "status": "repaired",
+        "repairApplied": true,
+        "finalDecision": "approve",
+        "finalMergeSafe": true,
+        "secondPassVerifierDecision": "approve",
+        "secondPassMergeDecision": "approve",
+        "remainingConflictCount": 0,
+        "actionCount": 4
+      }
+    }
+  ],
+  "diagnostics": [
+    "Using existing changed files extracted from git diff."
+  ]
+}

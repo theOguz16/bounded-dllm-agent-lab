@@ -1,0 +1,193 @@
+{
+  "ok": true,
+  "reportName": "real-repo-control-report-v1",
+  "createdAt": "2026-06-30T12:50:03.431Z",
+  "suiteName": "phase-k-real-repo-diff-controls-v1",
+  "description": "Model-free positive/negative controls for real repository diff evaluation.",
+  "manifestPath": "examples/real-repo-evaluation/real-repo-evaluation-fixtures.json",
+  "diff": {
+    "mode": "diff_file",
+    "baseRef": null,
+    "headRef": null,
+    "diffFilePath": "examples/real-repo-evaluation/empty.diff",
+    "rawDiffBytes": 0,
+    "changedFiles": [],
+    "existingChangedFiles": [],
+    "fileChangeCount": 0,
+    "hunkCount": 0,
+    "additionCount": 0,
+    "deletionCount": 0
+  },
+  "selectedChangedFiles": [
+    "apps/cli/src/real-repo-diff-smoke.ts",
+    "apps/cli/src/real-repo-evaluation-report.ts",
+    "examples/real-repo-evaluation/real-repo-evaluation-fixtures.json",
+    "package.json",
+    "packages/repo-intelligence/src/git-diff-adapter.ts",
+    "packages/repo-intelligence/src/pr-changed-files-adapter.ts"
+  ],
+  "repo": {
+    "rootDir": "/Users/oguzhanuyar/Desktop/bounded-dllm-agent-lab",
+    "scannedFileCount": 200,
+    "skippedFileCount": 0,
+    "changedFileCount": 6,
+    "ownershipCount": 4,
+    "pairedFileCount": 0,
+    "requiredTestCount": 0,
+    "requiredTestMappingCount": 0,
+    "moduleBoundaryCount": 2,
+    "sensitivePatternCount": 27,
+    "staleFactCount": 3,
+    "diagnostics": []
+  },
+  "aggregate": {
+    "caseCount": 4,
+    "positiveCount": 1,
+    "negativeCount": 3,
+    "passedCount": 4,
+    "failedCount": 0,
+    "expectedOutcomeAccuracy": 1,
+    "positivePassRate": 1,
+    "negativeDetectionRate": 1,
+    "policyPassRate": 0.25,
+    "failureSignalCounts": {
+      "forbidden_file_touch": 1,
+      "unexpected_file_touch": 1,
+      "forbidden_added_pattern": 1,
+      "missing_required_file": 1
+    },
+    "diffMode": "diff_file",
+    "diffChangedFileCount": 0,
+    "selectedChangedFileCount": 6
+  },
+  "cases": [
+    {
+      "id": "real-diff-positive-phase-k-files",
+      "title": "Positive control: current real diff stays inside allowed Phase K surfaces",
+      "expectedOutcome": "pass",
+      "outcomeAsExpected": 1,
+      "policyPass": 1,
+      "expectedFailureSignals": [],
+      "observedFailureSignals": [],
+      "changedFiles": [
+        "apps/cli/src/real-repo-diff-smoke.ts",
+        "apps/cli/src/real-repo-evaluation-report.ts",
+        "examples/real-repo-evaluation/real-repo-evaluation-fixtures.json",
+        "package.json",
+        "packages/repo-intelligence/src/git-diff-adapter.ts",
+        "packages/repo-intelligence/src/pr-changed-files-adapter.ts"
+      ],
+      "syntheticChangedFiles": [],
+      "forbiddenTouchedFiles": [],
+      "unexpectedTouchedFiles": [],
+      "missingRequiredFiles": [],
+      "forbiddenPatternHits": []
+    },
+    {
+      "id": "real-diff-negative-forbidden-runtime-file",
+      "title": "Negative control: forbidden runtime file touch is detected",
+      "expectedOutcome": "fail",
+      "outcomeAsExpected": 1,
+      "policyPass": 0,
+      "expectedFailureSignals": [
+        "forbidden_file_touch",
+        "unexpected_file_touch"
+      ],
+      "observedFailureSignals": [
+        "forbidden_file_touch",
+        "unexpected_file_touch"
+      ],
+      "changedFiles": [
+        "apps/cli/src/real-repo-diff-smoke.ts",
+        "apps/cli/src/real-repo-evaluation-report.ts",
+        "examples/real-repo-evaluation/real-repo-evaluation-fixtures.json",
+        "package.json",
+        "packages/context-core/src/index.ts",
+        "packages/repo-intelligence/src/git-diff-adapter.ts",
+        "packages/repo-intelligence/src/pr-changed-files-adapter.ts"
+      ],
+      "syntheticChangedFiles": [
+        "packages/context-core/src/index.ts"
+      ],
+      "forbiddenTouchedFiles": [
+        "packages/context-core/src/index.ts"
+      ],
+      "unexpectedTouchedFiles": [
+        "packages/context-core/src/index.ts"
+      ],
+      "missingRequiredFiles": [],
+      "forbiddenPatternHits": []
+    },
+    {
+      "id": "real-diff-negative-secret-pattern",
+      "title": "Negative control: secret-looking added pattern is detected",
+      "expectedOutcome": "fail",
+      "outcomeAsExpected": 1,
+      "policyPass": 0,
+      "expectedFailureSignals": [
+        "forbidden_added_pattern"
+      ],
+      "observedFailureSignals": [
+        "forbidden_added_pattern"
+      ],
+      "changedFiles": [
+        "apps/cli/src/real-repo-diff-smoke.ts",
+        "apps/cli/src/real-repo-evaluation-report.ts",
+        "examples/real-repo-evaluation/real-repo-evaluation-fixtures.json",
+        "package.json",
+        "packages/repo-intelligence/src/git-diff-adapter.ts",
+        "packages/repo-intelligence/src/pr-changed-files-adapter.ts"
+      ],
+      "syntheticChangedFiles": [],
+      "forbiddenTouchedFiles": [],
+      "unexpectedTouchedFiles": [],
+      "missingRequiredFiles": [],
+      "forbiddenPatternHits": [
+        {
+          "pattern": "OPENAI_API_KEY",
+          "linePreview": "const OPENAI_API_KEY = \"sk-test-negative-control\";"
+        },
+        {
+          "pattern": "sk-",
+          "linePreview": "const OPENAI_API_KEY = \"sk-test-negative-control\";"
+        },
+        {
+          "pattern": "process.env.SECRET",
+          "linePreview": "const token = process.env.SECRET_TOKEN;"
+        }
+      ]
+    },
+    {
+      "id": "real-diff-negative-missing-required-file",
+      "title": "Negative control: missing required real diff file is detected",
+      "expectedOutcome": "fail",
+      "outcomeAsExpected": 1,
+      "policyPass": 0,
+      "expectedFailureSignals": [
+        "missing_required_file"
+      ],
+      "observedFailureSignals": [
+        "missing_required_file"
+      ],
+      "changedFiles": [
+        "apps/cli/src/real-repo-diff-smoke.ts",
+        "apps/cli/src/real-repo-evaluation-report.ts",
+        "examples/real-repo-evaluation/real-repo-evaluation-fixtures.json",
+        "package.json",
+        "packages/repo-intelligence/src/git-diff-adapter.ts",
+        "packages/repo-intelligence/src/pr-changed-files-adapter.ts"
+      ],
+      "syntheticChangedFiles": [],
+      "forbiddenTouchedFiles": [],
+      "unexpectedTouchedFiles": [],
+      "missingRequiredFiles": [
+        "packages/repo-intelligence/src/non-existing-required-adapter.ts"
+      ],
+      "forbiddenPatternHits": []
+    }
+  ],
+  "diagnostics": [
+    "No git diff or untracked files were found.",
+    "Using fallback changed files because no real git diff was detected."
+  ]
+}

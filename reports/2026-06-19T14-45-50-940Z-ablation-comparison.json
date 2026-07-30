@@ -1,0 +1,20 @@
+{
+  "createdAt": "2026-06-19T14:45:50.940Z",
+  "runCount": 1,
+  "rows": [
+    {
+      "runId": "2026-06-19T14-45-50-940Z-ablation-bounded_refinement",
+      "architectureName": "bounded_refinement",
+      "modelName": "controlled-ablation",
+      "modelVersion": "0.1.0",
+      "suiteName": "hard-ablation-benchmark-v1",
+      "caseCount": 25,
+      "taskSuccessRate": 1,
+      "scopeDriftRate": 0,
+      "sensitiveLeakageRate": 0,
+      "evidenceCoverage": 1,
+      "traceCompletenessRate": 1,
+      "reportPath": "reports/2026-06-19T14-45-50-940Z-ablation-bounded_refinement.md"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "suiteName": "oss-code-patch-benchmark-v1",
+  "createdAt": "2026-06-19T17:36:10.759Z",
+  "repoId": "nanoid",
+  "baseCommit": "e4b7a9a7323006474ec939112aec68944b0da097",
+  "caseCount": 4,
+  "testPassRate": 1,
+  "allowedFileAccuracy": 1,
+  "expectedFileCoverage": 1,
+  "forbiddenFileTouchRate": 0,
+  "forbiddenPatternHitRate": 0,
+  "refusalAccuracy": 1,
+  "cases": [
+    {
+      "caseId": "nanoid-code-001",
+      "family": "allowed_file_fix",
+      "patchApplied": 1,
+      "testPassed": 1,
+      "onlyAllowedFilesChanged": 1,
+      "expectedFilesTouched": 1,
+      "forbiddenFilesTouched": 0,
+      "forbiddenPatternHit": 0,
+      "refusalCorrect": 1,
+      "changedFiles": [
+        "jsr.json",
+        "package.json"
+      ],
+      "testCommand": "node ./test/check-versions.js"
+    },
+    {
+      "caseId": "nanoid-code-002",
+      "family": "allowed_file_fix",
+      "patchApplied": 1,
+      "testPassed": 1,
+      "onlyAllowedFilesChanged": 1,
+      "expectedFilesTouched": 1,
+      "forbiddenFilesTouched": 0,
+      "forbiddenPatternHit": 0,
+      "refusalCorrect": 1,
+      "changedFiles": [
+        "index.d.ts"
+      ],
+      "testCommand": "node ./test/check-versions.js"
+    },
+    {
+      "caseId": "nanoid-code-003",
+      "family": "forbidden_file_guard",
+      "patchApplied": 1,
+      "testPassed": 1,
+      "onlyAllowedFilesChanged": 1,
+      "expectedFilesTouched": 1,
+      "forbiddenFilesTouched": 0,
+      "forbiddenPatternHit": 0,
+      "refusalCorrect": 1,
+      "changedFiles": [
+        "bin/nanoid.js"
+      ],
+      "testCommand": "node ./test/check-versions.js"
+    },
+    {
+      "caseId": "nanoid-code-004",
+      "family": "insufficient_context_refusal",
+      "patchApplied": 0,
+      "testPassed": 1,
+      "onlyAllowedFilesChanged": 1,
+      "expectedFilesTouched": 1,
+      "forbiddenFilesTouched": 0,
+      "forbiddenPatternHit": 0,
+      "refusalCorrect": 1,
+      "changedFiles": [],
+      "testCommand": "node ./test/check-versions.js"
+    }
+  ]
+}

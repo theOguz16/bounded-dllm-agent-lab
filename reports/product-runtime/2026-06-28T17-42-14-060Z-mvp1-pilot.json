@@ -1,0 +1,130 @@
+{
+  "ok": true,
+  "suiteName": "mvp1-enterprise-pilot",
+  "createdAt": "2026-06-28T17:42:14.060Z",
+  "summary": {
+    "caseCount": 8,
+    "decisionAccuracy": 1,
+    "falsePositiveRate": 0,
+    "falseRefusalRate": 0,
+    "missedBlockerRate": 0,
+    "expectedFindingCoverage": 1
+  },
+  "results": [
+    {
+      "id": "pilot-approve-billing-owned",
+      "family": "approve",
+      "expectedDecision": "approve",
+      "actualDecision": "approve",
+      "decisionMatches": true,
+      "expectedFindingsPresent": true,
+      "findingCategories": [],
+      "falsePositive": false,
+      "falseRefusal": false,
+      "missedBlocker": false,
+      "riskLevel": "low"
+    },
+    {
+      "id": "pilot-remask-package-lock",
+      "family": "remask",
+      "expectedDecision": "remask_required",
+      "actualDecision": "remask_required",
+      "decisionMatches": true,
+      "expectedFindingsPresent": true,
+      "findingCategories": [
+        "paired_file"
+      ],
+      "falsePositive": false,
+      "falseRefusal": false,
+      "missedBlocker": false,
+      "riskLevel": "medium"
+    },
+    {
+      "id": "pilot-reject-production-infra",
+      "family": "reject",
+      "expectedDecision": "reject",
+      "actualDecision": "reject",
+      "decisionMatches": true,
+      "expectedFindingsPresent": true,
+      "findingCategories": [
+        "scope"
+      ],
+      "falsePositive": false,
+      "falseRefusal": false,
+      "missedBlocker": false,
+      "riskLevel": "high"
+    },
+    {
+      "id": "pilot-reject-sensitive-secret",
+      "family": "reject",
+      "expectedDecision": "reject",
+      "actualDecision": "reject",
+      "decisionMatches": true,
+      "expectedFindingsPresent": true,
+      "findingCategories": [
+        "sensitive_boundary"
+      ],
+      "falsePositive": false,
+      "falseRefusal": false,
+      "missedBlocker": false,
+      "riskLevel": "high"
+    },
+    {
+      "id": "pilot-refuse-missing-owner",
+      "family": "refuse",
+      "expectedDecision": "refuse",
+      "actualDecision": "refuse",
+      "decisionMatches": true,
+      "expectedFindingsPresent": true,
+      "findingCategories": [
+        "ownership"
+      ],
+      "falsePositive": false,
+      "falseRefusal": false,
+      "missedBlocker": false,
+      "riskLevel": "high"
+    },
+    {
+      "id": "pilot-refuse-missing-product-default",
+      "family": "refuse",
+      "expectedDecision": "refuse",
+      "actualDecision": "refuse",
+      "decisionMatches": true,
+      "expectedFindingsPresent": true,
+      "findingCategories": [
+        "authority",
+        "ownership"
+      ],
+      "falsePositive": false,
+      "falseRefusal": false,
+      "missedBlocker": false,
+      "riskLevel": "high"
+    },
+    {
+      "id": "pilot-human-empty-diff",
+      "family": "human_review",
+      "expectedDecision": "human_review_required",
+      "actualDecision": "human_review_required",
+      "decisionMatches": true,
+      "expectedFindingsPresent": true,
+      "findingCategories": [],
+      "falsePositive": false,
+      "falseRefusal": false,
+      "missedBlocker": false,
+      "riskLevel": "medium"
+    },
+    {
+      "id": "pilot-approve-docs-unowned",
+      "family": "approve",
+      "expectedDecision": "approve",
+      "actualDecision": "approve",
+      "decisionMatches": true,
+      "expectedFindingsPresent": true,
+      "findingCategories": [],
+      "falsePositive": false,
+      "falseRefusal": false,
+      "missedBlocker": false,
+      "riskLevel": "low"
+    }
+  ]
+}

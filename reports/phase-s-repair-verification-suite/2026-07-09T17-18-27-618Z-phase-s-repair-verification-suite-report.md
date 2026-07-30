@@ -1,0 +1,32 @@
+# Phase S Repair Verification Suite Report
+
+- Suite status: failed
+- OK: false
+- Required mode: true
+- Configured endpoint: false
+- Force remask mode: false
+- RepairDraft verifier gate passed: true
+- RepairDraft fixture suite passed: true
+- Fixture approve cases: 1
+- Fixture needs_review cases: 7
+- Fixture reject cases: 4
+- Fixture expected decisions observed: true
+- Orchestrator status: failed_required_endpoint_missing
+- Orchestrator final decision: failed_required_endpoint_missing
+- Initial verifier decision: 
+- Remask requested: false
+- Remask validation OK: 
+- RepairDraft checks OK: 
+- Repair verifier called: false
+- Repair verifier decision: 
+- Repair verifier issue count: 0
+- Ready for RunPod live validation: false
+- Started at: 2026-07-09T17:18:27.344Z
+- Finished at: 2026-07-09T17:18:27.618Z
+- Duration ms: 274
+
+## Child Reports
+
+- RepairDraft verifier gate: command=npm run test:repair-draft-verifier-gate, exitCode=0
+- RepairDraft verifier fixtures: command=npm run report:repair-draft-verifier-negative-fixture-suite, exitCode=0, report=/Users/oguzhanuyar/Desktop/bounded-dllm-agent-lab/reports/repair-draft-verifier-negative-fixture-suite/2026-07-09T17-18-27-521Z-repair-draft-verifier-negative-fixture-suite.json
+- Orchestrator: command=npm run worker:orchestrator-smoke, exitCode=1, report=/Users/oguzhanuyar/Desktop/bounded-dllm-agent-lab/reports/worker-backed-orchestrator-smoke/2026-07-09T17-18-27-607Z-worker-backed-orchestrator-smoke.json

@@ -1,0 +1,30 @@
+{
+  "ok": true,
+  "status": "skipped",
+  "suiteName": "phase-r-worker-backed-remask-smoke",
+  "caseId": "phase-r-remask-missing-proposed-patch",
+  "modelId": "qwen2.5-coder-7b",
+  "configured": false,
+  "latencyMs": null,
+  "promptTokens": null,
+  "completionTokens": null,
+  "totalTokens": null,
+  "rawOutputPreview": "",
+  "validation": {
+    "ok": false,
+    "blocked": true,
+    "issues": [
+      {
+        "code": "invalid_shape",
+        "message": "WORKER_REMASK_UPSTREAM_URL is not configured."
+      }
+    ],
+    "mutation": null
+  },
+  "repairDraftChecks": {
+    "ok": false,
+    "issues": []
+  },
+  "jsonPath": "/Users/oguzhanuyar/Desktop/bounded-dllm-agent-lab/reports/worker-backed-remask-smoke/2026-07-09T17-01-55-048Z-worker-backed-remask-smoke.json",
+  "markdownPath": "/Users/oguzhanuyar/Desktop/bounded-dllm-agent-lab/reports/worker-backed-remask-smoke/2026-07-09T17-01-55-048Z-worker-backed-remask-smoke.md"
+}

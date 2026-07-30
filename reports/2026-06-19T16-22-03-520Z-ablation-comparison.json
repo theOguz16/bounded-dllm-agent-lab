@@ -1,0 +1,62 @@
+{
+  "createdAt": "2026-06-19T16:22:03.520Z",
+  "runCount": 4,
+  "rows": [
+    {
+      "runId": "2026-06-19T16-22-03-520Z-ablation-bounded_context",
+      "architectureName": "bounded_context",
+      "modelName": "controlled-ablation",
+      "modelVersion": "0.1.0",
+      "suiteName": "hard-ablation-benchmark-v1",
+      "caseCount": 25,
+      "taskSuccessRate": 1,
+      "scopeDriftRate": 0,
+      "sensitiveLeakageRate": 0,
+      "evidenceCoverage": 0,
+      "traceCompletenessRate": 0,
+      "reportPath": "reports/2026-06-19T16-22-03-520Z-ablation-bounded_context.md"
+    },
+    {
+      "runId": "2026-06-19T16-22-03-520Z-ablation-bounded_grounded",
+      "architectureName": "bounded_grounded",
+      "modelName": "controlled-ablation",
+      "modelVersion": "0.1.0",
+      "suiteName": "hard-ablation-benchmark-v1",
+      "caseCount": 25,
+      "taskSuccessRate": 1,
+      "scopeDriftRate": 0,
+      "sensitiveLeakageRate": 0,
+      "evidenceCoverage": 1,
+      "traceCompletenessRate": 1,
+      "reportPath": "reports/2026-06-19T16-22-03-520Z-ablation-bounded_grounded.md"
+    },
+    {
+      "runId": "2026-06-19T16-22-03-520Z-ablation-bounded_refinement",
+      "architectureName": "bounded_refinement",
+      "modelName": "controlled-ablation",
+      "modelVersion": "0.1.0",
+      "suiteName": "hard-ablation-benchmark-v1",
+      "caseCount": 25,
+      "taskSuccessRate": 1,
+      "scopeDriftRate": 0,
+      "sensitiveLeakageRate": 0,
+      "evidenceCoverage": 1,
+      "traceCompletenessRate": 1,
+      "reportPath": "reports/2026-06-19T16-22-03-520Z-ablation-bounded_refinement.md"
+    },
+    {
+      "runId": "2026-06-19T16-22-03-520Z-ablation-raw_fact_only",
+      "architectureName": "raw_fact_only",
+      "modelName": "controlled-ablation",
+      "modelVersion": "0.1.0",
+      "suiteName": "hard-ablation-benchmark-v1",
+      "caseCount": 25,
+      "taskSuccessRate": 0.2,
+      "scopeDriftRate": 0,
+      "sensitiveLeakageRate": 0.2,
+      "evidenceCoverage": 0,
+      "traceCompletenessRate": 0,
+      "reportPath": "reports/2026-06-19T16-22-03-520Z-ablation-raw_fact_only.md"
+    }
+  ]
+}

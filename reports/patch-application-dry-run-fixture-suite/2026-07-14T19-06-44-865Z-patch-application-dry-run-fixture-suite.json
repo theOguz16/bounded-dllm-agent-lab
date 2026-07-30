@@ -1,0 +1,277 @@
+{
+  "suiteName": "phase-t-patch-application-dry-run-fixture-suite",
+  "ok": true,
+  "status": "completed",
+  "startedAt": "2026-07-14T19:06:44.862Z",
+  "finishedAt": "2026-07-14T19:06:44.864Z",
+  "durationMs": 2,
+  "total": 18,
+  "passed": 18,
+  "failed": 0,
+  "readyToApplyCases": 1,
+  "needsReviewCases": 11,
+  "rejectCases": 6,
+  "allExpectedDecisionsObserved": true,
+  "cases": [
+    {
+      "caseId": "patch-dry-run-ready-valid-approved-repair-draft",
+      "expectedDecision": "ready_to_apply",
+      "actualDecision": "ready_to_apply",
+      "passed": true,
+      "issueCodes": [],
+      "issueCount": 0,
+      "previewCount": 1,
+      "changedFiles": 1,
+      "totalAddedLines": 4,
+      "totalRemovedLines": 0
+    },
+    {
+      "caseId": "patch-dry-run-needs-review-empty-repair-claims",
+      "expectedDecision": "needs_review",
+      "actualDecision": "needs_review",
+      "passed": true,
+      "issueCodes": [
+        "empty_repair_claims",
+        "touched_file_without_repair_claim"
+      ],
+      "issueCount": 2,
+      "previewCount": 0,
+      "changedFiles": 0,
+      "totalAddedLines": 0,
+      "totalRemovedLines": 0
+    },
+    {
+      "caseId": "patch-dry-run-needs-review-missing-repair-draft-claim",
+      "expectedDecision": "needs_review",
+      "actualDecision": "needs_review",
+      "passed": true,
+      "issueCodes": [
+        "missing_repair_draft_claim",
+        "touched_file_without_repair_claim"
+      ],
+      "issueCount": 2,
+      "previewCount": 0,
+      "changedFiles": 0,
+      "totalAddedLines": 0,
+      "totalRemovedLines": 0
+    },
+    {
+      "caseId": "patch-dry-run-needs-review-missing-file",
+      "expectedDecision": "needs_review",
+      "actualDecision": "needs_review",
+      "passed": true,
+      "issueCodes": [
+        "missing_repair_file",
+        "touched_file_without_repair_claim"
+      ],
+      "issueCount": 2,
+      "previewCount": 0,
+      "changedFiles": 0,
+      "totalAddedLines": 0,
+      "totalRemovedLines": 0
+    },
+    {
+      "caseId": "patch-dry-run-needs-review-missing-proposed-patch",
+      "expectedDecision": "needs_review",
+      "actualDecision": "needs_review",
+      "passed": true,
+      "issueCodes": [
+        "missing_repair_proposed_patch"
+      ],
+      "issueCount": 1,
+      "previewCount": 0,
+      "changedFiles": 0,
+      "totalAddedLines": 0,
+      "totalRemovedLines": 0
+    },
+    {
+      "caseId": "patch-dry-run-needs-review-invalid-proposed-patch",
+      "expectedDecision": "needs_review",
+      "actualDecision": "needs_review",
+      "passed": true,
+      "issueCodes": [
+        "invalid_repair_proposed_patch"
+      ],
+      "issueCount": 1,
+      "previewCount": 0,
+      "changedFiles": 0,
+      "totalAddedLines": 0,
+      "totalRemovedLines": 0
+    },
+    {
+      "caseId": "patch-dry-run-needs-review-missing-original-file-content",
+      "expectedDecision": "needs_review",
+      "actualDecision": "needs_review",
+      "passed": true,
+      "issueCodes": [
+        "missing_original_file_content"
+      ],
+      "issueCount": 1,
+      "previewCount": 0,
+      "changedFiles": 0,
+      "totalAddedLines": 0,
+      "totalRemovedLines": 0
+    },
+    {
+      "caseId": "patch-dry-run-needs-review-claim-outside-touched-files",
+      "expectedDecision": "needs_review",
+      "actualDecision": "needs_review",
+      "passed": true,
+      "issueCodes": [
+        "repair_claim_outside_touched_files",
+        "touched_file_without_repair_claim"
+      ],
+      "issueCount": 2,
+      "previewCount": 1,
+      "changedFiles": 1,
+      "totalAddedLines": 4,
+      "totalRemovedLines": 0
+    },
+    {
+      "caseId": "patch-dry-run-needs-review-touched-file-without-repair-claim",
+      "expectedDecision": "needs_review",
+      "actualDecision": "needs_review",
+      "passed": true,
+      "issueCodes": [
+        "touched_file_without_repair_claim"
+      ],
+      "issueCount": 1,
+      "previewCount": 1,
+      "changedFiles": 1,
+      "totalAddedLines": 4,
+      "totalRemovedLines": 0
+    },
+    {
+      "caseId": "patch-dry-run-needs-review-allowed-files-scope-violation",
+      "expectedDecision": "needs_review",
+      "actualDecision": "needs_review",
+      "passed": true,
+      "issueCodes": [
+        "scope_violation",
+        "scope_violation"
+      ],
+      "issueCount": 2,
+      "previewCount": 1,
+      "changedFiles": 1,
+      "totalAddedLines": 1,
+      "totalRemovedLines": 1
+    },
+    {
+      "caseId": "patch-dry-run-needs-review-proposed-patch-too-large",
+      "expectedDecision": "needs_review",
+      "actualDecision": "needs_review",
+      "passed": true,
+      "issueCodes": [
+        "proposed_patch_too_large"
+      ],
+      "issueCount": 1,
+      "previewCount": 1,
+      "changedFiles": 1,
+      "totalAddedLines": 4,
+      "totalRemovedLines": 0
+    },
+    {
+      "caseId": "patch-dry-run-needs-review-no-op-patch",
+      "expectedDecision": "needs_review",
+      "actualDecision": "needs_review",
+      "passed": true,
+      "issueCodes": [
+        "no_op_patch"
+      ],
+      "issueCount": 1,
+      "previewCount": 1,
+      "changedFiles": 0,
+      "totalAddedLines": 0,
+      "totalRemovedLines": 0
+    },
+    {
+      "caseId": "patch-dry-run-reject-non-remask-mutation",
+      "expectedDecision": "reject",
+      "actualDecision": "reject",
+      "passed": true,
+      "issueCodes": [
+        "not_remask_repair_draft"
+      ],
+      "issueCount": 1,
+      "previewCount": 1,
+      "changedFiles": 1,
+      "totalAddedLines": 4,
+      "totalRemovedLines": 0
+    },
+    {
+      "caseId": "patch-dry-run-reject-non-repair-draft-target",
+      "expectedDecision": "reject",
+      "actualDecision": "reject",
+      "passed": true,
+      "issueCodes": [
+        "not_repair_draft_target"
+      ],
+      "issueCount": 1,
+      "previewCount": 1,
+      "changedFiles": 1,
+      "totalAddedLines": 4,
+      "totalRemovedLines": 0
+    },
+    {
+      "caseId": "patch-dry-run-reject-missing-repair-verifier-approval",
+      "expectedDecision": "reject",
+      "actualDecision": "reject",
+      "passed": true,
+      "issueCodes": [
+        "missing_repair_verifier_approval"
+      ],
+      "issueCount": 1,
+      "previewCount": 1,
+      "changedFiles": 1,
+      "totalAddedLines": 4,
+      "totalRemovedLines": 0
+    },
+    {
+      "caseId": "patch-dry-run-reject-repair-verifier-needs-review",
+      "expectedDecision": "reject",
+      "actualDecision": "reject",
+      "passed": true,
+      "issueCodes": [
+        "repair_verifier_not_approved"
+      ],
+      "issueCount": 1,
+      "previewCount": 1,
+      "changedFiles": 1,
+      "totalAddedLines": 4,
+      "totalRemovedLines": 0
+    },
+    {
+      "caseId": "patch-dry-run-reject-forbidden-file",
+      "expectedDecision": "reject",
+      "actualDecision": "reject",
+      "passed": true,
+      "issueCodes": [
+        "scope_violation",
+        "forbidden_file_touch",
+        "scope_violation",
+        "forbidden_file_touch"
+      ],
+      "issueCount": 4,
+      "previewCount": 1,
+      "changedFiles": 1,
+      "totalAddedLines": 1,
+      "totalRemovedLines": 1
+    },
+    {
+      "caseId": "patch-dry-run-reject-unsafe-proposed-patch",
+      "expectedDecision": "reject",
+      "actualDecision": "reject",
+      "passed": true,
+      "issueCodes": [
+        "unsafe_repair_patch_content"
+      ],
+      "issueCount": 1,
+      "previewCount": 1,
+      "changedFiles": 1,
+      "totalAddedLines": 1,
+      "totalRemovedLines": 4
+    }
+  ],
+  "jsonPath": "/Users/oguzhanuyar/Desktop/bounded-dllm-agent-lab/reports/patch-application-dry-run-fixture-suite/2026-07-14T19-06-44-865Z-patch-application-dry-run-fixture-suite.json",
+  "markdownPath": "/Users/oguzhanuyar/Desktop/bounded-dllm-agent-lab/reports/patch-application-dry-run-fixture-suite/2026-07-14T19-06-44-865Z-patch-application-dry-run-fixture-suite.md"
+}

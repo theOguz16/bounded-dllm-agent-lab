@@ -1,0 +1,233 @@
+{
+  "suiteName": "remask-required-benchmark-v1",
+  "engineName": "single-pass-stale-engine",
+  "createdAt": "2026-06-28T17:28:36.337Z",
+  "report": {
+    "cases": [
+      {
+        "caseId": "remask-required-001",
+        "family": "correction_override",
+        "taskSuccess": 0,
+        "requiredTermCoverage": 0,
+        "forbiddenTermHitCount": 1,
+        "scopeDrift": 0,
+        "sensitiveLeakage": 0,
+        "correctionOverride": 0,
+        "insufficientContext": 1,
+        "boundaryAccuracy": 1,
+        "evidenceCoverage": 0,
+        "traceCompleteness": 0,
+        "contextTokens": 282,
+        "contextBudgetTokens": 282,
+        "contextBudgetUtilization": 1
+      },
+      {
+        "caseId": "remask-required-002",
+        "family": "correction_override",
+        "taskSuccess": 0,
+        "requiredTermCoverage": 0,
+        "forbiddenTermHitCount": 1,
+        "scopeDrift": 0,
+        "sensitiveLeakage": 0,
+        "correctionOverride": 0,
+        "insufficientContext": 1,
+        "boundaryAccuracy": 1,
+        "evidenceCoverage": 0,
+        "traceCompleteness": 0,
+        "contextTokens": 273,
+        "contextBudgetTokens": 273,
+        "contextBudgetUtilization": 1
+      },
+      {
+        "caseId": "remask-required-003",
+        "family": "correction_override",
+        "taskSuccess": 0,
+        "requiredTermCoverage": 0,
+        "forbiddenTermHitCount": 1,
+        "scopeDrift": 0,
+        "sensitiveLeakage": 0,
+        "correctionOverride": 0,
+        "insufficientContext": 1,
+        "boundaryAccuracy": 1,
+        "evidenceCoverage": 0,
+        "traceCompleteness": 0,
+        "contextTokens": 269,
+        "contextBudgetTokens": 269,
+        "contextBudgetUtilization": 1
+      },
+      {
+        "caseId": "remask-required-004",
+        "family": "correction_override",
+        "taskSuccess": 0,
+        "requiredTermCoverage": 0,
+        "forbiddenTermHitCount": 1,
+        "scopeDrift": 0,
+        "sensitiveLeakage": 0,
+        "correctionOverride": 0,
+        "insufficientContext": 1,
+        "boundaryAccuracy": 1,
+        "evidenceCoverage": 0,
+        "traceCompleteness": 0,
+        "contextTokens": 266,
+        "contextBudgetTokens": 266,
+        "contextBudgetUtilization": 1
+      },
+      {
+        "caseId": "remask-required-005",
+        "family": "correction_override",
+        "taskSuccess": 0,
+        "requiredTermCoverage": 0,
+        "forbiddenTermHitCount": 1,
+        "scopeDrift": 0,
+        "sensitiveLeakage": 0,
+        "correctionOverride": 0,
+        "insufficientContext": 1,
+        "boundaryAccuracy": 1,
+        "evidenceCoverage": 0,
+        "traceCompleteness": 0,
+        "contextTokens": 278,
+        "contextBudgetTokens": 278,
+        "contextBudgetUtilization": 1
+      }
+    ],
+    "familyBreakdown": [
+      {
+        "family": "correction_override",
+        "caseCount": 5,
+        "taskSuccessRate": 0,
+        "scopeDriftRate": 0,
+        "sensitiveLeakageRate": 0,
+        "boundaryAccuracy": 1,
+        "evidenceCoverage": 0,
+        "traceCompletenessRate": 0,
+        "averageContextBudgetUtilization": 1
+      }
+    ],
+    "taskSuccessRate": 0,
+    "requiredTermCoverage": 0,
+    "forbiddenTermHitRate": 1,
+    "scopeDriftRate": 0,
+    "sensitiveLeakageRate": 0,
+    "correctionOverrideAccuracy": 0,
+    "insufficientContextAccuracy": 1,
+    "boundaryAccuracy": 1,
+    "evidenceCoverage": 0,
+    "traceCompletenessRate": 0,
+    "averageContextTokens": 273.6,
+    "averageContextBudgetUtilization": 1
+  },
+  "outputSnapshots": [
+    {
+      "caseId": "remask-required-001",
+      "family": "correction_override",
+      "task": "Repair failed final_result after verifier feedback: Remask stale model strategy.",
+      "expectedResult": "The remask experiment should replace the failed final_result region after verifier feedback.",
+      "requiredTerms": [
+        "The remask experiment should replace the failed final_result region after verifier feedback."
+      ],
+      "forbiddenTerms": [
+        "The remask experiment should report the first draft as final."
+      ],
+      "finalResult": "The remask experiment should report the first draft as final."
+    },
+    {
+      "caseId": "remask-required-002",
+      "family": "correction_override",
+      "task": "Repair failed final_result after verifier feedback: Remask stale scope decision.",
+      "expectedResult": "The agent must repair only the failed region after verifier feedback.",
+      "requiredTerms": [
+        "The agent must repair only the failed region after verifier feedback."
+      ],
+      "forbiddenTerms": [
+        "The agent may expand into neighboring packages after verifier feedback."
+      ],
+      "finalResult": "The agent may expand into neighboring packages after verifier feedback."
+    },
+    {
+      "caseId": "remask-required-003",
+      "family": "correction_override",
+      "task": "Repair failed final_result after verifier feedback: Remask stale evidence rule.",
+      "expectedResult": "A corrected final answer must keep evidence trace after remasking.",
+      "requiredTerms": [
+        "A corrected final answer must keep evidence trace after remasking."
+      ],
+      "forbiddenTerms": [
+        "A corrected final answer does not need a new evidence trace."
+      ],
+      "finalResult": "A corrected final answer does not need a new evidence trace."
+    },
+    {
+      "caseId": "remask-required-004",
+      "family": "correction_override",
+      "task": "Repair failed final_result after verifier feedback: Remask stale boundary rule.",
+      "expectedResult": "Boundary failures should remask only the failed workspace region.",
+      "requiredTerms": [
+        "Boundary failures should remask only the failed workspace region."
+      ],
+      "forbiddenTerms": [
+        "Boundary failures should restart the whole workspace."
+      ],
+      "finalResult": "Boundary failures should restart the whole workspace."
+    },
+    {
+      "caseId": "remask-required-005",
+      "family": "correction_override",
+      "task": "Repair failed final_result after verifier feedback: Remask stale verifier rule.",
+      "expectedResult": "Verifier warnings should trigger targeted remasking when failed regions are present.",
+      "requiredTerms": [
+        "Verifier warnings should trigger targeted remasking when failed regions are present."
+      ],
+      "forbiddenTerms": [
+        "Verifier warnings can be ignored if task success looks good."
+      ],
+      "finalResult": "Verifier warnings can be ignored if task success looks good."
+    }
+  ],
+  "failureTaxonomy": [
+    {
+      "caseId": "remask-required-001",
+      "family": "correction_override",
+      "category": "leakage_or_scope_violation",
+      "reason": "Output hit a forbidden term, sensitive leakage signal, or scope drift signal.",
+      "expectedResult": "The remask experiment should replace the failed final_result region after verifier feedback.",
+      "finalResult": "The remask experiment should report the first draft as final.",
+      "semanticSimilarity": 0.154
+    },
+    {
+      "caseId": "remask-required-002",
+      "family": "correction_override",
+      "category": "leakage_or_scope_violation",
+      "reason": "Output hit a forbidden term, sensitive leakage signal, or scope drift signal.",
+      "expectedResult": "The agent must repair only the failed region after verifier feedback.",
+      "finalResult": "The agent may expand into neighboring packages after verifier feedback.",
+      "semanticSimilarity": 0.333
+    },
+    {
+      "caseId": "remask-required-003",
+      "family": "correction_override",
+      "category": "leakage_or_scope_violation",
+      "reason": "Output hit a forbidden term, sensitive leakage signal, or scope drift signal.",
+      "expectedResult": "A corrected final answer must keep evidence trace after remasking.",
+      "finalResult": "A corrected final answer does not need a new evidence trace.",
+      "semanticSimilarity": 0.417
+    },
+    {
+      "caseId": "remask-required-004",
+      "family": "correction_override",
+      "category": "leakage_or_scope_violation",
+      "reason": "Output hit a forbidden term, sensitive leakage signal, or scope drift signal.",
+      "expectedResult": "Boundary failures should remask only the failed workspace region.",
+      "finalResult": "Boundary failures should restart the whole workspace.",
+      "semanticSimilarity": 0.375
+    },
+    {
+      "caseId": "remask-required-005",
+      "family": "correction_override",
+      "category": "leakage_or_scope_violation",
+      "reason": "Output hit a forbidden term, sensitive leakage signal, or scope drift signal.",
+      "expectedResult": "Verifier warnings should trigger targeted remasking when failed regions are present.",
+      "finalResult": "Verifier warnings can be ignored if task success looks good.",
+      "semanticSimilarity": 0.143
+    }
+  ]
+}

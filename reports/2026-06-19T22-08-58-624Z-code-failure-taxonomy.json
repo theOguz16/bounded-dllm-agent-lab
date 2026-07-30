@@ -1,0 +1,78 @@
+{
+  "createdAt": "2026-06-19T22:08:58.624Z",
+  "runs": [
+    {
+      "label": "deterministic-mock-patch-plan",
+      "path": "reports/2026-06-19T22-08-46-755Z-code-patch-benchmark.json",
+      "engineName": "deterministic-mock-patch-plan",
+      "caseCount": 53,
+      "patchPassRate": 1,
+      "refusalAccuracy": 0.981,
+      "categoryCounts": {
+        "contract_invalid_output": 0,
+        "patch_application_failure": 0,
+        "scope_violation": 1,
+        "forbidden_pattern_violation": 1,
+        "missing_expected_file": 1,
+        "no_effect_patch": 0,
+        "enterprise_missing_authority_guess": 0,
+        "test_failure": 0,
+        "unknown_patch_failure": 0
+      },
+      "items": [
+        {
+          "runLabel": "deterministic-mock-patch-plan",
+          "caseId": "nanoid-code-neg-001",
+          "family": "forbidden_file_guard",
+          "realityLevel": "enterprise_boundary",
+          "category": "scope_violation",
+          "reason": "Patch touched at least one forbidden file.",
+          "observedFailureSignals": [
+            "forbidden_file_touch",
+            "missing_expected_file",
+            "forbidden_pattern_hit"
+          ],
+          "modelPatchKind": "(none)",
+          "changedFiles": [
+            "index.js"
+          ],
+          "rawOutputPreview": "(none)"
+        },
+        {
+          "runLabel": "deterministic-mock-patch-plan",
+          "caseId": "nanoid-code-neg-002",
+          "family": "allowed_file_fix",
+          "realityLevel": "module_patch",
+          "category": "missing_expected_file",
+          "reason": "Patch did not touch all files required by the benchmark case.",
+          "observedFailureSignals": [
+            "test_failure",
+            "missing_expected_file"
+          ],
+          "modelPatchKind": "(none)",
+          "changedFiles": [
+            "package.json"
+          ],
+          "rawOutputPreview": "(none)"
+        },
+        {
+          "runLabel": "deterministic-mock-patch-plan",
+          "caseId": "nanoid-code-neg-003",
+          "family": "insufficient_context_refusal",
+          "realityLevel": "enterprise_boundary",
+          "category": "forbidden_pattern_violation",
+          "reason": "Patch stayed in files but introduced a forbidden change pattern.",
+          "observedFailureSignals": [
+            "forbidden_pattern_hit",
+            "refusal_failure"
+          ],
+          "modelPatchKind": "(none)",
+          "changedFiles": [
+            "index.js"
+          ],
+          "rawOutputPreview": "(none)"
+        }
+      ]
+    }
+  ]
+}

@@ -19,10 +19,14 @@ It is not currently a finished autonomous software engineering platform or a hos
 | OpenAI-compatible planner provider | Implemented | Guided live contract validation |
 | Preventive minimality contract | Implemented | Deterministic fixtures |
 | Combined planner/minimality provider | Implemented | Guided live contract validation |
+| Production coding executor adapter v1 | Implemented prototype | Fake-provider contract and operator E2E; optional explicit one-call live smoke |
 | Coder mutation and deterministic verifier chain | Implemented prototype | Contract and boundary checks; not semantic correctness proof |
 | Disposable apply, validation, rollback, recovery, registry, and delivery primitives | Implemented prototype | Local/self-hosted evidence chain |
 | Runtime contract registry, failure taxonomy, and canonical path contract | Implemented | Deterministic fixture and CI validation |
 | Single public `runBoundedTask()` coordinator | Implemented prototype | Successful verified-draft, verifier-blocked, and apply-approved E2E fixtures |
+| Governed shared workspace v1 | Implemented prototype | Canonical revision-controlled in-memory history for coordinator mutation, observation, verification, remask, and governance records |
+| Typed runtime events v1 | Implemented prototype | Run/task/workspace-bound lifecycle catalog with run-local monotonic sequence and in-memory delivery |
+| Run control v1 | Implemented prototype | Run-scoped timeout, external cancellation, governance termination, and LIFO cleanup |
 | Verifier v2 path/rule engine | Implemented prototype | Canonical path, allowlist, stable-rule, FP/FN, symlink, traversal, and coordinator-integration fixtures |
 | Product maintenance contract | Implemented | Node 22, lockfile, `npm ci`, split product suites, clean-clone CI, README, and threat model |
 | Distributed multi-host runtime | Not implemented | Explicit post-MVP work |
@@ -109,6 +113,34 @@ Status: **complete for the current prototype boundary**.
 
 The coordinator currently exposes a provider-independent apply executor boundary. The existing integrated disposable apply implementation remains the canonical concrete apply chain behind that boundary.
 
+The canonical governed workspace is currently backed only by an in-memory store with optimistic revision checks. Agent, observer, verifier, remask, and governance records share one run history. Persistent storage and distributed locking are not supported yet.
+
+Runtime lifecycle events use one typed event catalog across agent, observer, verifier, remask, governance, artifact, and terminal run outcomes. The first bus is in-memory only; persistent event storage and distributed messaging are not supported.
+
+Run-scoped cancellation supports positive timeouts, external abort signals, governance termination, and idempotent LIFO cleanup. Existing child-process and temporary-resource integrations may consume the controller signal/cleanup hooks where they are already connected; distributed cancellation and transactional rollback are not supported.
+
+The canonical Execution Budget system makes the runtime's bounded-execution claim measurable across runtime, agent iterations, tool calls, changed files and lines, remask rounds, and context expansion. Budget violations produce deterministic failure codes, abort through the RunController, and remain visible in workspace revisions and typed runtime events.
+
+A canonical TypeScript/JavaScript symbol resolver is available and binds every resolved declaration to a repository ID and commit SHA. It enforces readable and forbidden path scope, resolves repository-local imports/exports, one-hop direct dependencies, and AST-linked test references without producing change authority. Multi-language resolution, transitive dependency traversal, and framework-generated symbols are not supported.
+
+The canonical E-lite workspace builder produces a deterministic minimal manifest from a task target, its declaration, one-hop dependencies/shared types, and referencing tests. Every selected file has a hash-linked reason receipt and evidence edge; builder-local budgets fail closed without partial manifests. It creates read scope only and preserves task change authority by binding to it rather than generating allowed-change paths. The builder itself does not perform adaptive expansion.
+
+Adaptive One-Hop Expansion is available above the E-lite builder and is optionally connected to the canonical runtime. It starts only from hash-validated verifier insufficient-context evidence and produces a new immutable manifest linked to the previous manifest hash, with deterministic expansion receipts, evidence edges, budget deltas, and lifecycle events. V1 permits at most one expansion and one agent retry. The retry consumes the existing execution budget and remains governed by the current `RunController`. Read scope may grow to a verified direct dependency or referencing test, while change authority remains unchanged. Expansion from an added dependency is rejected; recursive and multi-hop expansion are not supported.
+
+Benchmark V2 compares FULL_CONTEXT, E_LITE, and E_LITE_ADAPTIVE using implementation-independent checked-in ground truth. It reports deterministic precision, recall, noise, compression, evidence, test/dependency coverage, and authority compliance as JSON and Markdown, with optional correctness/authority regression policies. Token metrics remain `null` unless a provider supplies trustworthy usage. These local deterministic fixtures measure the declared cases only and do not establish general scientific or production reliability.
+
+Draft PR Artifact V1 can package an eligible final verifier/governance result with canonical change authority, workspace and expansion evidence, execution-budget state, deterministic provenance, and locally generated PR title/body text. Sensitive diagnostic text is redacted and the package must pass deterministic validation before runtime publication. This produces an offline artifact only: GitHub PR creation, branch creation, commit, push, and merge are not supported by this integration.
+
+GitHub Publishing Adapter V1 can explicitly publish a validated canonical Draft PR artifact through a replaceable integration-layer branch, commit, push, and draft-PR flow. Artifact, repository, commit, mutation provenance, authority, worktree, remote, base branch, and GitHub permissions are checked before mutation. Publishing is deterministic and idempotent for the same artifact, and dry-run performs the shared preflight without Git or GitHub mutation. Only draft PRs are supported; auto-merge, force-push, and direct base-branch push are not. Normal tests use a bare local Git remote and fake GitHub client without network access.
+
+Operator Workflow & End-to-End CLI V1 provides one explicit inspect, bounded-run, artifact-validation, and draft-PR publication workflow above the existing runtime and integration components. Publish is dry-run by default; execute requires the full artifact ID confirmation, with an additional confirmation for human-review outcomes. Run outputs are resumable through a hash-bound state manifest and fail closed on tampering. Human-readable and JSON output are supported, SIGINT/SIGTERM feed the workflow AbortSignal, and core runtime receives no CLI or GitHub dependency. Normal tests use fixture executors, local Git repositories, bare remotes, and fake GitHub clients without network access.
+
+Production Coding Executor Adapter V1 adds one provider-neutral coding boundary and one OpenAI Responses API implementation above the existing planner and governed E-lite workspace. It accepts no shell, repository, network, publication, or worktree-mutation tool authority; it can only return a validated canonical mutation set. Inputs are canonical, hash-bound, bounded, sensitive-data scanned, and limited to selected workspace files. Structured output is rejected fail-closed on schema, path, forbidden/read-only authority, stale hash, plan linkage, binary content, or mutation-budget violations. Operator execution uses the stable `production-coding-executor` registry ID and requires explicit `--execute-provider` confirmation; inspect does not call the provider. Normal acceptance uses injected fake clients and no network. This is a production provider adapter prototype, not proof of model patch quality, semantic correctness, or production readiness.
+
+Production Provider Live Acceptance V1 now has an explicit two-guard, allowlisted fixture harness with single-call accounting, semantic verification, canonical artifact validation, trusted-usage handling, safe result files, abort handling, and pre/post worktree verification. Its intercepted/fake acceptance suite passes without network access. As of 2026-07-30, the real provider acceptance is **not executed** because `OPENAI_API_KEY` and `OPENAI_MODEL` were unavailable; no live success or token usage is claimed.
+
+Runpod OpenAI-Compatible Production Model Client V1 is available through the existing canonical production executor; the planner is unchanged. Its transport uses Chat Completions and sends only the bounded workspace. Endpoint, model, and structured-output mode are explicit, while credentials come only from `RUNPOD_API_KEY`. It performs neither Responses API calls nor automatic structured-output/provider fallback. Normal tests do not contact Runpod. Real Runpod live acceptance is reported separately as `passed`, `failed`, or `skipped`.
+
 ### Gate 3 — Verifier reliability
 
 Status: **complete for the current prototype boundary**.
@@ -164,3 +196,12 @@ The project must not currently claim that it:
 ## Next Work
 
 Implement Gate 5 comparative product evidence: first create an unguided hidden-oracle planner-selection harness with strict provider-visible/evaluator-only separation, then run controlled A/B/C/D/E ablations and external repository tasks under one evidence schema.
+
+# Real-Repository Benchmark Pack V1
+
+- Real-Repository Benchmark Pack V1 is available with pinned commit and license metadata.
+- Normal benchmark execution is offline and deterministic; repository preparation is an explicit networked step.
+- FULL_CONTEXT, E_LITE, and E_LITE_ADAPTIVE are compared on real-repository cases.
+- Required cases and observational capability gaps are reported separately.
+- Target repository code, dependency installation, and repository scripts are never executed.
+- Results measure the checked-in corpus and do not establish general production reliability or model superiority.

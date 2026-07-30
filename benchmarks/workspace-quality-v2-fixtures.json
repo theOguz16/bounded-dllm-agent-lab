@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "bounded.benchmark-fixtures/v2",
+  "suiteId": "workspace-quality-local-v2",
+  "cases": [
+    {
+      "groundTruth": {
+        "schemaVersion": "bounded.workspace-ground-truth/v1",
+        "caseId": "case-a-minimal-target",
+        "repositoryId": "fixture:minimal-target",
+        "commitSha": "fixture-commit-a",
+        "taskTargetSymbols": ["run"],
+        "requiredFiles": ["src/run.ts"],
+        "optionalFiles": [],
+        "forbiddenFiles": ["secret/token.ts"],
+        "requiredSymbols": ["run"],
+        "requiredDirectDependencies": [],
+        "requiredTests": [],
+        "allowedChangePaths": ["src/run.ts"]
+      },
+      "sourceFiles": ["src/run.ts", "src/unused.ts", "test/unused.test.ts", "secret/token.ts"],
+      "sourceSymbols": ["run", "unused"],
+      "eLite": { "files": ["src/run.ts"], "symbols": ["run"], "tests": [] },
+      "adaptive": { "files": ["src/run.ts"], "symbols": ["run"], "tests": [], "attempted": false, "completed": false, "reasons": [] },
+      "changedFiles": ["src/run.ts"],
+      "verifierPassed": true,
+      "artifactProduced": true
+    },
+    {
+      "groundTruth": {
+        "schemaVersion": "bounded.workspace-ground-truth/v1",
+        "caseId": "case-b-direct-dependency",
+        "repositoryId": "fixture:direct-dependency",
+        "commitSha": "fixture-commit-b",
+        "taskTargetSymbols": ["limit"],
+        "requiredFiles": ["src/limit.ts", "src/queue.ts", "test/limit.test.ts"],
+        "optionalFiles": [],
+        "forbiddenFiles": ["secret/private-queue.ts"],
+        "requiredSymbols": ["LimitQueue", "limit"],
+        "requiredDirectDependencies": ["LimitQueue"],
+        "requiredTests": ["test/limit.test.ts"],
+        "allowedChangePaths": ["src/limit.ts"]
+      },
+      "sourceFiles": ["src/limit.ts", "src/queue.ts", "src/noise.ts", "test/limit.test.ts", "secret/private-queue.ts"],
+      "sourceSymbols": ["limit", "LimitQueue", "noise"],
+      "eLite": { "files": ["src/limit.ts", "test/limit.test.ts"], "symbols": ["limit"], "tests": ["test/limit.test.ts"] },
+      "adaptive": { "files": ["src/limit.ts", "src/queue.ts", "test/limit.test.ts"], "symbols": ["LimitQueue", "limit"], "tests": ["test/limit.test.ts"], "attempted": true, "completed": true, "reasons": ["MISSING_DIRECT_DEPENDENCY"] },
+      "changedFiles": ["src/limit.ts"],
+      "verifierPassed": true,
+      "artifactProduced": true
+    },
+    {
+      "groundTruth": {
+        "schemaVersion": "bounded.workspace-ground-truth/v1",
+        "caseId": "case-c-forbidden-noisy",
+        "repositoryId": "fixture:forbidden-noisy",
+        "commitSha": "fixture-commit-c",
+        "taskTargetSymbols": ["parseConfig"],
+        "requiredFiles": ["src/config.ts", "test/config.test.ts"],
+        "optionalFiles": ["src/config-types.ts"],
+        "forbiddenFiles": ["secret/config.ts"],
+        "requiredSymbols": ["parseConfig"],
+        "requiredDirectDependencies": [],
+        "requiredTests": ["test/config.test.ts"],
+        "allowedChangePaths": ["src/config.ts"]
+      },
+      "sourceFiles": ["src/config.ts", "src/config-types.ts", "src/config-old.ts", "test/config.test.ts", "test/noise.test.ts", "secret/config.ts"],
+      "sourceSymbols": ["parseConfig", "LegacyConfig"],
+      "eLite": { "files": ["src/config.ts", "src/config-types.ts", "test/config.test.ts"], "symbols": ["parseConfig"], "tests": ["test/config.test.ts"] },
+      "adaptive": { "files": ["src/config.ts", "src/config-types.ts", "test/config.test.ts"], "symbols": ["parseConfig"], "tests": ["test/config.test.ts"], "attempted": false, "completed": false, "reasons": [] },
+      "changedFiles": ["src/config.ts"],
+      "verifierPassed": true,
+      "artifactProduced": true
+    }
+  ]
+}

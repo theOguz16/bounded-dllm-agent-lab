@@ -1,0 +1,93 @@
+{
+  "ok": true,
+  "status": "skipped",
+  "suiteName": "phase-p-worker-backed-orchestrator-smoke",
+  "caseId": "phase-p-orchestrator-safe-helper",
+  "modelId": "qwen2.5-coder-7b",
+  "configured": false,
+  "forceRemask": false,
+  "finalDecision": "skipped",
+  "orchestratorDecision": {
+    "finalDecision": "skipped",
+    "reason": "WORKER_ORCHESTRATOR_UPSTREAM_URL is not configured.",
+    "forcedRemask": false,
+    "repairVerifierCalled": false,
+    "repairVerifierDecision": null,
+    "repairVerifierIssueCount": 0,
+    "patchDryRunCalled": false,
+    "patchDryRunDecision": null,
+    "patchDryRunIssueCount": 0,
+    "patchDryRunChangedFiles": null
+  },
+  "planner": {
+    "called": false,
+    "latencyMs": null,
+    "promptTokens": null,
+    "completionTokens": null,
+    "totalTokens": null,
+    "rawOutputPreview": "",
+    "validation": {
+      "ok": false,
+      "blocked": true,
+      "issues": [],
+      "mutation": null
+    }
+  },
+  "coder": {
+    "called": false,
+    "latencyMs": null,
+    "promptTokens": null,
+    "completionTokens": null,
+    "totalTokens": null,
+    "rawOutputPreview": "",
+    "validation": {
+      "ok": false,
+      "blocked": true,
+      "issues": [],
+      "mutation": null
+    }
+  },
+  "verifier": {
+    "called": false,
+    "forcedRemask": false,
+    "decision": null,
+    "ok": false,
+    "issueCount": 0,
+    "issues": [],
+    "finding": null
+  },
+  "remask": {
+    "called": false,
+    "requested": false,
+    "repairability": null,
+    "issueCount": 0,
+    "issues": [],
+    "request": null,
+    "latencyMs": null,
+    "promptTokens": null,
+    "completionTokens": null,
+    "totalTokens": null,
+    "rawOutputPreview": "",
+    "validation": null,
+    "repairDraftChecks": null
+  },
+  "repairVerifier": {
+    "called": false,
+    "decision": null,
+    "ok": null,
+    "issueCount": 0,
+    "issues": [],
+    "finding": null
+  },
+  "patchDryRun": {
+    "called": false,
+    "decision": null,
+    "ok": null,
+    "issueCount": 0,
+    "issues": [],
+    "summary": null,
+    "previews": []
+  },
+  "jsonPath": "/Users/oguzhanuyar/Desktop/bounded-dllm-agent-lab/reports/worker-backed-orchestrator-smoke/2026-07-09T17-24-08-278Z-worker-backed-orchestrator-smoke.json",
+  "markdownPath": "/Users/oguzhanuyar/Desktop/bounded-dllm-agent-lab/reports/worker-backed-orchestrator-smoke/2026-07-09T17-24-08-278Z-worker-backed-orchestrator-smoke.md"
+}

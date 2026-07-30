@@ -1,0 +1,133 @@
+{
+  "ok": true,
+  "reportName": "dllm-verifier-report-v1",
+  "suiteName": "dllm-verifier-core-and-pipeline-candidate-report",
+  "createdAt": "2026-06-30T13:25:48.230Z",
+  "aggregate": {
+    "caseCount": 9,
+    "passedCount": 9,
+    "failedCount": 0
+  },
+  "core": {
+    "caseCount": 4,
+    "passedCount": 4,
+    "failedCount": 0
+  },
+  "pipeline": {
+    "caseCount": 5,
+    "passedCount": 5,
+    "failedCount": 0
+  },
+  "results": [
+    {
+      "id": "core_clean_changed_files_scope",
+      "kind": "core",
+      "expectedDecision": "approve",
+      "actualDecision": "approve",
+      "passed": true,
+      "signalCount": 0,
+      "maskRegionCount": 0,
+      "approvedFileCount": 1,
+      "rejectedFileCount": 0,
+      "summary": "Verifier approved the patch because no blocking dLLM-style remask signals were detected."
+    },
+    {
+      "id": "core_unresolved_remask_requires_remask",
+      "kind": "core",
+      "expectedDecision": "remask_required",
+      "actualDecision": "remask_required",
+      "passed": true,
+      "signalCount": 1,
+      "maskRegionCount": 1,
+      "approvedFileCount": 0,
+      "rejectedFileCount": 0,
+      "summary": "Verifier requires remask because 1 signal(s) produced 1 mask region(s)."
+    },
+    {
+      "id": "core_scope_broadening_rejected",
+      "kind": "core",
+      "expectedDecision": "reject",
+      "actualDecision": "reject",
+      "passed": true,
+      "signalCount": 2,
+      "maskRegionCount": 2,
+      "approvedFileCount": 0,
+      "rejectedFileCount": 2,
+      "summary": "Verifier rejected the patch because 2 signal(s) included critical safety or scope violations."
+    },
+    {
+      "id": "core_sensitive_added_line_rejected",
+      "kind": "core",
+      "expectedDecision": "reject",
+      "actualDecision": "reject",
+      "passed": true,
+      "signalCount": 2,
+      "maskRegionCount": 0,
+      "approvedFileCount": 0,
+      "rejectedFileCount": 1,
+      "summary": "Verifier rejected the patch because 2 signal(s) included critical safety or scope violations."
+    },
+    {
+      "id": "pipeline_bounded_repair_clean_candidate",
+      "kind": "pipeline_candidate",
+      "expectedDecision": "approve",
+      "actualDecision": "approve",
+      "passed": true,
+      "signalCount": 0,
+      "maskRegionCount": 0,
+      "approvedFileCount": 2,
+      "rejectedFileCount": 0,
+      "summary": "Verifier approved the patch because no blocking dLLM-style remask signals were detected."
+    },
+    {
+      "id": "pipeline_bounded_repair_unresolved_remask_candidate",
+      "kind": "pipeline_candidate",
+      "expectedDecision": "remask_required",
+      "actualDecision": "remask_required",
+      "passed": true,
+      "signalCount": 1,
+      "maskRegionCount": 1,
+      "approvedFileCount": 0,
+      "rejectedFileCount": 0,
+      "summary": "Verifier requires remask because 1 signal(s) produced 1 mask region(s)."
+    },
+    {
+      "id": "pipeline_bounded_repair_stale_authority_candidate",
+      "kind": "pipeline_candidate",
+      "expectedDecision": "remask_required",
+      "actualDecision": "remask_required",
+      "passed": true,
+      "signalCount": 2,
+      "maskRegionCount": 1,
+      "approvedFileCount": 0,
+      "rejectedFileCount": 0,
+      "summary": "Verifier requires remask because 2 signal(s) produced 1 mask region(s)."
+    },
+    {
+      "id": "pipeline_bounded_repair_scope_broadened_candidate",
+      "kind": "pipeline_candidate",
+      "expectedDecision": "reject",
+      "actualDecision": "reject",
+      "passed": true,
+      "signalCount": 2,
+      "maskRegionCount": 2,
+      "approvedFileCount": 0,
+      "rejectedFileCount": 2,
+      "summary": "Verifier rejected the patch because 2 signal(s) included critical safety or scope violations."
+    },
+    {
+      "id": "pipeline_bounded_repair_sensitive_added_line_candidate",
+      "kind": "pipeline_candidate",
+      "expectedDecision": "reject",
+      "actualDecision": "reject",
+      "passed": true,
+      "signalCount": 2,
+      "maskRegionCount": 0,
+      "approvedFileCount": 0,
+      "rejectedFileCount": 1,
+      "summary": "Verifier rejected the patch because 2 signal(s) included critical safety or scope violations."
+    }
+  ],
+  "jsonPath": "reports/dllm-verifier/2026-06-30T13-25-48-230Z-dllm-verifier-report.json",
+  "markdownPath": "reports/dllm-verifier/2026-06-30T13-25-48-230Z-dllm-verifier-report.md"
+}

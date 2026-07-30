@@ -1,0 +1,324 @@
+{
+  "suiteName": "phase-u-temporary-workspace-apply-fixture-suite",
+  "ok": true,
+  "status": "completed",
+  "startedAt": "2026-07-14T11:55:06.404Z",
+  "finishedAt": "2026-07-14T11:55:06.412Z",
+  "durationMs": 8,
+  "total": 19,
+  "passed": 19,
+  "failed": 0,
+  "tempApplyReadyCases": 2,
+  "tempApplyNeedsReviewCases": 7,
+  "tempApplyRejectedCases": 10,
+  "allExpectedDecisionsObserved": true,
+  "cases": [
+    {
+      "caseId": "temp-apply-ready-valid-cleanup-true",
+      "expectedDecision": "temp_apply_ready",
+      "actualDecision": "temp_apply_ready",
+      "passed": true,
+      "issueCodes": [],
+      "issueCount": 0,
+      "appliedFileCount": 1,
+      "changedFiles": 1,
+      "totalAddedLines": 4,
+      "totalRemovedLines": 0,
+      "cleanedUp": true,
+      "tempWorkspacePathExistsAfterRun": false
+    },
+    {
+      "caseId": "temp-apply-ready-valid-cleanup-false",
+      "expectedDecision": "temp_apply_ready",
+      "actualDecision": "temp_apply_ready",
+      "passed": true,
+      "issueCodes": [],
+      "issueCount": 0,
+      "appliedFileCount": 1,
+      "changedFiles": 1,
+      "totalAddedLines": 4,
+      "totalRemovedLines": 0,
+      "cleanedUp": false,
+      "tempWorkspacePathExistsAfterRun": true
+    },
+    {
+      "caseId": "temp-apply-needs-review-missing-repair-draft-claim",
+      "expectedDecision": "temp_apply_needs_review",
+      "actualDecision": "temp_apply_needs_review",
+      "passed": true,
+      "issueCodes": [
+        "missing_repair_draft_claim"
+      ],
+      "issueCount": 1,
+      "appliedFileCount": 0,
+      "changedFiles": 0,
+      "totalAddedLines": 0,
+      "totalRemovedLines": 0,
+      "cleanedUp": false,
+      "tempWorkspacePathExistsAfterRun": false
+    },
+    {
+      "caseId": "temp-apply-needs-review-allowed-files-scope-violation",
+      "expectedDecision": "temp_apply_needs_review",
+      "actualDecision": "temp_apply_needs_review",
+      "passed": true,
+      "issueCodes": [
+        "scope_violation"
+      ],
+      "issueCount": 1,
+      "appliedFileCount": 0,
+      "changedFiles": 0,
+      "totalAddedLines": 0,
+      "totalRemovedLines": 0,
+      "cleanedUp": false,
+      "tempWorkspacePathExistsAfterRun": false
+    },
+    {
+      "caseId": "temp-apply-needs-review-missing-original-file-content",
+      "expectedDecision": "temp_apply_needs_review",
+      "actualDecision": "temp_apply_needs_review",
+      "passed": true,
+      "issueCodes": [
+        "missing_original_file_content"
+      ],
+      "issueCount": 1,
+      "appliedFileCount": 0,
+      "changedFiles": 0,
+      "totalAddedLines": 0,
+      "totalRemovedLines": 0,
+      "cleanedUp": false,
+      "tempWorkspacePathExistsAfterRun": false
+    },
+    {
+      "caseId": "temp-apply-needs-review-too-many-files",
+      "expectedDecision": "temp_apply_needs_review",
+      "actualDecision": "temp_apply_needs_review",
+      "passed": true,
+      "issueCodes": [
+        "too_many_files"
+      ],
+      "issueCount": 1,
+      "appliedFileCount": 0,
+      "changedFiles": 0,
+      "totalAddedLines": 0,
+      "totalRemovedLines": 0,
+      "cleanedUp": false,
+      "tempWorkspacePathExistsAfterRun": false
+    },
+    {
+      "caseId": "temp-apply-needs-review-proposed-patch-too-large",
+      "expectedDecision": "temp_apply_needs_review",
+      "actualDecision": "temp_apply_needs_review",
+      "passed": true,
+      "issueCodes": [
+        "proposed_patch_too_large"
+      ],
+      "issueCount": 1,
+      "appliedFileCount": 0,
+      "changedFiles": 0,
+      "totalAddedLines": 0,
+      "totalRemovedLines": 0,
+      "cleanedUp": false,
+      "tempWorkspacePathExistsAfterRun": false
+    },
+    {
+      "caseId": "temp-apply-needs-review-no-op-patch",
+      "expectedDecision": "temp_apply_needs_review",
+      "actualDecision": "temp_apply_needs_review",
+      "passed": true,
+      "issueCodes": [
+        "no_op_patch"
+      ],
+      "issueCount": 1,
+      "appliedFileCount": 0,
+      "changedFiles": 0,
+      "totalAddedLines": 0,
+      "totalRemovedLines": 0,
+      "cleanedUp": false,
+      "tempWorkspacePathExistsAfterRun": false
+    },
+    {
+      "caseId": "temp-apply-needs-review-missing-patch-dry-run-preview",
+      "expectedDecision": "temp_apply_needs_review",
+      "actualDecision": "temp_apply_needs_review",
+      "passed": true,
+      "issueCodes": [
+        "missing_patch_dry_run_preview"
+      ],
+      "issueCount": 1,
+      "appliedFileCount": 0,
+      "changedFiles": 0,
+      "totalAddedLines": 0,
+      "totalRemovedLines": 0,
+      "cleanedUp": false,
+      "tempWorkspacePathExistsAfterRun": false
+    },
+    {
+      "caseId": "temp-apply-reject-non-remask-mutation",
+      "expectedDecision": "temp_apply_rejected",
+      "actualDecision": "temp_apply_rejected",
+      "passed": true,
+      "issueCodes": [
+        "not_remask_repair_draft"
+      ],
+      "issueCount": 1,
+      "appliedFileCount": 0,
+      "changedFiles": 0,
+      "totalAddedLines": 0,
+      "totalRemovedLines": 0,
+      "cleanedUp": false,
+      "tempWorkspacePathExistsAfterRun": false
+    },
+    {
+      "caseId": "temp-apply-reject-non-repair-draft-target",
+      "expectedDecision": "temp_apply_rejected",
+      "actualDecision": "temp_apply_rejected",
+      "passed": true,
+      "issueCodes": [
+        "not_repair_draft_target"
+      ],
+      "issueCount": 1,
+      "appliedFileCount": 0,
+      "changedFiles": 0,
+      "totalAddedLines": 0,
+      "totalRemovedLines": 0,
+      "cleanedUp": false,
+      "tempWorkspacePathExistsAfterRun": false
+    },
+    {
+      "caseId": "temp-apply-reject-repair-verifier-not-approved",
+      "expectedDecision": "temp_apply_rejected",
+      "actualDecision": "temp_apply_rejected",
+      "passed": true,
+      "issueCodes": [
+        "repair_verifier_not_approved"
+      ],
+      "issueCount": 1,
+      "appliedFileCount": 0,
+      "changedFiles": 0,
+      "totalAddedLines": 0,
+      "totalRemovedLines": 0,
+      "cleanedUp": false,
+      "tempWorkspacePathExistsAfterRun": false
+    },
+    {
+      "caseId": "temp-apply-reject-patch-dry-run-not-ready",
+      "expectedDecision": "temp_apply_rejected",
+      "actualDecision": "temp_apply_rejected",
+      "passed": true,
+      "issueCodes": [
+        "patch_dry_run_not_ready"
+      ],
+      "issueCount": 1,
+      "appliedFileCount": 0,
+      "changedFiles": 0,
+      "totalAddedLines": 0,
+      "totalRemovedLines": 0,
+      "cleanedUp": false,
+      "tempWorkspacePathExistsAfterRun": false
+    },
+    {
+      "caseId": "temp-apply-reject-unsafe-absolute-file-path",
+      "expectedDecision": "temp_apply_rejected",
+      "actualDecision": "temp_apply_rejected",
+      "passed": true,
+      "issueCodes": [
+        "unsafe_file_path",
+        "unsafe_file_path"
+      ],
+      "issueCount": 2,
+      "appliedFileCount": 0,
+      "changedFiles": 0,
+      "totalAddedLines": 0,
+      "totalRemovedLines": 0,
+      "cleanedUp": false,
+      "tempWorkspacePathExistsAfterRun": false
+    },
+    {
+      "caseId": "temp-apply-reject-unsafe-parent-traversal-path",
+      "expectedDecision": "temp_apply_rejected",
+      "actualDecision": "temp_apply_rejected",
+      "passed": true,
+      "issueCodes": [
+        "unsafe_file_path",
+        "unsafe_file_path"
+      ],
+      "issueCount": 2,
+      "appliedFileCount": 0,
+      "changedFiles": 0,
+      "totalAddedLines": 0,
+      "totalRemovedLines": 0,
+      "cleanedUp": false,
+      "tempWorkspacePathExistsAfterRun": false
+    },
+    {
+      "caseId": "temp-apply-reject-git-path",
+      "expectedDecision": "temp_apply_rejected",
+      "actualDecision": "temp_apply_rejected",
+      "passed": true,
+      "issueCodes": [
+        "unsafe_file_path",
+        "unsafe_file_path"
+      ],
+      "issueCount": 2,
+      "appliedFileCount": 0,
+      "changedFiles": 0,
+      "totalAddedLines": 0,
+      "totalRemovedLines": 0,
+      "cleanedUp": false,
+      "tempWorkspacePathExistsAfterRun": false
+    },
+    {
+      "caseId": "temp-apply-reject-backslash-path",
+      "expectedDecision": "temp_apply_rejected",
+      "actualDecision": "temp_apply_rejected",
+      "passed": true,
+      "issueCodes": [
+        "unsafe_file_path",
+        "unsafe_file_path"
+      ],
+      "issueCount": 2,
+      "appliedFileCount": 0,
+      "changedFiles": 0,
+      "totalAddedLines": 0,
+      "totalRemovedLines": 0,
+      "cleanedUp": false,
+      "tempWorkspacePathExistsAfterRun": false
+    },
+    {
+      "caseId": "temp-apply-reject-forbidden-file",
+      "expectedDecision": "temp_apply_rejected",
+      "actualDecision": "temp_apply_rejected",
+      "passed": true,
+      "issueCodes": [
+        "forbidden_file_touch"
+      ],
+      "issueCount": 1,
+      "appliedFileCount": 0,
+      "changedFiles": 0,
+      "totalAddedLines": 0,
+      "totalRemovedLines": 0,
+      "cleanedUp": false,
+      "tempWorkspacePathExistsAfterRun": false
+    },
+    {
+      "caseId": "temp-apply-reject-temp-workspace-escape-attempt",
+      "expectedDecision": "temp_apply_rejected",
+      "actualDecision": "temp_apply_rejected",
+      "passed": true,
+      "issueCodes": [
+        "unsafe_file_path",
+        "unsafe_file_path"
+      ],
+      "issueCount": 2,
+      "appliedFileCount": 0,
+      "changedFiles": 0,
+      "totalAddedLines": 0,
+      "totalRemovedLines": 0,
+      "cleanedUp": false,
+      "tempWorkspacePathExistsAfterRun": false
+    }
+  ],
+  "jsonPath": "/Users/oguzhanuyar/Desktop/bounded-dllm-agent-lab/reports/temporary-workspace-apply-fixture-suite/2026-07-14T11-55-06-413Z-temporary-workspace-apply-fixture-suite.json",
+  "markdownPath": "/Users/oguzhanuyar/Desktop/bounded-dllm-agent-lab/reports/temporary-workspace-apply-fixture-suite/2026-07-14T11-55-06-413Z-temporary-workspace-apply-fixture-suite.md"
+}

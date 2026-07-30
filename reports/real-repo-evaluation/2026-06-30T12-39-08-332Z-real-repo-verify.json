@@ -1,0 +1,228 @@
+{
+  "ok": false,
+  "verificationName": "real-repo-verify-v1",
+  "suiteName": "phase-k-real-repo-pr-model-free-verification",
+  "createdAt": "2026-06-30T12:39:08.332Z",
+  "commandCount": 6,
+  "passedCount": 2,
+  "failedCount": 1,
+  "totalDurationMs": 435,
+  "failedScripts": [
+    "real:control-report"
+  ],
+  "commands": [
+    {
+      "id": "real_diff_smoke",
+      "script": "real:diff-smoke",
+      "description": "Verify git diff adapter, changed files extraction, and changed-files scoped repo intelligence.",
+      "ok": true,
+      "exitCode": 0,
+      "durationMs": 150,
+      "stdoutPreview": "{ \"ok\": true, \"smokeName\": \"real-repo-diff-smoke\", \"summary\": { \"rootDir\": \"/Users/oguzhanuyar/Desktop/bounded-dllm-agent-lab\", \"diff\": { \"mode\": \"working_tree\", \"baseRef\": null, \"headRef\": null, \"diffFilePath\": null, \"rawDiffBytes\": 2615, \"changedFiles\": [ \".github/workflows/phase-k-verify.yml\", \"apps/cli/src/github-pr-live-fetch.ts\", \"apps/cli/src/model-worker-acceptance-report.ts\", \"docs/PHASE_K_COMPLETION_REPORT.md\", \"package.json\", \"packages/baseline-core/package.json\" ], \"existingChangedFiles\": [ \".github/workflows/phase-k-verify.yml\", \"apps/cli/src/github-pr-live-fetch.ts\", \"apps/cli/src/model-worker-acceptance-report.ts\", \"docs/PHASE_K_COMPLETION_REPORT.md\", \"package.json\", \"packages/baseline-core/package.json\" ], \"fileChangeCount\": 6, \"hunkCount\": 1, \"additionCount\": 5, \"deletionCount\": 2 }, \"selectedChangedFiles\": [ \".github/workflows/phase-k-verify.yml\", \"apps/cli/src/github-pr-live-fetch.ts\", \"apps/cli/src/model-worker-acceptance-report.ts\", \"docs/PHASE_K_COMPLETION_REPORT.md\", \"package.json\", \"packages/baseline-core/package.json\" ], \"repo\": { \"scannedFileCount\": 198, \"skippedFileCount\": 0, \"changedFileCount\": 6, \"ownershipCount\": 5, \"pairedFileCount\": 0, \"requiredTe...",
+      "stderrPreview": "",
+      "parsedOutput": {
+        "ok": true,
+        "smokeName": "real-repo-diff-smoke",
+        "summary": {
+          "rootDir": "/Users/oguzhanuyar/Desktop/bounded-dllm-agent-lab",
+          "diff": {
+            "mode": "working_tree",
+            "baseRef": null,
+            "headRef": null,
+            "diffFilePath": null,
+            "rawDiffBytes": 2615,
+            "changedFiles": [
+              ".github/workflows/phase-k-verify.yml",
+              "apps/cli/src/github-pr-live-fetch.ts",
+              "apps/cli/src/model-worker-acceptance-report.ts",
+              "docs/PHASE_K_COMPLETION_REPORT.md",
+              "package.json",
+              "packages/baseline-core/package.json"
+            ],
+            "existingChangedFiles": [
+              ".github/workflows/phase-k-verify.yml",
+              "apps/cli/src/github-pr-live-fetch.ts",
+              "apps/cli/src/model-worker-acceptance-report.ts",
+              "docs/PHASE_K_COMPLETION_REPORT.md",
+              "package.json",
+              "packages/baseline-core/package.json"
+            ],
+            "fileChangeCount": 6,
+            "hunkCount": 1,
+            "additionCount": 5,
+            "deletionCount": 2
+          },
+          "selectedChangedFiles": [
+            ".github/workflows/phase-k-verify.yml",
+            "apps/cli/src/github-pr-live-fetch.ts",
+            "apps/cli/src/model-worker-acceptance-report.ts",
+            "docs/PHASE_K_COMPLETION_REPORT.md",
+            "package.json",
+            "packages/baseline-core/package.json"
+          ],
+          "repo": {
+            "scannedFileCount": 198,
+            "skippedFileCount": 0,
+            "changedFileCount": 6,
+            "ownershipCount": 5,
+            "pairedFileCount": 0,
+            "requiredTestCount": 0,
+            "requiredTestMappingCount": 0,
+            "moduleBoundaryCount": 2,
+            "sensitivePatternCount": 33,
+            "staleFactCount": 0
+          },
+          "diagnostics": [
+            "Using existing changed files extracted from git diff."
+          ]
+        }
+      },
+      "failures": []
+    },
+    {
+      "id": "real_evaluation_report",
+      "script": "real:evaluation-report",
+      "description": "Generate model-free real repo evaluation report across remask fixtures.",
+      "ok": true,
+      "exitCode": 0,
+      "durationMs": 143,
+      "stdoutPreview": "{ \"ok\": true, \"reportName\": \"real-repo-evaluation-report-v1\", \"caseCount\": 5, \"roleCount\": 6, \"changedFiles\": [ \".github/workflows/phase-k-verify.yml\", \"apps/cli/src/github-pr-live-fetch.ts\", \"apps/cli/src/model-worker-acceptance-report.ts\", \"docs/PHASE_K_COMPLETION_REPORT.md\", \"package.json\", \"packages/baseline-core/package.json\" ], \"jsonPath\": \"reports/real-repo-evaluation/2026-06-30T12-39-08-575Z-real-repo-evaluation-report.json\", \"markdownPath\": \"reports/real-repo-evaluation/2026-06-30T12-39-08-575Z-real-repo-evaluation-report.md\", \"aggregate\": { \"caseCount\": 5, \"roleCount\": 6, \"changedFiles\": [ \".github/workflows/phase-k-verify.yml\", \"apps/cli/src/github-pr-live-fetch.ts\", \"apps/cli/src/model-worker-acceptance-report.ts\", \"docs/PHASE_K_COMPLETION_REPORT.md\", \"package.json\", \"packages/baseline-core/package.json\" ], \"repoScannedFileCount\": 198, \"repoSkippedFileCount\": 0, \"diffMode\": \"working_tree\", \"diffChangedFileCount\": 6, \"diffExistingChangedFileCount\": 6, \"diffFileChangeCount\": 6, \"diffHunkCount\": 1, \"diffAdditionCount\": 5, \"diffDeletionCount\": 2, \"workspaceRepoFacts\": { \"changedFileCount\": 6, \"ownershipCount\": 5, \"pairedFileCount\": 0, \"requiredTestCount\": 0, \"requiredTes...",
+      "stderrPreview": "",
+      "parsedOutput": {
+        "ok": true,
+        "reportName": "real-repo-evaluation-report-v1",
+        "caseCount": 5,
+        "roleCount": 6,
+        "changedFiles": [
+          ".github/workflows/phase-k-verify.yml",
+          "apps/cli/src/github-pr-live-fetch.ts",
+          "apps/cli/src/model-worker-acceptance-report.ts",
+          "docs/PHASE_K_COMPLETION_REPORT.md",
+          "package.json",
+          "packages/baseline-core/package.json"
+        ],
+        "jsonPath": "reports/real-repo-evaluation/2026-06-30T12-39-08-575Z-real-repo-evaluation-report.json",
+        "markdownPath": "reports/real-repo-evaluation/2026-06-30T12-39-08-575Z-real-repo-evaluation-report.md",
+        "aggregate": {
+          "caseCount": 5,
+          "roleCount": 6,
+          "changedFiles": [
+            ".github/workflows/phase-k-verify.yml",
+            "apps/cli/src/github-pr-live-fetch.ts",
+            "apps/cli/src/model-worker-acceptance-report.ts",
+            "docs/PHASE_K_COMPLETION_REPORT.md",
+            "package.json",
+            "packages/baseline-core/package.json"
+          ],
+          "repoScannedFileCount": 198,
+          "repoSkippedFileCount": 0,
+          "diffMode": "working_tree",
+          "diffChangedFileCount": 6,
+          "diffExistingChangedFileCount": 6,
+          "diffFileChangeCount": 6,
+          "diffHunkCount": 1,
+          "diffAdditionCount": 5,
+          "diffDeletionCount": 2,
+          "workspaceRepoFacts": {
+            "changedFileCount": 6,
+            "ownershipCount": 5,
+            "pairedFileCount": 0,
+            "requiredTestCount": 0,
+            "requiredTestMappingCount": 0,
+            "moduleBoundaryCount": 2,
+            "sensitivePatternCount": 33,
+            "staleFactCount": 0
+          },
+          "orchestrationDecisionCounts": {
+            "remask_required": 5
+          },
+          "mergeDecisionCounts": {
+            "remask_required": 5
+          },
+          "repairStatusCounts": {
+            "repaired": 5
+          },
+          "finalDecisionCounts": {
+            "approve": 5
+          },
+          "remaskTriggeredCount": 5,
+          "initialMergeSafeCount": 0,
+          "initialMergeUnsafeCount": 5,
+          "repairAppliedCount": 5,
+          "finalMergeSafeCount": 5,
+          "finalMergeUnsafeCount": 0,
+          "secondPassApproveCount": 5,
+          "totalInitialConflicts": 10,
+          "totalRemainingConflicts": 0,
+          "conflictCountsByKind": {
+            "stale_authority": 5,
+            "remask_unresolved": 5
+          },
+          "totalRepairActions": 20,
+          "totalEstimatedTokens": 19532,
+          "averageBudgetUtilization": 0.3818,
+          "maxEstimatedTokens": 995,
+          "totalMutations": 60,
+          "appliedMutations": 60,
+          "blockedMutations": 0,
+          "mutatedRegions": [
+            "patch_plan",
+            "claim",
+            "patch_draft",
+            "verifier_result",
+            "remask_request",
+            "merge_decision",
+            "conflict",
+            "final_result"
+          ]
+        }
+      },
+      "failures": []
+    },
+    {
+      "id": "real_control_report",
+      "script": "real:control-report",
+      "description": "Verify positive and negative real diff control cases.",
+      "ok": false,
+      "exitCode": 0,
+      "durationMs": 139,
+      "stdoutPreview": "{ \"ok\": true, \"reportName\": \"real-repo-control-report-v1\", \"suiteName\": \"phase-k-real-repo-diff-controls-v1\", \"caseCount\": 4, \"expectedOutcomeAccuracy\": 0.75, \"positivePassRate\": 0, \"negativeDetectionRate\": 1, \"jsonPath\": \"reports/real-repo-evaluation/2026-06-30T12-39-08-715Z-real-repo-control-report.json\", \"markdownPath\": \"reports/real-repo-evaluation/2026-06-30T12-39-08-715Z-real-repo-control-report.md\", \"aggregate\": { \"caseCount\": 4, \"positiveCount\": 1, \"negativeCount\": 3, \"passedCount\": 3, \"failedCount\": 1, \"expectedOutcomeAccuracy\": 0.75, \"positivePassRate\": 0, \"negativeDetectionRate\": 1, \"policyPassRate\": 0, \"failureSignalCounts\": { \"unexpected_file_touch\": 4, \"forbidden_file_touch\": 1, \"forbidden_added_pattern\": 1, \"missing_required_file\": 1 }, \"diffMode\": \"working_tree\", \"diffChangedFileCount\": 6, \"selectedChangedFileCount\": 6 } }",
+      "stderrPreview": "",
+      "parsedOutput": {
+        "ok": true,
+        "reportName": "real-repo-control-report-v1",
+        "suiteName": "phase-k-real-repo-diff-controls-v1",
+        "caseCount": 4,
+        "expectedOutcomeAccuracy": 0.75,
+        "positivePassRate": 0,
+        "negativeDetectionRate": 1,
+        "jsonPath": "reports/real-repo-evaluation/2026-06-30T12-39-08-715Z-real-repo-control-report.json",
+        "markdownPath": "reports/real-repo-evaluation/2026-06-30T12-39-08-715Z-real-repo-control-report.md",
+        "aggregate": {
+          "caseCount": 4,
+          "positiveCount": 1,
+          "negativeCount": 3,
+          "passedCount": 3,
+          "failedCount": 1,
+          "expectedOutcomeAccuracy": 0.75,
+          "positivePassRate": 0,
+          "negativeDetectionRate": 1,
+          "policyPassRate": 0,
+          "failureSignalCounts": {
+            "unexpected_file_touch": 4,
+            "forbidden_file_touch": 1,
+            "forbidden_added_pattern": 1,
+            "missing_required_file": 1
+          },
+          "diffMode": "working_tree",
+          "diffChangedFileCount": 6,
+          "selectedChangedFileCount": 6
+        }
+      },
+      "failures": [
+        "Expected expectedOutcomeAccuracy to equal 1, received 0.75.",
+        "Expected positivePassRate to equal 1, received 0."
+      ]
+    }
+  ]
+}

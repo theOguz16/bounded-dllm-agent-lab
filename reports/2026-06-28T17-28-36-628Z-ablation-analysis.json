@@ -1,0 +1,23 @@
+{
+  "suite": "hard",
+  "suiteName": "hard-ablation-benchmark-v1",
+  "createdAt": "2026-06-28T17:28:36.628Z",
+  "observations": [
+    "Raw to bounded task success improved by 40%.",
+    "Bounded to grounded evidence coverage changed by 0%.",
+    "Bounded to grounded trace completeness changed by 0%.",
+    "Grounded to refinement task success changed by 0%."
+  ],
+  "deltas": {
+    "rawToBoundedTaskDelta": 0.4,
+    "boundedToGroundedEvidenceDelta": 0,
+    "boundedToGroundedTraceDelta": 0,
+    "groundedToRefinementTaskDelta": 0,
+    "groundedToRefinementEvidenceDelta": 0,
+    "groundedToRefinementTraceDelta": 0
+  },
+  "warnings": [
+    "Current suite does not isolate a measurable refinement-loop advantage over single-pass grounded output.",
+    "Next hard-suite iteration should include verifier-fail/remask-required cases where the first pass can fail and a targeted remask can change the score."
+  ]
+}

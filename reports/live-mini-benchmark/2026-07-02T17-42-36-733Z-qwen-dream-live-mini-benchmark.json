@@ -1,0 +1,40 @@
+{
+  "ok": true,
+  "reportName": "qwen-dream-live-mini-benchmark-v2",
+  "suiteName": "phase-n-live-comparative-benchmark",
+  "createdAt": "2026-07-02T17:42:36.733Z",
+  "status": "skipped",
+  "required": false,
+  "strict": false,
+  "missingModels": [
+    "llm:llm-worker",
+    "dllm:dllm-worker"
+  ],
+  "summary": {
+    "modelCount": 2,
+    "caseCount": 12,
+    "resultCount": 0,
+    "completedCount": 0,
+    "skippedCount": 0,
+    "failedCount": 0,
+    "expectedMatchedCount": 0,
+    "expectedMatchRate": null,
+    "jsonComplianceCount": 0,
+    "jsonComplianceRate": null,
+    "averageLatencyMs": null,
+    "averagePromptTokens": null,
+    "averageCompletionTokens": null,
+    "averageTotalTokens": null,
+    "decisionCounts": {}
+  },
+  "modelCount": 2,
+  "caseCount": 12,
+  "resultCount": 0,
+  "modelSummaries": [],
+  "results": [],
+  "notes": [
+    "Live mini benchmark skipped because one or more worker URLs are missing.",
+    "Set LLM_UPSTREAM_URL and DLLM_UPSTREAM_URL to run the benchmark.",
+    "Set LIVE_MINI_BENCHMARK_REQUIRED=1 to fail when URLs are missing."
+  ]
+}

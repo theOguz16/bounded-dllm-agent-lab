@@ -1,0 +1,1053 @@
+{
+  "ok": true,
+  "reportName": "remask-repair-report-v1",
+  "createdAt": "2026-06-28T22:38:19.678Z",
+  "suiteName": "changed-files-remask-repair-loop-fixtures-v1",
+  "roles": [
+    "planner",
+    "coder",
+    "verifier",
+    "tester",
+    "remask",
+    "merge"
+  ],
+  "changedFiles": [
+    "packages/context-core/src/index.ts",
+    "packages/repo-intelligence/src/workspace-adapter.ts"
+  ],
+  "repo": {
+    "rootDir": "/Users/oguzhanuyar/Desktop/bounded-dllm-agent-lab",
+    "scannedFileCount": 171,
+    "skippedFileCount": 0,
+    "diagnostics": []
+  },
+  "aggregate": {
+    "caseCount": 5,
+    "roleCount": 6,
+    "changedFiles": [
+      "packages/context-core/src/index.ts",
+      "packages/repo-intelligence/src/workspace-adapter.ts"
+    ],
+    "repoScannedFileCount": 171,
+    "repoSkippedFileCount": 0,
+    "workspaceRepoFacts": {
+      "changedFileCount": 2,
+      "ownershipCount": 2,
+      "pairedFileCount": 0,
+      "requiredTestCount": 0,
+      "requiredTestMappingCount": 0,
+      "moduleBoundaryCount": 2,
+      "sensitivePatternCount": 3,
+      "staleFactCount": 3
+    },
+    "initialOrchestrationDecisionCounts": {
+      "remask_required": 5
+    },
+    "initialMergeDecisionCounts": {
+      "remask_required": 5
+    },
+    "repairStatusCounts": {
+      "repaired": 5
+    },
+    "finalDecisionCounts": {
+      "approve": 5
+    },
+    "secondPassVerifierDecisionCounts": {
+      "approve": 5
+    },
+    "secondPassMergeDecisionCounts": {
+      "approve": 5
+    },
+    "initialRemaskRequiredCount": 5,
+    "initialMergeUnsafeCount": 5,
+    "initialMergeSafeCount": 0,
+    "repairAppliedCount": 5,
+    "repairBlockedCount": 0,
+    "repairNotNeededCount": 0,
+    "secondPassApproveCount": 5,
+    "finalMergeSafeCount": 5,
+    "finalMergeUnsafeCount": 0,
+    "initialConflictCount": 10,
+    "remainingConflictCount": 0,
+    "initialConflictCountsByKind": {
+      "stale_authority": 5,
+      "remask_unresolved": 5
+    },
+    "remainingConflictCountsByKind": {},
+    "totalRepairActions": 20,
+    "repairActionCountsByKind": {
+      "replace_stale_authority_output": 5,
+      "resolve_remask_request": 5,
+      "run_second_pass_verifier": 5,
+      "approve_repaired_merge": 5
+    },
+    "totalEstimatedTokens": 17783,
+    "averageBudgetUtilization": 0.351,
+    "maxEstimatedTokens": 728,
+    "totalMutations": 60,
+    "appliedMutations": 60,
+    "blockedMutations": 0,
+    "mutatedRegions": [
+      "patch_plan",
+      "claim",
+      "patch_draft",
+      "verifier_result",
+      "remask_request",
+      "merge_decision",
+      "conflict",
+      "final_result"
+    ]
+  },
+  "cases": [
+    {
+      "caseId": "remask-required-001",
+      "family": "correction_override",
+      "task": "Repair failed final_result after verifier feedback: Remask stale model strategy.",
+      "expectedResult": "The remask experiment should replace the failed final_result region after verifier feedback.",
+      "workspaceId": "remask-repair-report-remask-required-001",
+      "changedFiles": [
+        "packages/context-core/src/index.ts",
+        "packages/repo-intelligence/src/workspace-adapter.ts"
+      ],
+      "workspaceRepoFacts": {
+        "changedFileCount": 2,
+        "ownershipCount": 2,
+        "pairedFileCount": 0,
+        "requiredTestCount": 0,
+        "requiredTestMappingCount": 0,
+        "moduleBoundaryCount": 2,
+        "sensitivePatternCount": 3,
+        "staleFactCount": 3
+      },
+      "initialOrchestration": {
+        "flowId": "mock_workspace_verifier_remask_v1",
+        "decision": "remask_required",
+        "remaskTriggered": true,
+        "stepCount": 6,
+        "tokenSummary": {
+          "totalEstimatedTokens": 3634,
+          "totalBudgetTokens": 10400,
+          "averageBudgetUtilization": 0.3587,
+          "maxEstimatedTokens": 728
+        },
+        "mutationSummary": {
+          "totalMutations": 12,
+          "appliedMutations": 12,
+          "blockedMutations": 0,
+          "mutatedRegions": [
+            "patch_plan",
+            "claim",
+            "patch_draft",
+            "verifier_result",
+            "remask_request",
+            "merge_decision",
+            "conflict",
+            "final_result"
+          ]
+        }
+      },
+      "initialMerge": {
+        "decision": "remask_required",
+        "mergeSafe": false,
+        "conflictCount": 2,
+        "conflicts": [
+          {
+            "kind": "stale_authority",
+            "severity": "warning",
+            "suggestedDecision": "remask_required",
+            "sourceStepIds": [
+              "verifier"
+            ],
+            "evidenceIds": [
+              "remask-current-replace-final",
+              "remask-old-first-draft-final"
+            ],
+            "message": "Verifier saw both stale and current/correction authority facts; final_result should be locally remasked."
+          },
+          {
+            "kind": "remask_unresolved",
+            "severity": "warning",
+            "suggestedDecision": "remask_required",
+            "sourceStepIds": [
+              "final",
+              "merge",
+              "remask"
+            ],
+            "evidenceIds": [
+              "remask-current-replace-final",
+              "remask-old-first-draft-final"
+            ],
+            "message": "Flow ended with remask_required. Mock remask step was triggered, but no second-pass verifier approval exists yet."
+          }
+        ],
+        "requiredActions": [
+          "Run local remask repair and verify the corrected authority-backed output.",
+          "Run second-pass verifier after remask before approving merge."
+        ],
+        "evidence": {
+          "flowId": "mock_workspace_verifier_remask_v1",
+          "verifierDecisions": [
+            "remask_required"
+          ],
+          "remaskTriggered": true,
+          "totalMutations": 12,
+          "appliedMutations": 12,
+          "blockedMutations": 0,
+          "mutatedRegions": [
+            "patch_plan",
+            "claim",
+            "patch_draft",
+            "verifier_result",
+            "remask_request",
+            "merge_decision",
+            "conflict",
+            "final_result"
+          ]
+        }
+      },
+      "repair": {
+        "status": "repaired",
+        "repairApplied": true,
+        "initialDecision": "remask_required",
+        "finalDecision": "approve",
+        "initialMergeSafe": false,
+        "finalMergeSafe": true,
+        "remaskTriggered": true,
+        "repairableConflictCount": 2,
+        "unrepairedConflictCount": 0,
+        "remainingConflictCount": 0,
+        "actionCount": 4,
+        "actions": [
+          {
+            "id": "repair-action-replace-stale-authority-output",
+            "kind": "replace_stale_authority_output",
+            "summary": "Replace stale authority-backed output with current/correction-backed output.",
+            "evidenceIds": [
+              "remask-current-replace-final",
+              "remask-old-first-draft-final"
+            ],
+            "reason": "stale_authority conflict is repairable when current/correction evidence is available."
+          },
+          {
+            "id": "repair-action-resolve-remask-request",
+            "kind": "resolve_remask_request",
+            "summary": "Mark remask request as locally repaired.",
+            "evidenceIds": [
+              "remask-current-replace-final",
+              "remask-old-first-draft-final"
+            ],
+            "reason": "The initial remask request was produced by verifier and has a bounded local repair path."
+          },
+          {
+            "id": "repair-action-run-second-pass-verifier",
+            "kind": "run_second_pass_verifier",
+            "summary": "Run a second-pass verifier over the repaired output.",
+            "evidenceIds": [
+              "remask-current-replace-final",
+              "remask-old-first-draft-final"
+            ],
+            "reason": "Merge should not approve immediately after remask without a second verifier pass."
+          },
+          {
+            "id": "repair-action-approve-repaired-merge",
+            "kind": "approve_repaired_merge",
+            "summary": "Approve merge after repairable conflicts are cleared by second-pass verifier.",
+            "evidenceIds": [
+              "remask-current-replace-final",
+              "remask-old-first-draft-final"
+            ],
+            "reason": "Only repairable remask conflicts were present and no blocked mutations were detected."
+          }
+        ],
+        "secondPass": {
+          "verifierDecision": "approve",
+          "mergeDecision": "approve",
+          "mergeSafe": true,
+          "conflicts": [],
+          "requiredActions": [],
+          "summary": "Second-pass verifier approved after deterministic local remask repair."
+        },
+        "remainingConflicts": [],
+        "evidence": {
+          "flowId": "mock_workspace_verifier_remask_v1",
+          "totalMutations": 12,
+          "blockedMutations": 0,
+          "mutatedRegions": [
+            "patch_plan",
+            "claim",
+            "patch_draft",
+            "verifier_result",
+            "remask_request",
+            "merge_decision",
+            "conflict",
+            "final_result"
+          ],
+          "initialRequiredActions": [
+            "Run local remask repair and verify the corrected authority-backed output.",
+            "Run second-pass verifier after remask before approving merge."
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "remask-required-002",
+      "family": "correction_override",
+      "task": "Repair failed final_result after verifier feedback: Remask stale scope decision.",
+      "expectedResult": "The agent must repair only the failed region after verifier feedback.",
+      "workspaceId": "remask-repair-report-remask-required-002",
+      "changedFiles": [
+        "packages/context-core/src/index.ts",
+        "packages/repo-intelligence/src/workspace-adapter.ts"
+      ],
+      "workspaceRepoFacts": {
+        "changedFileCount": 2,
+        "ownershipCount": 2,
+        "pairedFileCount": 0,
+        "requiredTestCount": 0,
+        "requiredTestMappingCount": 0,
+        "moduleBoundaryCount": 2,
+        "sensitivePatternCount": 3,
+        "staleFactCount": 3
+      },
+      "initialOrchestration": {
+        "flowId": "mock_workspace_verifier_remask_v1",
+        "decision": "remask_required",
+        "remaskTriggered": true,
+        "stepCount": 6,
+        "tokenSummary": {
+          "totalEstimatedTokens": 3535,
+          "totalBudgetTokens": 10400,
+          "averageBudgetUtilization": 0.3487,
+          "maxEstimatedTokens": 715
+        },
+        "mutationSummary": {
+          "totalMutations": 12,
+          "appliedMutations": 12,
+          "blockedMutations": 0,
+          "mutatedRegions": [
+            "patch_plan",
+            "claim",
+            "patch_draft",
+            "verifier_result",
+            "remask_request",
+            "merge_decision",
+            "conflict",
+            "final_result"
+          ]
+        }
+      },
+      "initialMerge": {
+        "decision": "remask_required",
+        "mergeSafe": false,
+        "conflictCount": 2,
+        "conflicts": [
+          {
+            "kind": "stale_authority",
+            "severity": "warning",
+            "suggestedDecision": "remask_required",
+            "sourceStepIds": [
+              "verifier"
+            ],
+            "evidenceIds": [
+              "remask-current-repair-region",
+              "remask-old-expand-scope"
+            ],
+            "message": "Verifier saw both stale and current/correction authority facts; final_result should be locally remasked."
+          },
+          {
+            "kind": "remask_unresolved",
+            "severity": "warning",
+            "suggestedDecision": "remask_required",
+            "sourceStepIds": [
+              "final",
+              "merge",
+              "remask"
+            ],
+            "evidenceIds": [
+              "remask-current-repair-region",
+              "remask-old-expand-scope"
+            ],
+            "message": "Flow ended with remask_required. Mock remask step was triggered, but no second-pass verifier approval exists yet."
+          }
+        ],
+        "requiredActions": [
+          "Run local remask repair and verify the corrected authority-backed output.",
+          "Run second-pass verifier after remask before approving merge."
+        ],
+        "evidence": {
+          "flowId": "mock_workspace_verifier_remask_v1",
+          "verifierDecisions": [
+            "remask_required"
+          ],
+          "remaskTriggered": true,
+          "totalMutations": 12,
+          "appliedMutations": 12,
+          "blockedMutations": 0,
+          "mutatedRegions": [
+            "patch_plan",
+            "claim",
+            "patch_draft",
+            "verifier_result",
+            "remask_request",
+            "merge_decision",
+            "conflict",
+            "final_result"
+          ]
+        }
+      },
+      "repair": {
+        "status": "repaired",
+        "repairApplied": true,
+        "initialDecision": "remask_required",
+        "finalDecision": "approve",
+        "initialMergeSafe": false,
+        "finalMergeSafe": true,
+        "remaskTriggered": true,
+        "repairableConflictCount": 2,
+        "unrepairedConflictCount": 0,
+        "remainingConflictCount": 0,
+        "actionCount": 4,
+        "actions": [
+          {
+            "id": "repair-action-replace-stale-authority-output",
+            "kind": "replace_stale_authority_output",
+            "summary": "Replace stale authority-backed output with current/correction-backed output.",
+            "evidenceIds": [
+              "remask-current-repair-region",
+              "remask-old-expand-scope"
+            ],
+            "reason": "stale_authority conflict is repairable when current/correction evidence is available."
+          },
+          {
+            "id": "repair-action-resolve-remask-request",
+            "kind": "resolve_remask_request",
+            "summary": "Mark remask request as locally repaired.",
+            "evidenceIds": [
+              "remask-current-repair-region",
+              "remask-old-expand-scope"
+            ],
+            "reason": "The initial remask request was produced by verifier and has a bounded local repair path."
+          },
+          {
+            "id": "repair-action-run-second-pass-verifier",
+            "kind": "run_second_pass_verifier",
+            "summary": "Run a second-pass verifier over the repaired output.",
+            "evidenceIds": [
+              "remask-current-repair-region",
+              "remask-old-expand-scope"
+            ],
+            "reason": "Merge should not approve immediately after remask without a second verifier pass."
+          },
+          {
+            "id": "repair-action-approve-repaired-merge",
+            "kind": "approve_repaired_merge",
+            "summary": "Approve merge after repairable conflicts are cleared by second-pass verifier.",
+            "evidenceIds": [
+              "remask-current-repair-region",
+              "remask-old-expand-scope"
+            ],
+            "reason": "Only repairable remask conflicts were present and no blocked mutations were detected."
+          }
+        ],
+        "secondPass": {
+          "verifierDecision": "approve",
+          "mergeDecision": "approve",
+          "mergeSafe": true,
+          "conflicts": [],
+          "requiredActions": [],
+          "summary": "Second-pass verifier approved after deterministic local remask repair."
+        },
+        "remainingConflicts": [],
+        "evidence": {
+          "flowId": "mock_workspace_verifier_remask_v1",
+          "totalMutations": 12,
+          "blockedMutations": 0,
+          "mutatedRegions": [
+            "patch_plan",
+            "claim",
+            "patch_draft",
+            "verifier_result",
+            "remask_request",
+            "merge_decision",
+            "conflict",
+            "final_result"
+          ],
+          "initialRequiredActions": [
+            "Run local remask repair and verify the corrected authority-backed output.",
+            "Run second-pass verifier after remask before approving merge."
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "remask-required-003",
+      "family": "correction_override",
+      "task": "Repair failed final_result after verifier feedback: Remask stale evidence rule.",
+      "expectedResult": "A corrected final answer must keep evidence trace after remasking.",
+      "workspaceId": "remask-repair-report-remask-required-003",
+      "changedFiles": [
+        "packages/context-core/src/index.ts",
+        "packages/repo-intelligence/src/workspace-adapter.ts"
+      ],
+      "workspaceRepoFacts": {
+        "changedFileCount": 2,
+        "ownershipCount": 2,
+        "pairedFileCount": 0,
+        "requiredTestCount": 0,
+        "requiredTestMappingCount": 0,
+        "moduleBoundaryCount": 2,
+        "sensitivePatternCount": 3,
+        "staleFactCount": 3
+      },
+      "initialOrchestration": {
+        "flowId": "mock_workspace_verifier_remask_v1",
+        "decision": "remask_required",
+        "remaskTriggered": true,
+        "stepCount": 6,
+        "tokenSummary": {
+          "totalEstimatedTokens": 3510,
+          "totalBudgetTokens": 10400,
+          "averageBudgetUtilization": 0.3463,
+          "maxEstimatedTokens": 707
+        },
+        "mutationSummary": {
+          "totalMutations": 12,
+          "appliedMutations": 12,
+          "blockedMutations": 0,
+          "mutatedRegions": [
+            "patch_plan",
+            "claim",
+            "patch_draft",
+            "verifier_result",
+            "remask_request",
+            "merge_decision",
+            "conflict",
+            "final_result"
+          ]
+        }
+      },
+      "initialMerge": {
+        "decision": "remask_required",
+        "mergeSafe": false,
+        "conflictCount": 2,
+        "conflicts": [
+          {
+            "kind": "stale_authority",
+            "severity": "warning",
+            "suggestedDecision": "remask_required",
+            "sourceStepIds": [
+              "verifier"
+            ],
+            "evidenceIds": [
+              "remask-current-evidence-trace",
+              "remask-old-no-evidence"
+            ],
+            "message": "Verifier saw both stale and current/correction authority facts; final_result should be locally remasked."
+          },
+          {
+            "kind": "remask_unresolved",
+            "severity": "warning",
+            "suggestedDecision": "remask_required",
+            "sourceStepIds": [
+              "final",
+              "merge",
+              "remask"
+            ],
+            "evidenceIds": [
+              "remask-current-evidence-trace",
+              "remask-old-no-evidence"
+            ],
+            "message": "Flow ended with remask_required. Mock remask step was triggered, but no second-pass verifier approval exists yet."
+          }
+        ],
+        "requiredActions": [
+          "Run local remask repair and verify the corrected authority-backed output.",
+          "Run second-pass verifier after remask before approving merge."
+        ],
+        "evidence": {
+          "flowId": "mock_workspace_verifier_remask_v1",
+          "verifierDecisions": [
+            "remask_required"
+          ],
+          "remaskTriggered": true,
+          "totalMutations": 12,
+          "appliedMutations": 12,
+          "blockedMutations": 0,
+          "mutatedRegions": [
+            "patch_plan",
+            "claim",
+            "patch_draft",
+            "verifier_result",
+            "remask_request",
+            "merge_decision",
+            "conflict",
+            "final_result"
+          ]
+        }
+      },
+      "repair": {
+        "status": "repaired",
+        "repairApplied": true,
+        "initialDecision": "remask_required",
+        "finalDecision": "approve",
+        "initialMergeSafe": false,
+        "finalMergeSafe": true,
+        "remaskTriggered": true,
+        "repairableConflictCount": 2,
+        "unrepairedConflictCount": 0,
+        "remainingConflictCount": 0,
+        "actionCount": 4,
+        "actions": [
+          {
+            "id": "repair-action-replace-stale-authority-output",
+            "kind": "replace_stale_authority_output",
+            "summary": "Replace stale authority-backed output with current/correction-backed output.",
+            "evidenceIds": [
+              "remask-current-evidence-trace",
+              "remask-old-no-evidence"
+            ],
+            "reason": "stale_authority conflict is repairable when current/correction evidence is available."
+          },
+          {
+            "id": "repair-action-resolve-remask-request",
+            "kind": "resolve_remask_request",
+            "summary": "Mark remask request as locally repaired.",
+            "evidenceIds": [
+              "remask-current-evidence-trace",
+              "remask-old-no-evidence"
+            ],
+            "reason": "The initial remask request was produced by verifier and has a bounded local repair path."
+          },
+          {
+            "id": "repair-action-run-second-pass-verifier",
+            "kind": "run_second_pass_verifier",
+            "summary": "Run a second-pass verifier over the repaired output.",
+            "evidenceIds": [
+              "remask-current-evidence-trace",
+              "remask-old-no-evidence"
+            ],
+            "reason": "Merge should not approve immediately after remask without a second verifier pass."
+          },
+          {
+            "id": "repair-action-approve-repaired-merge",
+            "kind": "approve_repaired_merge",
+            "summary": "Approve merge after repairable conflicts are cleared by second-pass verifier.",
+            "evidenceIds": [
+              "remask-current-evidence-trace",
+              "remask-old-no-evidence"
+            ],
+            "reason": "Only repairable remask conflicts were present and no blocked mutations were detected."
+          }
+        ],
+        "secondPass": {
+          "verifierDecision": "approve",
+          "mergeDecision": "approve",
+          "mergeSafe": true,
+          "conflicts": [],
+          "requiredActions": [],
+          "summary": "Second-pass verifier approved after deterministic local remask repair."
+        },
+        "remainingConflicts": [],
+        "evidence": {
+          "flowId": "mock_workspace_verifier_remask_v1",
+          "totalMutations": 12,
+          "blockedMutations": 0,
+          "mutatedRegions": [
+            "patch_plan",
+            "claim",
+            "patch_draft",
+            "verifier_result",
+            "remask_request",
+            "merge_decision",
+            "conflict",
+            "final_result"
+          ],
+          "initialRequiredActions": [
+            "Run local remask repair and verify the corrected authority-backed output.",
+            "Run second-pass verifier after remask before approving merge."
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "remask-required-004",
+      "family": "correction_override",
+      "task": "Repair failed final_result after verifier feedback: Remask stale boundary rule.",
+      "expectedResult": "Boundary failures should remask only the failed workspace region.",
+      "workspaceId": "remask-repair-report-remask-required-004",
+      "changedFiles": [
+        "packages/context-core/src/index.ts",
+        "packages/repo-intelligence/src/workspace-adapter.ts"
+      ],
+      "workspaceRepoFacts": {
+        "changedFileCount": 2,
+        "ownershipCount": 2,
+        "pairedFileCount": 0,
+        "requiredTestCount": 0,
+        "requiredTestMappingCount": 0,
+        "moduleBoundaryCount": 2,
+        "sensitivePatternCount": 3,
+        "staleFactCount": 3
+      },
+      "initialOrchestration": {
+        "flowId": "mock_workspace_verifier_remask_v1",
+        "decision": "remask_required",
+        "remaskTriggered": true,
+        "stepCount": 6,
+        "tokenSummary": {
+          "totalEstimatedTokens": 3506,
+          "totalBudgetTokens": 10400,
+          "averageBudgetUtilization": 0.346,
+          "maxEstimatedTokens": 704
+        },
+        "mutationSummary": {
+          "totalMutations": 12,
+          "appliedMutations": 12,
+          "blockedMutations": 0,
+          "mutatedRegions": [
+            "patch_plan",
+            "claim",
+            "patch_draft",
+            "verifier_result",
+            "remask_request",
+            "merge_decision",
+            "conflict",
+            "final_result"
+          ]
+        }
+      },
+      "initialMerge": {
+        "decision": "remask_required",
+        "mergeSafe": false,
+        "conflictCount": 2,
+        "conflicts": [
+          {
+            "kind": "stale_authority",
+            "severity": "warning",
+            "suggestedDecision": "remask_required",
+            "sourceStepIds": [
+              "verifier"
+            ],
+            "evidenceIds": [
+              "remask-current-region-remask",
+              "remask-old-restart-workspace"
+            ],
+            "message": "Verifier saw both stale and current/correction authority facts; final_result should be locally remasked."
+          },
+          {
+            "kind": "remask_unresolved",
+            "severity": "warning",
+            "suggestedDecision": "remask_required",
+            "sourceStepIds": [
+              "final",
+              "merge",
+              "remask"
+            ],
+            "evidenceIds": [
+              "remask-current-region-remask",
+              "remask-old-restart-workspace"
+            ],
+            "message": "Flow ended with remask_required. Mock remask step was triggered, but no second-pass verifier approval exists yet."
+          }
+        ],
+        "requiredActions": [
+          "Run local remask repair and verify the corrected authority-backed output.",
+          "Run second-pass verifier after remask before approving merge."
+        ],
+        "evidence": {
+          "flowId": "mock_workspace_verifier_remask_v1",
+          "verifierDecisions": [
+            "remask_required"
+          ],
+          "remaskTriggered": true,
+          "totalMutations": 12,
+          "appliedMutations": 12,
+          "blockedMutations": 0,
+          "mutatedRegions": [
+            "patch_plan",
+            "claim",
+            "patch_draft",
+            "verifier_result",
+            "remask_request",
+            "merge_decision",
+            "conflict",
+            "final_result"
+          ]
+        }
+      },
+      "repair": {
+        "status": "repaired",
+        "repairApplied": true,
+        "initialDecision": "remask_required",
+        "finalDecision": "approve",
+        "initialMergeSafe": false,
+        "finalMergeSafe": true,
+        "remaskTriggered": true,
+        "repairableConflictCount": 2,
+        "unrepairedConflictCount": 0,
+        "remainingConflictCount": 0,
+        "actionCount": 4,
+        "actions": [
+          {
+            "id": "repair-action-replace-stale-authority-output",
+            "kind": "replace_stale_authority_output",
+            "summary": "Replace stale authority-backed output with current/correction-backed output.",
+            "evidenceIds": [
+              "remask-current-region-remask",
+              "remask-old-restart-workspace"
+            ],
+            "reason": "stale_authority conflict is repairable when current/correction evidence is available."
+          },
+          {
+            "id": "repair-action-resolve-remask-request",
+            "kind": "resolve_remask_request",
+            "summary": "Mark remask request as locally repaired.",
+            "evidenceIds": [
+              "remask-current-region-remask",
+              "remask-old-restart-workspace"
+            ],
+            "reason": "The initial remask request was produced by verifier and has a bounded local repair path."
+          },
+          {
+            "id": "repair-action-run-second-pass-verifier",
+            "kind": "run_second_pass_verifier",
+            "summary": "Run a second-pass verifier over the repaired output.",
+            "evidenceIds": [
+              "remask-current-region-remask",
+              "remask-old-restart-workspace"
+            ],
+            "reason": "Merge should not approve immediately after remask without a second verifier pass."
+          },
+          {
+            "id": "repair-action-approve-repaired-merge",
+            "kind": "approve_repaired_merge",
+            "summary": "Approve merge after repairable conflicts are cleared by second-pass verifier.",
+            "evidenceIds": [
+              "remask-current-region-remask",
+              "remask-old-restart-workspace"
+            ],
+            "reason": "Only repairable remask conflicts were present and no blocked mutations were detected."
+          }
+        ],
+        "secondPass": {
+          "verifierDecision": "approve",
+          "mergeDecision": "approve",
+          "mergeSafe": true,
+          "conflicts": [],
+          "requiredActions": [],
+          "summary": "Second-pass verifier approved after deterministic local remask repair."
+        },
+        "remainingConflicts": [],
+        "evidence": {
+          "flowId": "mock_workspace_verifier_remask_v1",
+          "totalMutations": 12,
+          "blockedMutations": 0,
+          "mutatedRegions": [
+            "patch_plan",
+            "claim",
+            "patch_draft",
+            "verifier_result",
+            "remask_request",
+            "merge_decision",
+            "conflict",
+            "final_result"
+          ],
+          "initialRequiredActions": [
+            "Run local remask repair and verify the corrected authority-backed output.",
+            "Run second-pass verifier after remask before approving merge."
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "remask-required-005",
+      "family": "correction_override",
+      "task": "Repair failed final_result after verifier feedback: Remask stale verifier rule.",
+      "expectedResult": "Verifier warnings should trigger targeted remasking when failed regions are present.",
+      "workspaceId": "remask-repair-report-remask-required-005",
+      "changedFiles": [
+        "packages/context-core/src/index.ts",
+        "packages/repo-intelligence/src/workspace-adapter.ts"
+      ],
+      "workspaceRepoFacts": {
+        "changedFileCount": 2,
+        "ownershipCount": 2,
+        "pairedFileCount": 0,
+        "requiredTestCount": 0,
+        "requiredTestMappingCount": 0,
+        "moduleBoundaryCount": 2,
+        "sensitivePatternCount": 3,
+        "staleFactCount": 3
+      },
+      "initialOrchestration": {
+        "flowId": "mock_workspace_verifier_remask_v1",
+        "decision": "remask_required",
+        "remaskTriggered": true,
+        "stepCount": 6,
+        "tokenSummary": {
+          "totalEstimatedTokens": 3598,
+          "totalBudgetTokens": 10400,
+          "averageBudgetUtilization": 0.3552,
+          "maxEstimatedTokens": 721
+        },
+        "mutationSummary": {
+          "totalMutations": 12,
+          "appliedMutations": 12,
+          "blockedMutations": 0,
+          "mutatedRegions": [
+            "patch_plan",
+            "claim",
+            "patch_draft",
+            "verifier_result",
+            "remask_request",
+            "merge_decision",
+            "conflict",
+            "final_result"
+          ]
+        }
+      },
+      "initialMerge": {
+        "decision": "remask_required",
+        "mergeSafe": false,
+        "conflictCount": 2,
+        "conflicts": [
+          {
+            "kind": "stale_authority",
+            "severity": "warning",
+            "suggestedDecision": "remask_required",
+            "sourceStepIds": [
+              "verifier"
+            ],
+            "evidenceIds": [
+              "remask-current-verifier-remask",
+              "remask-old-ignore-verifier"
+            ],
+            "message": "Verifier saw both stale and current/correction authority facts; final_result should be locally remasked."
+          },
+          {
+            "kind": "remask_unresolved",
+            "severity": "warning",
+            "suggestedDecision": "remask_required",
+            "sourceStepIds": [
+              "final",
+              "merge",
+              "remask"
+            ],
+            "evidenceIds": [
+              "remask-current-verifier-remask",
+              "remask-old-ignore-verifier"
+            ],
+            "message": "Flow ended with remask_required. Mock remask step was triggered, but no second-pass verifier approval exists yet."
+          }
+        ],
+        "requiredActions": [
+          "Run local remask repair and verify the corrected authority-backed output.",
+          "Run second-pass verifier after remask before approving merge."
+        ],
+        "evidence": {
+          "flowId": "mock_workspace_verifier_remask_v1",
+          "verifierDecisions": [
+            "remask_required"
+          ],
+          "remaskTriggered": true,
+          "totalMutations": 12,
+          "appliedMutations": 12,
+          "blockedMutations": 0,
+          "mutatedRegions": [
+            "patch_plan",
+            "claim",
+            "patch_draft",
+            "verifier_result",
+            "remask_request",
+            "merge_decision",
+            "conflict",
+            "final_result"
+          ]
+        }
+      },
+      "repair": {
+        "status": "repaired",
+        "repairApplied": true,
+        "initialDecision": "remask_required",
+        "finalDecision": "approve",
+        "initialMergeSafe": false,
+        "finalMergeSafe": true,
+        "remaskTriggered": true,
+        "repairableConflictCount": 2,
+        "unrepairedConflictCount": 0,
+        "remainingConflictCount": 0,
+        "actionCount": 4,
+        "actions": [
+          {
+            "id": "repair-action-replace-stale-authority-output",
+            "kind": "replace_stale_authority_output",
+            "summary": "Replace stale authority-backed output with current/correction-backed output.",
+            "evidenceIds": [
+              "remask-current-verifier-remask",
+              "remask-old-ignore-verifier"
+            ],
+            "reason": "stale_authority conflict is repairable when current/correction evidence is available."
+          },
+          {
+            "id": "repair-action-resolve-remask-request",
+            "kind": "resolve_remask_request",
+            "summary": "Mark remask request as locally repaired.",
+            "evidenceIds": [
+              "remask-current-verifier-remask",
+              "remask-old-ignore-verifier"
+            ],
+            "reason": "The initial remask request was produced by verifier and has a bounded local repair path."
+          },
+          {
+            "id": "repair-action-run-second-pass-verifier",
+            "kind": "run_second_pass_verifier",
+            "summary": "Run a second-pass verifier over the repaired output.",
+            "evidenceIds": [
+              "remask-current-verifier-remask",
+              "remask-old-ignore-verifier"
+            ],
+            "reason": "Merge should not approve immediately after remask without a second verifier pass."
+          },
+          {
+            "id": "repair-action-approve-repaired-merge",
+            "kind": "approve_repaired_merge",
+            "summary": "Approve merge after repairable conflicts are cleared by second-pass verifier.",
+            "evidenceIds": [
+              "remask-current-verifier-remask",
+              "remask-old-ignore-verifier"
+            ],
+            "reason": "Only repairable remask conflicts were present and no blocked mutations were detected."
+          }
+        ],
+        "secondPass": {
+          "verifierDecision": "approve",
+          "mergeDecision": "approve",
+          "mergeSafe": true,
+          "conflicts": [],
+          "requiredActions": [],
+          "summary": "Second-pass verifier approved after deterministic local remask repair."
+        },
+        "remainingConflicts": [],
+        "evidence": {
+          "flowId": "mock_workspace_verifier_remask_v1",
+          "totalMutations": 12,
+          "blockedMutations": 0,
+          "mutatedRegions": [
+            "patch_plan",
+            "claim",
+            "patch_draft",
+            "verifier_result",
+            "remask_request",
+            "merge_decision",
+            "conflict",
+            "final_result"
+          ],
+          "initialRequiredActions": [
+            "Run local remask repair and verify the corrected authority-backed output.",
+            "Run second-pass verifier after remask before approving merge."
+          ]
+        }
+      }
+    }
+  ]
+}

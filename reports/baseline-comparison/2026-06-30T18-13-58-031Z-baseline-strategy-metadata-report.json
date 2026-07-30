@@ -1,0 +1,69 @@
+{
+  "ok": true,
+  "reportName": "baseline-strategy-metadata-report-v1",
+  "createdAt": "2026-06-30T18:13:58.031Z",
+  "suiteName": "phase-k-baseline-strategy-catalog",
+  "strategyCount": 3,
+  "modelFreeCount": 1,
+  "modelRequiredCount": 2,
+  "deterministicCount": 1,
+  "workerBackedCount": 2,
+  "availableCount": 1,
+  "unavailableCount": 2,
+  "defaultStrategy": "direct_broad_context_mock",
+  "strategies": [
+    {
+      "id": "direct_broad_context_mock",
+      "label": "Direct Broad-Context Mock Baseline",
+      "description": "Deterministic model-free baseline that approximates a direct broad-context coding agent without remask repair or second-pass verification.",
+      "capabilities": [
+        "model_free",
+        "single_pass",
+        "broad_context"
+      ],
+      "modelRequired": false,
+      "deterministic": true,
+      "availability": "available",
+      "sampleDecision": "needs_review",
+      "sampleMergeSafe": false,
+      "sampleEstimatedTokens": 10549,
+      "unavailableReason": null
+    },
+    {
+      "id": "direct_llm_worker",
+      "label": "Direct LLM Worker Baseline",
+      "description": "Worker-backed broad-context LLM baseline slot. This is a typed placeholder until a real model worker endpoint is configured.",
+      "capabilities": [
+        "worker_backed",
+        "single_pass",
+        "broad_context",
+        "llm"
+      ],
+      "modelRequired": true,
+      "deterministic": false,
+      "availability": "unavailable",
+      "sampleDecision": null,
+      "sampleMergeSafe": null,
+      "sampleEstimatedTokens": null,
+      "unavailableReason": "worker_not_configured"
+    },
+    {
+      "id": "direct_dllm_worker",
+      "label": "Direct dLLM Worker Baseline",
+      "description": "Worker-backed broad-context dLLM baseline slot. This is a typed placeholder until a real dLLM worker endpoint is configured.",
+      "capabilities": [
+        "worker_backed",
+        "single_pass",
+        "broad_context",
+        "dllm"
+      ],
+      "modelRequired": true,
+      "deterministic": false,
+      "availability": "unavailable",
+      "sampleDecision": null,
+      "sampleMergeSafe": null,
+      "sampleEstimatedTokens": null,
+      "unavailableReason": "worker_not_configured"
+    }
+  ]
+}

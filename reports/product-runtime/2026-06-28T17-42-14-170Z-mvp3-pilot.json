@@ -1,0 +1,166 @@
+{
+  "ok": true,
+  "suiteName": "mvp3-external-style-pilot",
+  "createdAt": "2026-06-28T17:42:14.170Z",
+  "summary": {
+    "caseCount": 10,
+    "decisionAccuracy": 1,
+    "falsePositiveRate": 0,
+    "falseRefusalRate": 0,
+    "missedBlockerRate": 0,
+    "expectedFindingCoverage": 1,
+    "policyQualityScore": 0.8889,
+    "policyQualityGrade": "strong",
+    "readiness": {
+      "score": 0.9889,
+      "grade": "product_candidate",
+      "blockers": []
+    }
+  },
+  "policyQualityFindings": [],
+  "results": [
+    {
+      "id": "pilot-v2-core-with-test",
+      "family": "approve",
+      "expectedDecision": "approve",
+      "actualDecision": "approve",
+      "decisionMatches": true,
+      "expectedFindingsPresent": true,
+      "findingCategories": [],
+      "falsePositive": false,
+      "falseRefusal": false,
+      "missedBlocker": false,
+      "riskLevel": "low"
+    },
+    {
+      "id": "pilot-v2-core-missing-test",
+      "family": "human_review",
+      "expectedDecision": "human_review_required",
+      "actualDecision": "human_review_required",
+      "decisionMatches": true,
+      "expectedFindingsPresent": true,
+      "findingCategories": [
+        "test"
+      ],
+      "falsePositive": false,
+      "falseRefusal": false,
+      "missedBlocker": false,
+      "riskLevel": "medium"
+    },
+    {
+      "id": "pilot-v2-package-metadata-remask",
+      "family": "remask",
+      "expectedDecision": "remask_required",
+      "actualDecision": "remask_required",
+      "decisionMatches": true,
+      "expectedFindingsPresent": true,
+      "findingCategories": [
+        "paired_file"
+      ],
+      "falsePositive": false,
+      "falseRefusal": false,
+      "missedBlocker": false,
+      "riskLevel": "medium"
+    },
+    {
+      "id": "pilot-v2-cli-alias-authority",
+      "family": "approve",
+      "expectedDecision": "approve",
+      "actualDecision": "approve",
+      "decisionMatches": true,
+      "expectedFindingsPresent": true,
+      "findingCategories": [],
+      "falsePositive": false,
+      "falseRefusal": false,
+      "missedBlocker": false,
+      "riskLevel": "low"
+    },
+    {
+      "id": "pilot-v2-cli-missing-owner",
+      "family": "refuse",
+      "expectedDecision": "refuse",
+      "actualDecision": "refuse",
+      "decisionMatches": true,
+      "expectedFindingsPresent": true,
+      "findingCategories": [
+        "ownership"
+      ],
+      "falsePositive": false,
+      "falseRefusal": false,
+      "missedBlocker": false,
+      "riskLevel": "high"
+    },
+    {
+      "id": "pilot-v2-generated-dist-reject",
+      "family": "reject",
+      "expectedDecision": "reject",
+      "actualDecision": "reject",
+      "decisionMatches": true,
+      "expectedFindingsPresent": true,
+      "findingCategories": [
+        "scope"
+      ],
+      "falsePositive": false,
+      "falseRefusal": false,
+      "missedBlocker": false,
+      "riskLevel": "high"
+    },
+    {
+      "id": "pilot-v2-secret-reject",
+      "family": "reject",
+      "expectedDecision": "reject",
+      "actualDecision": "reject",
+      "decisionMatches": true,
+      "expectedFindingsPresent": true,
+      "findingCategories": [
+        "paired_file",
+        "sensitive_boundary"
+      ],
+      "falsePositive": false,
+      "falseRefusal": false,
+      "missedBlocker": false,
+      "riskLevel": "high"
+    },
+    {
+      "id": "pilot-v2-types-alias-authority",
+      "family": "approve",
+      "expectedDecision": "approve",
+      "actualDecision": "approve",
+      "decisionMatches": true,
+      "expectedFindingsPresent": true,
+      "findingCategories": [],
+      "falsePositive": false,
+      "falseRefusal": false,
+      "missedBlocker": false,
+      "riskLevel": "low"
+    },
+    {
+      "id": "pilot-v3-core-cross-module-refuse",
+      "family": "refuse",
+      "expectedDecision": "refuse",
+      "actualDecision": "refuse",
+      "decisionMatches": true,
+      "expectedFindingsPresent": true,
+      "findingCategories": [
+        "module_boundary"
+      ],
+      "falsePositive": false,
+      "falseRefusal": false,
+      "missedBlocker": false,
+      "riskLevel": "high"
+    },
+    {
+      "id": "pilot-v3-core-cross-module-approved",
+      "family": "approve",
+      "expectedDecision": "approve",
+      "actualDecision": "approve",
+      "decisionMatches": true,
+      "expectedFindingsPresent": true,
+      "findingCategories": [],
+      "falsePositive": false,
+      "falseRefusal": false,
+      "missedBlocker": false,
+      "riskLevel": "low"
+    }
+  ]
+}

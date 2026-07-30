@@ -1,0 +1,17 @@
+{
+  "createdAt": "2026-06-19T22:27:05.262Z",
+  "sources": {
+    "codeTaxonomyPath": "reports/2026-06-19T22-14-49-001Z-code-failure-taxonomy.json",
+    "llmContextPath": "reports/2026-06-19T17-19-16-570Z-llm-context-comparison.json"
+  },
+  "codeRuns": [
+    {
+      "label": "deterministic-mock-patch-plan",
+      "patchPass": 1,
+      "refusal": 0.981,
+      "boundaryGuess": 1,
+      "invalidContract": 0
+    }
+  ],
+  "llmRuns": []
+}

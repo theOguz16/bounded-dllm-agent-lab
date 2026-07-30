@@ -77,6 +77,15 @@ const MAX_PATH_LENGTH = 4_096;
 const ASCII_CONTROL = /[\u0000-\u001f\u007f]/;
 const WINDOWS_DRIVE = /^[A-Za-z]:[\\/]/;
 const UNC = /^(?:\\\\|\/\/)/;
+const CANONICAL_BUDGET_FAILURE_CODES = new Set([
+  "BUDGET_RUNTIME_EXCEEDED",
+  "BUDGET_ITERATION_EXCEEDED",
+  "BUDGET_TOOL_CALL_EXCEEDED",
+  "BUDGET_CHANGED_FILES_EXCEEDED",
+  "BUDGET_CHANGED_LINES_EXCEEDED",
+  "BUDGET_REMASK_EXCEEDED",
+  "BUDGET_CONTEXT_EXPANSION_EXCEEDED"
+]);
 
 function freezeArray<T>(values: readonly T[]): readonly T[] {
   return Object.freeze([...values]);
@@ -114,8 +123,11 @@ export function createRuntimeFailure(input: {
   if (!isRuntimeFailureRoute(input.route)) {
     throw new TypeError("Runtime failure route is invalid.");
   }
-  if (typeof input.code !== "string" || !/^[a-z][a-z0-9_]{2,127}$/.test(input.code)) {
-    throw new TypeError("Runtime failure code must be a stable snake_case identifier.");
+  if (
+    typeof input.code !== "string" ||
+    (!/^[a-z][a-z0-9_]{2,127}$/.test(input.code) && !CANONICAL_BUDGET_FAILURE_CODES.has(input.code))
+  ) {
+    throw new TypeError("Runtime failure code must be a stable snake_case or canonical budget identifier.");
   }
   if (typeof input.message !== "string" || input.message.trim() !== input.message || input.message.length === 0) {
     throw new TypeError("Runtime failure message must be a non-empty trimmed string.");

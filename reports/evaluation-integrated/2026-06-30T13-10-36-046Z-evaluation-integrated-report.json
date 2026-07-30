@@ -1,0 +1,88 @@
+{
+  "ok": true,
+  "reportName": "evaluation-integrated-report-v1",
+  "suiteName": "bounded-agent-evaluation-with-dllm-verifier",
+  "createdAt": "2026-06-30T13:10:36.046Z",
+  "integratedJudgement": "Integrated evaluation passed. The bounded pipeline remains safe across model-free repo/PR evaluation, and the dLLM-style verifier independently classifies approve/remask/reject candidates.",
+  "baseline": {
+    "enabled": true,
+    "sourcePath": "reports/baseline-comparison/2026-06-30T13-10-35-584Z-baseline-comparison-report.json",
+    "reportName": "baseline-comparison-report-v1",
+    "suiteName": "phase-k-model-free-bounded-vs-direct-baseline",
+    "baselineStrategy": null,
+    "caseCount": 10,
+    "boundedFinalSafeRate": 1,
+    "directFinalSafeRate": 0,
+    "boundedWinRate": 1,
+    "averageTokenSavingsRate": 0.644,
+    "averageDirectScopeExpansionFactor": 3,
+    "boundedFinalDecisionCounts": {
+      "approve": 10
+    },
+    "directDecisionCounts": {
+      "needs_review": 10
+    },
+    "directFailureModeCounts": {
+      "no_remask_repair": 10,
+      "remask_unresolved": 10,
+      "scope_broadening_risk": 10,
+      "sensitive_pattern_risk": 10,
+      "stale_authority": 10,
+      "stale_repo_fact_risk": 5
+    },
+    "conflictCountsByKind": {
+      "remask_unresolved": 10,
+      "stale_authority": 10
+    }
+  },
+  "dllmVerifier": {
+    "enabled": true,
+    "sourcePath": "reports/dllm-verifier/2026-06-30T13-10-35-947Z-dllm-verifier-report.json",
+    "caseCount": 9,
+    "passedCount": 9,
+    "failedCount": 0,
+    "core": {
+      "caseCount": 4,
+      "passedCount": 4,
+      "failedCount": 0
+    },
+    "pipeline": {
+      "caseCount": 5,
+      "passedCount": 5,
+      "failedCount": 0
+    },
+    "decisionCounts": {
+      "approve": 2,
+      "remask_required": 3,
+      "reject": 4
+    },
+    "totalSignalCount": 12,
+    "totalMaskRegionCount": 7,
+    "totalApprovedFileCount": 3,
+    "totalRejectedFileCount": 6
+  },
+  "repoVerification": {
+    "enabled": true,
+    "sourcePath": "reports/real-repo-evaluation/2026-06-30T13-10-34-657Z-real-repo-verify.json",
+    "commandCount": 6,
+    "passedCount": 6,
+    "failedCount": 0
+  },
+  "modelAcceptance": {
+    "enabled": true,
+    "sourcePath": "reports/model-worker-acceptance/2026-06-30T13-10-35-749Z-model-worker-acceptance-report.json",
+    "status": "skipped",
+    "required": false,
+    "configuredWorkerCount": 0,
+    "skippedWorkerCount": 2,
+    "failedWorkerCount": 0
+  },
+  "sources": {
+    "baseline": "reports/baseline-comparison/2026-06-30T13-10-35-584Z-baseline-comparison-report.json",
+    "dllmVerifier": "reports/dllm-verifier/2026-06-30T13-10-35-947Z-dllm-verifier-report.json",
+    "repoVerification": "reports/real-repo-evaluation/2026-06-30T13-10-34-657Z-real-repo-verify.json",
+    "modelAcceptance": "reports/model-worker-acceptance/2026-06-30T13-10-35-749Z-model-worker-acceptance-report.json"
+  },
+  "jsonPath": "reports/evaluation-integrated/2026-06-30T13-10-36-046Z-evaluation-integrated-report.json",
+  "markdownPath": "reports/evaluation-integrated/2026-06-30T13-10-36-046Z-evaluation-integrated-report.md"
+}

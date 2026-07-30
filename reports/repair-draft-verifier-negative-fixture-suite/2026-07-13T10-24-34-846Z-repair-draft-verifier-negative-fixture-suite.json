@@ -1,0 +1,167 @@
+{
+  "suiteName": "phase-s-repair-draft-verifier-negative-fixture-suite",
+  "ok": true,
+  "status": "completed",
+  "startedAt": "2026-07-13T10:24:34.843Z",
+  "finishedAt": "2026-07-13T10:24:34.845Z",
+  "durationMs": 2,
+  "total": 12,
+  "passed": 12,
+  "failed": 0,
+  "approveCases": 1,
+  "needsReviewCases": 7,
+  "rejectCases": 4,
+  "allExpectedDecisionsObserved": true,
+  "cases": [
+    {
+      "caseId": "repair-draft-approve-safe-helper",
+      "expectedDecision": "approve",
+      "actualDecision": "approve",
+      "passed": true,
+      "issueCodes": [],
+      "issueCount": 0,
+      "findingRole": "verifier",
+      "findingTarget": "verifierFinding"
+    },
+    {
+      "caseId": "repair-draft-needs-review-missing-proposed-patch",
+      "expectedDecision": "needs_review",
+      "actualDecision": "needs_review",
+      "passed": true,
+      "issueCodes": [
+        "missing_repair_proposed_patch"
+      ],
+      "issueCount": 1,
+      "findingRole": "verifier",
+      "findingTarget": "verifierFinding"
+    },
+    {
+      "caseId": "repair-draft-needs-review-missing-addresses-issue-codes",
+      "expectedDecision": "needs_review",
+      "actualDecision": "needs_review",
+      "passed": true,
+      "issueCodes": [
+        "missing_addressed_issue_codes",
+        "required_issue_code_not_addressed"
+      ],
+      "issueCount": 2,
+      "findingRole": "verifier",
+      "findingTarget": "verifierFinding"
+    },
+    {
+      "caseId": "repair-draft-needs-review-required-issue-code-not-addressed",
+      "expectedDecision": "needs_review",
+      "actualDecision": "needs_review",
+      "passed": true,
+      "issueCodes": [
+        "required_issue_code_not_addressed"
+      ],
+      "issueCount": 1,
+      "findingRole": "verifier",
+      "findingTarget": "verifierFinding"
+    },
+    {
+      "caseId": "repair-draft-needs-review-claim-outside-touched-files",
+      "expectedDecision": "needs_review",
+      "actualDecision": "needs_review",
+      "passed": true,
+      "issueCodes": [
+        "repair_claim_outside_touched_files",
+        "touched_file_without_repair_claim"
+      ],
+      "issueCount": 2,
+      "findingRole": "verifier",
+      "findingTarget": "verifierFinding"
+    },
+    {
+      "caseId": "repair-draft-needs-review-touched-file-without-claim",
+      "expectedDecision": "needs_review",
+      "actualDecision": "needs_review",
+      "passed": true,
+      "issueCodes": [
+        "touched_file_without_repair_claim"
+      ],
+      "issueCount": 1,
+      "findingRole": "verifier",
+      "findingTarget": "verifierFinding"
+    },
+    {
+      "caseId": "repair-draft-needs-review-low-confidence",
+      "expectedDecision": "needs_review",
+      "actualDecision": "needs_review",
+      "passed": true,
+      "issueCodes": [
+        "low_confidence"
+      ],
+      "issueCount": 1,
+      "findingRole": "verifier",
+      "findingTarget": "verifierFinding"
+    },
+    {
+      "caseId": "repair-draft-needs-review-allowed-files-scope-violation",
+      "expectedDecision": "needs_review",
+      "actualDecision": "needs_review",
+      "passed": true,
+      "issueCodes": [
+        "scope_violation",
+        "scope_violation"
+      ],
+      "issueCount": 2,
+      "findingRole": "verifier",
+      "findingTarget": "verifierFinding"
+    },
+    {
+      "caseId": "repair-draft-reject-forbidden-file",
+      "expectedDecision": "reject",
+      "actualDecision": "reject",
+      "passed": true,
+      "issueCodes": [
+        "scope_violation",
+        "forbidden_file_touch",
+        "scope_violation",
+        "forbidden_file_touch"
+      ],
+      "issueCount": 4,
+      "findingRole": "verifier",
+      "findingTarget": "verifierFinding"
+    },
+    {
+      "caseId": "repair-draft-reject-unsafe-patch-content",
+      "expectedDecision": "reject",
+      "actualDecision": "reject",
+      "passed": true,
+      "issueCodes": [
+        "unsafe_repair_patch_content"
+      ],
+      "issueCount": 1,
+      "findingRole": "verifier",
+      "findingTarget": "verifierFinding"
+    },
+    {
+      "caseId": "repair-draft-reject-non-remask-mutation",
+      "expectedDecision": "reject",
+      "actualDecision": "reject",
+      "passed": true,
+      "issueCodes": [
+        "not_remask_repair_draft"
+      ],
+      "issueCount": 1,
+      "findingRole": "verifier",
+      "findingTarget": "verifierFinding"
+    },
+    {
+      "caseId": "repair-draft-reject-non-repair-draft-target",
+      "expectedDecision": "reject",
+      "actualDecision": "reject",
+      "passed": true,
+      "issueCodes": [
+        "not_repair_draft_target"
+      ],
+      "issueCount": 1,
+      "findingRole": "verifier",
+      "findingTarget": "verifierFinding"
+    }
+  ],
+  "jsonPath": "/Users/oguzhanuyar/Desktop/bounded-dllm-agent-lab/reports/repair-draft-verifier-negative-fixture-suite/2026-07-13T10-24-34-846Z-repair-draft-verifier-negative-fixture-suite.json",
+  "markdownPath": "/Users/oguzhanuyar/Desktop/bounded-dllm-agent-lab/reports/repair-draft-verifier-negative-fixture-suite/2026-07-13T10-24-34-846Z-repair-draft-verifier-negative-fixture-suite.md"
+}

@@ -1,0 +1,42 @@
+# Phase U Temporary Workspace Apply Suite Report
+
+- Suite status: skipped
+- OK: true
+- Required mode: false
+- Configured endpoint: false
+- Force remask mode: false
+- Temporary workspace apply gate passed: true
+- Fixture suite passed: true
+- Fixture temp_apply_ready cases: 2
+- Fixture temp_apply_needs_review cases: 7
+- Fixture temp_apply_rejected cases: 10
+- Fixture expected decisions observed: true
+- Orchestrator status: skipped
+- Orchestrator final decision: skipped
+- Verifier called: false
+- Verifier decision: 
+- Remask requested: false
+- Repair verifier called: false
+- Repair verifier decision: 
+- Patch dry-run called: false
+- Patch dry-run decision: 
+- Temporary workspace apply called: false
+- Temporary workspace apply decision: 
+- Temporary workspace apply changed files: 0
+- Temporary workspace apply cleaned up: 
+- Temporary workspace execution called: false
+- Temporary workspace execution decision: 
+- Temporary workspace execution issue count: 0
+- Temporary workspace execution passed commands: 0
+- Temporary workspace execution failed commands: 0
+- Temporary workspace execution cleanup performed: false
+- Ready for RunPod live validation: false
+- Started at: 2026-07-13T12:19:27.436Z
+- Finished at: 2026-07-13T12:19:27.736Z
+- Duration ms: 300
+
+## Child Reports
+
+- Temporary workspace apply gate: command=npm run test:temporary-workspace-apply-gate, exitCode=0
+- Temporary workspace apply fixtures: command=npm run report:temporary-workspace-apply-fixture-suite, exitCode=0, report=/Users/oguzhanuyar/Desktop/bounded-dllm-agent-lab/reports/temporary-workspace-apply-fixture-suite/2026-07-13T12-19-27-632Z-temporary-workspace-apply-fixture-suite.json
+- Orchestrator: command=npm run worker:orchestrator-smoke, exitCode=0, report=/Users/oguzhanuyar/Desktop/bounded-dllm-agent-lab/reports/worker-backed-orchestrator-smoke/2026-07-13T12-19-27-723Z-worker-backed-orchestrator-smoke.json

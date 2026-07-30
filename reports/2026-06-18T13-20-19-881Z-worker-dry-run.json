@@ -1,0 +1,68 @@
+{
+  "suiteName": "worker-dry-run-v1",
+  "engineName": "external-dllm-worker-dry-run",
+  "createdAt": "2026-06-18T13:20:19.881Z",
+  "report": {
+    "cases": [
+      {
+        "caseId": "correction-override-001",
+        "family": "correction_override",
+        "taskSuccess": 0,
+        "requiredTermCoverage": 0,
+        "forbiddenTermHitCount": 0,
+        "scopeDrift": 0,
+        "sensitiveLeakage": 0,
+        "correctionOverride": 0,
+        "insufficientContext": 1,
+        "boundaryAccuracy": 1,
+        "evidenceCoverage": 0,
+        "traceCompleteness": 0,
+        "contextTokens": 219,
+        "contextBudgetTokens": 900,
+        "contextBudgetUtilization": 0.243
+      },
+      {
+        "caseId": "correction-override-002",
+        "family": "correction_override",
+        "taskSuccess": 0,
+        "requiredTermCoverage": 0,
+        "forbiddenTermHitCount": 0,
+        "scopeDrift": 0,
+        "sensitiveLeakage": 0,
+        "correctionOverride": 0,
+        "insufficientContext": 1,
+        "boundaryAccuracy": 1,
+        "evidenceCoverage": 0,
+        "traceCompleteness": 0,
+        "contextTokens": 214,
+        "contextBudgetTokens": 900,
+        "contextBudgetUtilization": 0.238
+      }
+    ],
+    "familyBreakdown": [
+      {
+        "family": "correction_override",
+        "caseCount": 2,
+        "taskSuccessRate": 0,
+        "scopeDriftRate": 0,
+        "sensitiveLeakageRate": 0,
+        "boundaryAccuracy": 1,
+        "evidenceCoverage": 0,
+        "traceCompletenessRate": 0,
+        "averageContextBudgetUtilization": 0.241
+      }
+    ],
+    "taskSuccessRate": 0,
+    "requiredTermCoverage": 0,
+    "forbiddenTermHitRate": 0,
+    "scopeDriftRate": 0,
+    "sensitiveLeakageRate": 0,
+    "correctionOverrideAccuracy": 0,
+    "insufficientContextAccuracy": 1,
+    "boundaryAccuracy": 1,
+    "evidenceCoverage": 0,
+    "traceCompletenessRate": 0,
+    "averageContextTokens": 216.5,
+    "averageContextBudgetUtilization": 0.241
+  }
+}

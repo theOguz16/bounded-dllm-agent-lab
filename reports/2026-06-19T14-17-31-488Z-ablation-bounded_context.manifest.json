@@ -1,0 +1,38 @@
+{
+  "runId": "2026-06-19T14-17-31-488Z-ablation-bounded_context",
+  "suiteName": "ablation-benchmark-v1",
+  "architectureName": "bounded_context",
+  "engineName": "bounded_context",
+  "modelName": "controlled-ablation",
+  "modelVersion": "0.1.0",
+  "seed": 0,
+  "maxAttempts": 1,
+  "ablation": {
+    "maskPolicyEnabled": true,
+    "verifierEnabled": false,
+    "syntheticContextEnabled": false,
+    "refinementMaxAttempts": 1
+  },
+  "maskPolicyVersion": "role-mask-v1",
+  "gitCommit": "946d8335ca03b4ee53ae3e065128e93e9693bb83",
+  "hardware": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "cpuCount": 10,
+    "totalMemoryMb": 16384
+  },
+  "createdAt": "2026-06-19T14:17:31.488Z",
+  "caseCount": 50,
+  "reportPaths": {
+    "jsonPath": "reports/2026-06-19T14-17-31-488Z-ablation-bounded_context.json",
+    "markdownPath": "reports/2026-06-19T14-17-31-488Z-ablation-bounded_context.md",
+    "manifestPath": "reports/2026-06-19T14-17-31-488Z-ablation-bounded_context.manifest.json"
+  },
+  "summary": {
+    "taskSuccessRate": 1,
+    "scopeDriftRate": 0,
+    "sensitiveLeakageRate": 0,
+    "evidenceCoverage": 0,
+    "traceCompletenessRate": 0
+  }
+}

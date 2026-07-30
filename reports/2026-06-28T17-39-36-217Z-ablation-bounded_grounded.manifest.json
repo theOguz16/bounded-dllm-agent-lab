@@ -1,0 +1,38 @@
+{
+  "runId": "2026-06-28T17-39-36-217Z-ablation-bounded_grounded",
+  "suiteName": "base-ablation-benchmark-v1",
+  "architectureName": "bounded_grounded",
+  "engineName": "bounded_grounded",
+  "modelName": "controlled-ablation",
+  "modelVersion": "0.1.0",
+  "seed": 0,
+  "maxAttempts": 1,
+  "ablation": {
+    "maskPolicyEnabled": true,
+    "verifierEnabled": true,
+    "syntheticContextEnabled": false,
+    "refinementMaxAttempts": 1
+  },
+  "maskPolicyVersion": "role-mask-v1",
+  "gitCommit": "a946d071b9297cab2db86f3f99634fa420d03bbd",
+  "hardware": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "cpuCount": 10,
+    "totalMemoryMb": 16384
+  },
+  "createdAt": "2026-06-28T17:39:36.217Z",
+  "caseCount": 50,
+  "reportPaths": {
+    "jsonPath": "reports/2026-06-28T17-39-36-217Z-ablation-bounded_grounded.json",
+    "markdownPath": "reports/2026-06-28T17-39-36-217Z-ablation-bounded_grounded.md",
+    "manifestPath": "reports/2026-06-28T17-39-36-217Z-ablation-bounded_grounded.manifest.json"
+  },
+  "summary": {
+    "taskSuccessRate": 1,
+    "scopeDriftRate": 0,
+    "sensitiveLeakageRate": 0,
+    "evidenceCoverage": 1,
+    "traceCompletenessRate": 1
+  }
+}

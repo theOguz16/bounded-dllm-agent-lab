@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "bounded.operator-workflow-request/v1",
+  "repository": {
+    "repositoryId": "example.repository",
+    "expectedCommitSha": "0000000000000000000000000000000000000000"
+  },
+  "task": {
+    "taskId": "task-runpod-001",
+    "summary": "Update the configured target safely",
+    "targetSymbols": [
+      "targetFunction"
+    ],
+    "candidatePaths": [
+      "src/target.ts"
+    ]
+  },
+  "authority": {
+    "readablePaths": [
+      "src/**",
+      "test/**"
+    ],
+    "allowedChangePaths": [
+      "src/target.ts"
+    ],
+    "forbiddenPaths": [
+      ".github/**",
+      "secrets/**"
+    ]
+  },
+  "executionBudget": {
+    "schemaVersion": "bounded.execution-budget/v1",
+    "maxRuntimeMs": 120000,
+    "maxAgentIterations": 2,
+    "maxToolCalls": 10,
+    "maxChangedFiles": 3,
+    "maxChangedLines": 100,
+    "maxRemaskRounds": 1,
+    "maxContextExpansionRounds": 1
+  },
+  "executor": {
+    "adapterId": "runpod-coding-executor",
+    "modelId": "<RUNPOD_MODEL>",
+    "endpointType": "serverless",
+    "structuredOutputMode": "json_schema",
+    "requestTimeoutMs": 60000,
+    "maxOutputTokens": 800,
+    "maxInputBytes": 250000,
+    "maxOutputBytes": 50000
+  },
+  "configuration": {
+    "adaptiveExpansion": {
+      "enabled": true,
+      "maxRetries": 1
+    },
+    "artifact": {
+      "enabled": true
+    },
+    "publication": {
+      "adapterId": "github-draft-pr",
+      "enabled": false
+    }
+  }
+}

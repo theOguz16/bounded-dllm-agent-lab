@@ -1,0 +1,34 @@
+{
+  "createdAt": "2026-06-28T17:28:36.337Z",
+  "runCount": 2,
+  "rows": [
+    {
+      "runId": "2026-06-28T17-28-36-337Z-remask-remask_recovery",
+      "architectureName": "remask_recovery",
+      "modelName": "controlled-remask",
+      "modelVersion": "0.1.0",
+      "suiteName": "remask-required-benchmark-v1",
+      "caseCount": 5,
+      "taskSuccessRate": 1,
+      "scopeDriftRate": 0,
+      "sensitiveLeakageRate": 0,
+      "evidenceCoverage": 0,
+      "traceCompletenessRate": 0,
+      "reportPath": "reports/2026-06-28T17-28-36-337Z-remask-remask_recovery.md"
+    },
+    {
+      "runId": "2026-06-28T17-28-36-337Z-remask-single_pass_stale",
+      "architectureName": "single_pass_stale",
+      "modelName": "controlled-remask",
+      "modelVersion": "0.1.0",
+      "suiteName": "remask-required-benchmark-v1",
+      "caseCount": 5,
+      "taskSuccessRate": 0,
+      "scopeDriftRate": 0,
+      "sensitiveLeakageRate": 0,
+      "evidenceCoverage": 0,
+      "traceCompletenessRate": 0,
+      "reportPath": "reports/2026-06-28T17-28-36-337Z-remask-single_pass_stale.md"
+    }
+  ]
+}

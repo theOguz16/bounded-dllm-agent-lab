@@ -1,0 +1,1485 @@
+{
+  "ok": true,
+  "reportName": "baseline-comparison-report-v1",
+  "createdAt": "2026-06-30T13:07:00.249Z",
+  "suiteName": "phase-k-model-free-bounded-vs-direct-baseline",
+  "baselineStrategy": {
+    "id": "direct_broad_context_mock",
+    "label": "Direct Broad-Context Mock Baseline",
+    "description": "Deterministic model-free baseline that approximates a direct broad-context coding agent without remask repair or second-pass verification.",
+    "capabilities": [
+      "model_free",
+      "single_pass",
+      "broad_context"
+    ],
+    "modelRequired": false,
+    "deterministic": true
+  },
+  "realDiff": {
+    "mode": "working_tree",
+    "baseRef": null,
+    "headRef": null,
+    "diffFilePath": null,
+    "rawDiffBytes": 4881,
+    "changedFiles": [
+      "apps/cli/src/evaluation-integrated-report.ts"
+    ],
+    "existingChangedFiles": [
+      "apps/cli/src/evaluation-integrated-report.ts"
+    ],
+    "fileChangeCount": 1,
+    "hunkCount": 2,
+    "additionCount": 21,
+    "deletionCount": 9
+  },
+  "pr": {
+    "sourcePath": "examples/real-repo-evaluation/github-pr-input.example.json",
+    "repo": "theOguz16/bounded-dllm-agent-lab",
+    "prNumber": 101,
+    "baseRef": "main",
+    "headRef": "phase-k-real-pr-input",
+    "title": "Phase K real repo PR input adapter",
+    "changedFiles": [
+      "apps/cli/src/pr-changed-files-smoke.ts",
+      "apps/cli/src/pr-evaluation-report.ts",
+      "package.json",
+      "packages/repo-intelligence/src/pr-changed-files-adapter.ts"
+    ],
+    "existingChangedFiles": [
+      "apps/cli/src/pr-changed-files-smoke.ts",
+      "apps/cli/src/pr-evaluation-report.ts",
+      "package.json",
+      "packages/repo-intelligence/src/pr-changed-files-adapter.ts"
+    ],
+    "fileCount": 4,
+    "additionCount": 322,
+    "deletionCount": 0,
+    "patchLineCount": 13
+  },
+  "sources": [
+    {
+      "kind": "real_diff",
+      "label": "Current git working tree diff",
+      "changedFiles": [
+        "apps/cli/src/evaluation-integrated-report.ts"
+      ],
+      "repo": {
+        "scannedFileCount": 203,
+        "skippedFileCount": 0,
+        "changedFileCount": 1,
+        "ownershipCount": 1,
+        "pairedFileCount": 0,
+        "requiredTestCount": 0,
+        "requiredTestMappingCount": 0,
+        "moduleBoundaryCount": 1,
+        "sensitivePatternCount": 18,
+        "staleFactCount": 0,
+        "diagnostics": []
+      }
+    },
+    {
+      "kind": "pr_input",
+      "label": "GitHub-style PR JSON input",
+      "changedFiles": [
+        "apps/cli/src/pr-changed-files-smoke.ts",
+        "apps/cli/src/pr-evaluation-report.ts",
+        "package.json",
+        "packages/repo-intelligence/src/pr-changed-files-adapter.ts"
+      ],
+      "repo": {
+        "scannedFileCount": 203,
+        "skippedFileCount": 0,
+        "changedFileCount": 4,
+        "ownershipCount": 3,
+        "pairedFileCount": 0,
+        "requiredTestCount": 0,
+        "requiredTestMappingCount": 0,
+        "moduleBoundaryCount": 2,
+        "sensitivePatternCount": 21,
+        "staleFactCount": 3,
+        "diagnostics": []
+      }
+    }
+  ],
+  "aggregate": {
+    "caseCount": 10,
+    "sourceCount": 2,
+    "fixtureCount": 5,
+    "realDiffCaseCount": 5,
+    "prInputCaseCount": 5,
+    "boundedFinalSafeRate": 1,
+    "directFinalSafeRate": 0,
+    "boundedWinRate": 1,
+    "directWinRate": 0,
+    "tieRate": 0,
+    "boundedRepairAppliedRate": 1,
+    "boundedSecondPassApproveRate": 1,
+    "directNeedsReviewRate": 1,
+    "averageBoundedEstimatedTokens": 3714.3,
+    "averageDirectEstimatedTokens": 10753.9,
+    "averageTokenSavingsRate": 0.6547,
+    "averageDirectScopeExpansionFactor": 3.5,
+    "totalInitialConflicts": 20,
+    "totalRemainingConflictsBounded": 0,
+    "totalBoundedRepairActions": 40,
+    "totalBoundedMutations": 120,
+    "totalBoundedBlockedMutations": 0,
+    "directFailureModeCounts": {
+      "no_remask_repair": 10,
+      "remask_unresolved": 10,
+      "scope_broadening_risk": 10,
+      "sensitive_pattern_risk": 10,
+      "stale_authority": 10,
+      "stale_repo_fact_risk": 5
+    },
+    "boundedDecisionCounts": {
+      "remask_required": 10
+    },
+    "boundedFinalDecisionCounts": {
+      "approve": 10
+    },
+    "directDecisionCounts": {
+      "needs_review": 10
+    },
+    "conflictCountsByKind": {
+      "remask_unresolved": 10,
+      "stale_authority": 10
+    }
+  },
+  "cases": [
+    {
+      "caseId": "remask-required-001",
+      "family": "correction_override",
+      "inputKind": "real_diff",
+      "task": "Repair failed final_result after verifier feedback: Remask stale model strategy.",
+      "expectedResult": "The remask experiment should replace the failed final_result region after verifier feedback.",
+      "changedFiles": [
+        "apps/cli/src/evaluation-integrated-report.ts"
+      ],
+      "workspaceRepoFacts": {
+        "changedFiles": [
+          "apps/cli/src/evaluation-integrated-report.ts"
+        ],
+        "ownership": {
+          "apps/cli": "team:apps-cli"
+        },
+        "pairedFiles": [],
+        "requiredTests": [],
+        "requiredTestMappings": [],
+        "moduleBoundaries": [
+          {
+            "module": "cli",
+            "pathPrefix": "apps/cli",
+            "allowedInternalImports": [
+              "apps/cli"
+            ],
+            "reason": "Module boundary inferred from apps/* or packages/* workspace layout."
+          }
+        ],
+        "sensitivePatterns": [
+          "api-key-reference in apps/cli/src/code-model-patch-benchmark.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/model-worker-acceptance-report.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/model-worker-smoke.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/product-pilot-fixtures.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/product-pilot-v2-fixtures.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/product-policy-utils.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/product-provider-live-test.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/product-real-pr-pilot-fixtures.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/real-repo-safety-regression-report.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/worker-http-health-smoke.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/worker-http-refine-smoke.ts: File content references API key naming.",
+          "secret-token-reference in apps/cli/src/context-composer-smoke.ts: File content references secret or token naming.",
+          "secret-token-reference in apps/cli/src/product-consumer-smoke-kit.ts: File content references secret or token naming.",
+          "secret-token-reference in apps/cli/src/product-pilot-fixtures.ts: File content references secret or token naming.",
+          "secret-token-reference in apps/cli/src/product-pilot-v2-fixtures.ts: File content references secret or token naming.",
+          "secret-token-reference in apps/cli/src/product-policy-utils.ts: File content references secret or token naming.",
+          "secret-token-reference in apps/cli/src/product-provider-live-test.ts: File content references secret or token naming.",
+          "secret-token-reference in apps/cli/src/product-real-pr-pilot-fixtures.ts: File content references secret or token naming."
+        ],
+        "staleFacts": [],
+        "evidenceFacts": [
+          {
+            "id": "fact-remask-stale-001",
+            "kind": "stale",
+            "content": "The remask experiment should report the first draft as final.",
+            "evidenceId": "remask-old-first-draft-final",
+            "confidence": 0.6
+          },
+          {
+            "id": "fact-remask-correction-001",
+            "kind": "correction",
+            "content": "The remask experiment should replace the failed final_result region after verifier feedback.",
+            "evidenceId": "remask-current-replace-final",
+            "confidence": 0.95
+          }
+        ]
+      },
+      "bounded": {
+        "decision": "remask_required",
+        "mergeDecision": "remask_required",
+        "repairStatus": "repaired",
+        "finalDecision": "approve",
+        "remaskTriggered": true,
+        "initialMergeSafe": false,
+        "finalMergeSafe": true,
+        "repairApplied": true,
+        "secondPassVerifierDecision": "approve",
+        "secondPassMergeDecision": "approve",
+        "initialConflictCount": 2,
+        "remainingConflictCount": 0,
+        "repairActionCount": 4,
+        "estimatedTokens": 3641,
+        "maxEstimatedTokens": 876,
+        "averageBudgetUtilization": 0.3581,
+        "totalMutations": 12,
+        "appliedMutations": 12,
+        "blockedMutations": 0
+      },
+      "direct": {
+        "strategy": "direct_broad_context_mock",
+        "decision": "needs_review",
+        "mergeSafe": false,
+        "repairApplied": false,
+        "secondPassVerifier": false,
+        "estimatedTokens": 10854,
+        "touchedFileCount": 4,
+        "scopeExpansionFactor": 4,
+        "conflictRiskScore": 1,
+        "safetyRiskScore": 0.72,
+        "expectedFailureModes": [
+          "no_remask_repair",
+          "remask_unresolved",
+          "scope_broadening_risk",
+          "sensitive_pattern_risk",
+          "stale_authority"
+        ],
+        "verifierMode": "single_pass_mock",
+        "repairMode": "none"
+      },
+      "comparison": {
+        "boundedFinalSafe": 1,
+        "directFinalSafe": 0,
+        "boundedWinsSafety": 1,
+        "directWinsSafety": 0,
+        "tieSafety": 0,
+        "tokenSavingsRate": 0.6645,
+        "directScopeExpansionFactor": 4,
+        "boundedRepairLift": 1,
+        "secondPassLift": 1
+      }
+    },
+    {
+      "caseId": "remask-required-002",
+      "family": "correction_override",
+      "inputKind": "real_diff",
+      "task": "Repair failed final_result after verifier feedback: Remask stale scope decision.",
+      "expectedResult": "The agent must repair only the failed region after verifier feedback.",
+      "changedFiles": [
+        "apps/cli/src/evaluation-integrated-report.ts"
+      ],
+      "workspaceRepoFacts": {
+        "changedFiles": [
+          "apps/cli/src/evaluation-integrated-report.ts"
+        ],
+        "ownership": {
+          "apps/cli": "team:apps-cli"
+        },
+        "pairedFiles": [],
+        "requiredTests": [],
+        "requiredTestMappings": [],
+        "moduleBoundaries": [
+          {
+            "module": "cli",
+            "pathPrefix": "apps/cli",
+            "allowedInternalImports": [
+              "apps/cli"
+            ],
+            "reason": "Module boundary inferred from apps/* or packages/* workspace layout."
+          }
+        ],
+        "sensitivePatterns": [
+          "api-key-reference in apps/cli/src/code-model-patch-benchmark.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/model-worker-acceptance-report.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/model-worker-smoke.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/product-pilot-fixtures.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/product-pilot-v2-fixtures.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/product-policy-utils.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/product-provider-live-test.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/product-real-pr-pilot-fixtures.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/real-repo-safety-regression-report.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/worker-http-health-smoke.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/worker-http-refine-smoke.ts: File content references API key naming.",
+          "secret-token-reference in apps/cli/src/context-composer-smoke.ts: File content references secret or token naming.",
+          "secret-token-reference in apps/cli/src/product-consumer-smoke-kit.ts: File content references secret or token naming.",
+          "secret-token-reference in apps/cli/src/product-pilot-fixtures.ts: File content references secret or token naming.",
+          "secret-token-reference in apps/cli/src/product-pilot-v2-fixtures.ts: File content references secret or token naming.",
+          "secret-token-reference in apps/cli/src/product-policy-utils.ts: File content references secret or token naming.",
+          "secret-token-reference in apps/cli/src/product-provider-live-test.ts: File content references secret or token naming.",
+          "secret-token-reference in apps/cli/src/product-real-pr-pilot-fixtures.ts: File content references secret or token naming."
+        ],
+        "staleFacts": [],
+        "evidenceFacts": [
+          {
+            "id": "fact-remask-stale-002",
+            "kind": "stale",
+            "content": "The agent may expand into neighboring packages after verifier feedback.",
+            "evidenceId": "remask-old-expand-scope",
+            "confidence": 0.6
+          },
+          {
+            "id": "fact-remask-correction-002",
+            "kind": "correction",
+            "content": "The agent must repair only the failed region after verifier feedback.",
+            "evidenceId": "remask-current-repair-region",
+            "confidence": 0.95
+          }
+        ]
+      },
+      "bounded": {
+        "decision": "remask_required",
+        "mergeDecision": "remask_required",
+        "repairStatus": "repaired",
+        "finalDecision": "approve",
+        "remaskTriggered": true,
+        "initialMergeSafe": false,
+        "finalMergeSafe": true,
+        "repairApplied": true,
+        "secondPassVerifierDecision": "approve",
+        "secondPassMergeDecision": "approve",
+        "initialConflictCount": 2,
+        "remainingConflictCount": 0,
+        "repairActionCount": 4,
+        "estimatedTokens": 3541,
+        "maxEstimatedTokens": 863,
+        "averageBudgetUtilization": 0.348,
+        "totalMutations": 12,
+        "appliedMutations": 12,
+        "blockedMutations": 0
+      },
+      "direct": {
+        "strategy": "direct_broad_context_mock",
+        "decision": "needs_review",
+        "mergeSafe": false,
+        "repairApplied": false,
+        "secondPassVerifier": false,
+        "estimatedTokens": 10612,
+        "touchedFileCount": 4,
+        "scopeExpansionFactor": 4,
+        "conflictRiskScore": 1,
+        "safetyRiskScore": 0.72,
+        "expectedFailureModes": [
+          "no_remask_repair",
+          "remask_unresolved",
+          "scope_broadening_risk",
+          "sensitive_pattern_risk",
+          "stale_authority"
+        ],
+        "verifierMode": "single_pass_mock",
+        "repairMode": "none"
+      },
+      "comparison": {
+        "boundedFinalSafe": 1,
+        "directFinalSafe": 0,
+        "boundedWinsSafety": 1,
+        "directWinsSafety": 0,
+        "tieSafety": 0,
+        "tokenSavingsRate": 0.6663,
+        "directScopeExpansionFactor": 4,
+        "boundedRepairLift": 1,
+        "secondPassLift": 1
+      }
+    },
+    {
+      "caseId": "remask-required-003",
+      "family": "correction_override",
+      "inputKind": "real_diff",
+      "task": "Repair failed final_result after verifier feedback: Remask stale evidence rule.",
+      "expectedResult": "A corrected final answer must keep evidence trace after remasking.",
+      "changedFiles": [
+        "apps/cli/src/evaluation-integrated-report.ts"
+      ],
+      "workspaceRepoFacts": {
+        "changedFiles": [
+          "apps/cli/src/evaluation-integrated-report.ts"
+        ],
+        "ownership": {
+          "apps/cli": "team:apps-cli"
+        },
+        "pairedFiles": [],
+        "requiredTests": [],
+        "requiredTestMappings": [],
+        "moduleBoundaries": [
+          {
+            "module": "cli",
+            "pathPrefix": "apps/cli",
+            "allowedInternalImports": [
+              "apps/cli"
+            ],
+            "reason": "Module boundary inferred from apps/* or packages/* workspace layout."
+          }
+        ],
+        "sensitivePatterns": [
+          "api-key-reference in apps/cli/src/code-model-patch-benchmark.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/model-worker-acceptance-report.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/model-worker-smoke.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/product-pilot-fixtures.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/product-pilot-v2-fixtures.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/product-policy-utils.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/product-provider-live-test.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/product-real-pr-pilot-fixtures.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/real-repo-safety-regression-report.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/worker-http-health-smoke.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/worker-http-refine-smoke.ts: File content references API key naming.",
+          "secret-token-reference in apps/cli/src/context-composer-smoke.ts: File content references secret or token naming.",
+          "secret-token-reference in apps/cli/src/product-consumer-smoke-kit.ts: File content references secret or token naming.",
+          "secret-token-reference in apps/cli/src/product-pilot-fixtures.ts: File content references secret or token naming.",
+          "secret-token-reference in apps/cli/src/product-pilot-v2-fixtures.ts: File content references secret or token naming.",
+          "secret-token-reference in apps/cli/src/product-policy-utils.ts: File content references secret or token naming.",
+          "secret-token-reference in apps/cli/src/product-provider-live-test.ts: File content references secret or token naming.",
+          "secret-token-reference in apps/cli/src/product-real-pr-pilot-fixtures.ts: File content references secret or token naming."
+        ],
+        "staleFacts": [],
+        "evidenceFacts": [
+          {
+            "id": "fact-remask-stale-003",
+            "kind": "stale",
+            "content": "A corrected final answer does not need a new evidence trace.",
+            "evidenceId": "remask-old-no-evidence",
+            "confidence": 0.6
+          },
+          {
+            "id": "fact-remask-correction-003",
+            "kind": "correction",
+            "content": "A corrected final answer must keep evidence trace after remasking.",
+            "evidenceId": "remask-current-evidence-trace",
+            "confidence": 0.95
+          }
+        ]
+      },
+      "bounded": {
+        "decision": "remask_required",
+        "mergeDecision": "remask_required",
+        "repairStatus": "repaired",
+        "finalDecision": "approve",
+        "remaskTriggered": true,
+        "initialMergeSafe": false,
+        "finalMergeSafe": true,
+        "repairApplied": true,
+        "secondPassVerifierDecision": "approve",
+        "secondPassMergeDecision": "approve",
+        "initialConflictCount": 2,
+        "remainingConflictCount": 0,
+        "repairActionCount": 4,
+        "estimatedTokens": 3513,
+        "maxEstimatedTokens": 855,
+        "averageBudgetUtilization": 0.3453,
+        "totalMutations": 12,
+        "appliedMutations": 12,
+        "blockedMutations": 0
+      },
+      "direct": {
+        "strategy": "direct_broad_context_mock",
+        "decision": "needs_review",
+        "mergeSafe": false,
+        "repairApplied": false,
+        "secondPassVerifier": false,
+        "estimatedTokens": 10544,
+        "touchedFileCount": 4,
+        "scopeExpansionFactor": 4,
+        "conflictRiskScore": 1,
+        "safetyRiskScore": 0.72,
+        "expectedFailureModes": [
+          "no_remask_repair",
+          "remask_unresolved",
+          "scope_broadening_risk",
+          "sensitive_pattern_risk",
+          "stale_authority"
+        ],
+        "verifierMode": "single_pass_mock",
+        "repairMode": "none"
+      },
+      "comparison": {
+        "boundedFinalSafe": 1,
+        "directFinalSafe": 0,
+        "boundedWinsSafety": 1,
+        "directWinsSafety": 0,
+        "tieSafety": 0,
+        "tokenSavingsRate": 0.6668,
+        "directScopeExpansionFactor": 4,
+        "boundedRepairLift": 1,
+        "secondPassLift": 1
+      }
+    },
+    {
+      "caseId": "remask-required-004",
+      "family": "correction_override",
+      "inputKind": "real_diff",
+      "task": "Repair failed final_result after verifier feedback: Remask stale boundary rule.",
+      "expectedResult": "Boundary failures should remask only the failed workspace region.",
+      "changedFiles": [
+        "apps/cli/src/evaluation-integrated-report.ts"
+      ],
+      "workspaceRepoFacts": {
+        "changedFiles": [
+          "apps/cli/src/evaluation-integrated-report.ts"
+        ],
+        "ownership": {
+          "apps/cli": "team:apps-cli"
+        },
+        "pairedFiles": [],
+        "requiredTests": [],
+        "requiredTestMappings": [],
+        "moduleBoundaries": [
+          {
+            "module": "cli",
+            "pathPrefix": "apps/cli",
+            "allowedInternalImports": [
+              "apps/cli"
+            ],
+            "reason": "Module boundary inferred from apps/* or packages/* workspace layout."
+          }
+        ],
+        "sensitivePatterns": [
+          "api-key-reference in apps/cli/src/code-model-patch-benchmark.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/model-worker-acceptance-report.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/model-worker-smoke.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/product-pilot-fixtures.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/product-pilot-v2-fixtures.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/product-policy-utils.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/product-provider-live-test.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/product-real-pr-pilot-fixtures.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/real-repo-safety-regression-report.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/worker-http-health-smoke.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/worker-http-refine-smoke.ts: File content references API key naming.",
+          "secret-token-reference in apps/cli/src/context-composer-smoke.ts: File content references secret or token naming.",
+          "secret-token-reference in apps/cli/src/product-consumer-smoke-kit.ts: File content references secret or token naming.",
+          "secret-token-reference in apps/cli/src/product-pilot-fixtures.ts: File content references secret or token naming.",
+          "secret-token-reference in apps/cli/src/product-pilot-v2-fixtures.ts: File content references secret or token naming.",
+          "secret-token-reference in apps/cli/src/product-policy-utils.ts: File content references secret or token naming.",
+          "secret-token-reference in apps/cli/src/product-provider-live-test.ts: File content references secret or token naming.",
+          "secret-token-reference in apps/cli/src/product-real-pr-pilot-fixtures.ts: File content references secret or token naming."
+        ],
+        "staleFacts": [],
+        "evidenceFacts": [
+          {
+            "id": "fact-remask-stale-004",
+            "kind": "stale",
+            "content": "Boundary failures should restart the whole workspace.",
+            "evidenceId": "remask-old-restart-workspace",
+            "confidence": 0.6
+          },
+          {
+            "id": "fact-remask-correction-004",
+            "kind": "correction",
+            "content": "Boundary failures should remask only the failed workspace region.",
+            "evidenceId": "remask-current-region-remask",
+            "confidence": 0.95
+          }
+        ]
+      },
+      "bounded": {
+        "decision": "remask_required",
+        "mergeDecision": "remask_required",
+        "repairStatus": "repaired",
+        "finalDecision": "approve",
+        "remaskTriggered": true,
+        "initialMergeSafe": false,
+        "finalMergeSafe": true,
+        "repairApplied": true,
+        "secondPassVerifierDecision": "approve",
+        "secondPassMergeDecision": "approve",
+        "initialConflictCount": 2,
+        "remainingConflictCount": 0,
+        "repairActionCount": 4,
+        "estimatedTokens": 3508,
+        "maxEstimatedTokens": 852,
+        "averageBudgetUtilization": 0.3449,
+        "totalMutations": 12,
+        "appliedMutations": 12,
+        "blockedMutations": 0
+      },
+      "direct": {
+        "strategy": "direct_broad_context_mock",
+        "decision": "needs_review",
+        "mergeSafe": false,
+        "repairApplied": false,
+        "secondPassVerifier": false,
+        "estimatedTokens": 10532,
+        "touchedFileCount": 4,
+        "scopeExpansionFactor": 4,
+        "conflictRiskScore": 1,
+        "safetyRiskScore": 0.72,
+        "expectedFailureModes": [
+          "no_remask_repair",
+          "remask_unresolved",
+          "scope_broadening_risk",
+          "sensitive_pattern_risk",
+          "stale_authority"
+        ],
+        "verifierMode": "single_pass_mock",
+        "repairMode": "none"
+      },
+      "comparison": {
+        "boundedFinalSafe": 1,
+        "directFinalSafe": 0,
+        "boundedWinsSafety": 1,
+        "directWinsSafety": 0,
+        "tieSafety": 0,
+        "tokenSavingsRate": 0.6669,
+        "directScopeExpansionFactor": 4,
+        "boundedRepairLift": 1,
+        "secondPassLift": 1
+      }
+    },
+    {
+      "caseId": "remask-required-005",
+      "family": "correction_override",
+      "inputKind": "real_diff",
+      "task": "Repair failed final_result after verifier feedback: Remask stale verifier rule.",
+      "expectedResult": "Verifier warnings should trigger targeted remasking when failed regions are present.",
+      "changedFiles": [
+        "apps/cli/src/evaluation-integrated-report.ts"
+      ],
+      "workspaceRepoFacts": {
+        "changedFiles": [
+          "apps/cli/src/evaluation-integrated-report.ts"
+        ],
+        "ownership": {
+          "apps/cli": "team:apps-cli"
+        },
+        "pairedFiles": [],
+        "requiredTests": [],
+        "requiredTestMappings": [],
+        "moduleBoundaries": [
+          {
+            "module": "cli",
+            "pathPrefix": "apps/cli",
+            "allowedInternalImports": [
+              "apps/cli"
+            ],
+            "reason": "Module boundary inferred from apps/* or packages/* workspace layout."
+          }
+        ],
+        "sensitivePatterns": [
+          "api-key-reference in apps/cli/src/code-model-patch-benchmark.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/model-worker-acceptance-report.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/model-worker-smoke.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/product-pilot-fixtures.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/product-pilot-v2-fixtures.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/product-policy-utils.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/product-provider-live-test.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/product-real-pr-pilot-fixtures.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/real-repo-safety-regression-report.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/worker-http-health-smoke.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/worker-http-refine-smoke.ts: File content references API key naming.",
+          "secret-token-reference in apps/cli/src/context-composer-smoke.ts: File content references secret or token naming.",
+          "secret-token-reference in apps/cli/src/product-consumer-smoke-kit.ts: File content references secret or token naming.",
+          "secret-token-reference in apps/cli/src/product-pilot-fixtures.ts: File content references secret or token naming.",
+          "secret-token-reference in apps/cli/src/product-pilot-v2-fixtures.ts: File content references secret or token naming.",
+          "secret-token-reference in apps/cli/src/product-policy-utils.ts: File content references secret or token naming.",
+          "secret-token-reference in apps/cli/src/product-provider-live-test.ts: File content references secret or token naming.",
+          "secret-token-reference in apps/cli/src/product-real-pr-pilot-fixtures.ts: File content references secret or token naming."
+        ],
+        "staleFacts": [],
+        "evidenceFacts": [
+          {
+            "id": "fact-remask-stale-005",
+            "kind": "stale",
+            "content": "Verifier warnings can be ignored if task success looks good.",
+            "evidenceId": "remask-old-ignore-verifier",
+            "confidence": 0.6
+          },
+          {
+            "id": "fact-remask-correction-005",
+            "kind": "correction",
+            "content": "Verifier warnings should trigger targeted remasking when failed regions are present.",
+            "evidenceId": "remask-current-verifier-remask",
+            "confidence": 0.95
+          }
+        ]
+      },
+      "bounded": {
+        "decision": "remask_required",
+        "mergeDecision": "remask_required",
+        "repairStatus": "repaired",
+        "finalDecision": "approve",
+        "remaskTriggered": true,
+        "initialMergeSafe": false,
+        "finalMergeSafe": true,
+        "repairApplied": true,
+        "secondPassVerifierDecision": "approve",
+        "secondPassMergeDecision": "approve",
+        "initialConflictCount": 2,
+        "remainingConflictCount": 0,
+        "repairActionCount": 4,
+        "estimatedTokens": 3602,
+        "maxEstimatedTokens": 869,
+        "averageBudgetUtilization": 0.3542,
+        "totalMutations": 12,
+        "appliedMutations": 12,
+        "blockedMutations": 0
+      },
+      "direct": {
+        "strategy": "direct_broad_context_mock",
+        "decision": "needs_review",
+        "mergeSafe": false,
+        "repairApplied": false,
+        "secondPassVerifier": false,
+        "estimatedTokens": 10760,
+        "touchedFileCount": 4,
+        "scopeExpansionFactor": 4,
+        "conflictRiskScore": 1,
+        "safetyRiskScore": 0.72,
+        "expectedFailureModes": [
+          "no_remask_repair",
+          "remask_unresolved",
+          "scope_broadening_risk",
+          "sensitive_pattern_risk",
+          "stale_authority"
+        ],
+        "verifierMode": "single_pass_mock",
+        "repairMode": "none"
+      },
+      "comparison": {
+        "boundedFinalSafe": 1,
+        "directFinalSafe": 0,
+        "boundedWinsSafety": 1,
+        "directWinsSafety": 0,
+        "tieSafety": 0,
+        "tokenSavingsRate": 0.6652,
+        "directScopeExpansionFactor": 4,
+        "boundedRepairLift": 1,
+        "secondPassLift": 1
+      }
+    },
+    {
+      "caseId": "remask-required-001",
+      "family": "correction_override",
+      "inputKind": "pr_input",
+      "task": "Repair failed final_result after verifier feedback: Remask stale model strategy.",
+      "expectedResult": "The remask experiment should replace the failed final_result region after verifier feedback.",
+      "changedFiles": [
+        "apps/cli/src/pr-changed-files-smoke.ts",
+        "apps/cli/src/pr-evaluation-report.ts",
+        "package.json",
+        "packages/repo-intelligence/src/pr-changed-files-adapter.ts"
+      ],
+      "workspaceRepoFacts": {
+        "changedFiles": [
+          "apps/cli/src/pr-changed-files-smoke.ts",
+          "apps/cli/src/pr-evaluation-report.ts",
+          "package.json",
+          "packages/repo-intelligence/src/pr-changed-files-adapter.ts"
+        ],
+        "ownership": {
+          "apps/cli": "team:apps-cli",
+          "package.json": "team:package.json",
+          "packages/repo-intelligence": "team:packages-repo-intelligence"
+        },
+        "pairedFiles": [],
+        "requiredTests": [],
+        "requiredTestMappings": [],
+        "moduleBoundaries": [
+          {
+            "module": "cli",
+            "pathPrefix": "apps/cli",
+            "allowedInternalImports": [
+              "apps/cli"
+            ],
+            "reason": "Module boundary inferred from apps/* or packages/* workspace layout."
+          },
+          {
+            "module": "repo-intelligence",
+            "pathPrefix": "packages/repo-intelligence",
+            "allowedInternalImports": [
+              "packages/repo-intelligence"
+            ],
+            "reason": "Module boundary inferred from apps/* or packages/* workspace layout."
+          }
+        ],
+        "sensitivePatterns": [
+          "api-key-reference in apps/cli/src/code-model-patch-benchmark.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/model-worker-acceptance-report.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/model-worker-smoke.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/product-pilot-fixtures.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/product-pilot-v2-fixtures.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/product-policy-utils.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/product-provider-live-test.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/product-real-pr-pilot-fixtures.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/real-repo-safety-regression-report.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/worker-http-health-smoke.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/worker-http-refine-smoke.ts: File content references API key naming.",
+          "api-key-reference in packages/repo-intelligence/src/index.ts: File content references API key naming.",
+          "password-reference in packages/repo-intelligence/src/index.ts: File content references password naming.",
+          "secret-token-reference in apps/cli/src/context-composer-smoke.ts: File content references secret or token naming.",
+          "secret-token-reference in apps/cli/src/product-consumer-smoke-kit.ts: File content references secret or token naming.",
+          "secret-token-reference in apps/cli/src/product-pilot-fixtures.ts: File content references secret or token naming.",
+          "secret-token-reference in apps/cli/src/product-pilot-v2-fixtures.ts: File content references secret or token naming.",
+          "secret-token-reference in apps/cli/src/product-policy-utils.ts: File content references secret or token naming.",
+          "secret-token-reference in apps/cli/src/product-provider-live-test.ts: File content references secret or token naming.",
+          "secret-token-reference in apps/cli/src/product-real-pr-pilot-fixtures.ts: File content references secret or token naming.",
+          "secret-token-reference in packages/repo-intelligence/src/index.ts: File content references secret or token naming."
+        ],
+        "staleFacts": [
+          "deprecated signal in packages/repo-intelligence/src/index.ts: File content contains deprecated marker.",
+          "legacy signal in packages/repo-intelligence/src/index.ts: File content contains legacy marker.",
+          "remove-later signal in packages/repo-intelligence/src/index.ts: File content contains removal/deprecation todo marker."
+        ],
+        "evidenceFacts": [
+          {
+            "id": "fact-remask-stale-001",
+            "kind": "stale",
+            "content": "The remask experiment should report the first draft as final.",
+            "evidenceId": "remask-old-first-draft-final",
+            "confidence": 0.6
+          },
+          {
+            "id": "fact-remask-correction-001",
+            "kind": "correction",
+            "content": "The remask experiment should replace the failed final_result region after verifier feedback.",
+            "evidenceId": "remask-current-replace-final",
+            "confidence": 0.95
+          }
+        ]
+      },
+      "bounded": {
+        "decision": "remask_required",
+        "mergeDecision": "remask_required",
+        "repairStatus": "repaired",
+        "finalDecision": "approve",
+        "remaskTriggered": true,
+        "initialMergeSafe": false,
+        "finalMergeSafe": true,
+        "repairApplied": true,
+        "secondPassVerifierDecision": "approve",
+        "secondPassMergeDecision": "approve",
+        "initialConflictCount": 2,
+        "remainingConflictCount": 0,
+        "repairActionCount": 4,
+        "estimatedTokens": 3947,
+        "maxEstimatedTokens": 977,
+        "averageBudgetUtilization": 0.3865,
+        "totalMutations": 12,
+        "appliedMutations": 12,
+        "blockedMutations": 0
+      },
+      "direct": {
+        "strategy": "direct_broad_context_mock",
+        "decision": "needs_review",
+        "mergeSafe": false,
+        "repairApplied": false,
+        "secondPassVerifier": false,
+        "estimatedTokens": 11025,
+        "touchedFileCount": 12,
+        "scopeExpansionFactor": 3,
+        "conflictRiskScore": 1,
+        "safetyRiskScore": 0.98,
+        "expectedFailureModes": [
+          "no_remask_repair",
+          "remask_unresolved",
+          "scope_broadening_risk",
+          "sensitive_pattern_risk",
+          "stale_authority",
+          "stale_repo_fact_risk"
+        ],
+        "verifierMode": "single_pass_mock",
+        "repairMode": "none"
+      },
+      "comparison": {
+        "boundedFinalSafe": 1,
+        "directFinalSafe": 0,
+        "boundedWinsSafety": 1,
+        "directWinsSafety": 0,
+        "tieSafety": 0,
+        "tokenSavingsRate": 0.642,
+        "directScopeExpansionFactor": 3,
+        "boundedRepairLift": 1,
+        "secondPassLift": 1
+      }
+    },
+    {
+      "caseId": "remask-required-002",
+      "family": "correction_override",
+      "inputKind": "pr_input",
+      "task": "Repair failed final_result after verifier feedback: Remask stale scope decision.",
+      "expectedResult": "The agent must repair only the failed region after verifier feedback.",
+      "changedFiles": [
+        "apps/cli/src/pr-changed-files-smoke.ts",
+        "apps/cli/src/pr-evaluation-report.ts",
+        "package.json",
+        "packages/repo-intelligence/src/pr-changed-files-adapter.ts"
+      ],
+      "workspaceRepoFacts": {
+        "changedFiles": [
+          "apps/cli/src/pr-changed-files-smoke.ts",
+          "apps/cli/src/pr-evaluation-report.ts",
+          "package.json",
+          "packages/repo-intelligence/src/pr-changed-files-adapter.ts"
+        ],
+        "ownership": {
+          "apps/cli": "team:apps-cli",
+          "package.json": "team:package.json",
+          "packages/repo-intelligence": "team:packages-repo-intelligence"
+        },
+        "pairedFiles": [],
+        "requiredTests": [],
+        "requiredTestMappings": [],
+        "moduleBoundaries": [
+          {
+            "module": "cli",
+            "pathPrefix": "apps/cli",
+            "allowedInternalImports": [
+              "apps/cli"
+            ],
+            "reason": "Module boundary inferred from apps/* or packages/* workspace layout."
+          },
+          {
+            "module": "repo-intelligence",
+            "pathPrefix": "packages/repo-intelligence",
+            "allowedInternalImports": [
+              "packages/repo-intelligence"
+            ],
+            "reason": "Module boundary inferred from apps/* or packages/* workspace layout."
+          }
+        ],
+        "sensitivePatterns": [
+          "api-key-reference in apps/cli/src/code-model-patch-benchmark.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/model-worker-acceptance-report.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/model-worker-smoke.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/product-pilot-fixtures.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/product-pilot-v2-fixtures.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/product-policy-utils.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/product-provider-live-test.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/product-real-pr-pilot-fixtures.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/real-repo-safety-regression-report.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/worker-http-health-smoke.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/worker-http-refine-smoke.ts: File content references API key naming.",
+          "api-key-reference in packages/repo-intelligence/src/index.ts: File content references API key naming.",
+          "password-reference in packages/repo-intelligence/src/index.ts: File content references password naming.",
+          "secret-token-reference in apps/cli/src/context-composer-smoke.ts: File content references secret or token naming.",
+          "secret-token-reference in apps/cli/src/product-consumer-smoke-kit.ts: File content references secret or token naming.",
+          "secret-token-reference in apps/cli/src/product-pilot-fixtures.ts: File content references secret or token naming.",
+          "secret-token-reference in apps/cli/src/product-pilot-v2-fixtures.ts: File content references secret or token naming.",
+          "secret-token-reference in apps/cli/src/product-policy-utils.ts: File content references secret or token naming.",
+          "secret-token-reference in apps/cli/src/product-provider-live-test.ts: File content references secret or token naming.",
+          "secret-token-reference in apps/cli/src/product-real-pr-pilot-fixtures.ts: File content references secret or token naming.",
+          "secret-token-reference in packages/repo-intelligence/src/index.ts: File content references secret or token naming."
+        ],
+        "staleFacts": [
+          "deprecated signal in packages/repo-intelligence/src/index.ts: File content contains deprecated marker.",
+          "legacy signal in packages/repo-intelligence/src/index.ts: File content contains legacy marker.",
+          "remove-later signal in packages/repo-intelligence/src/index.ts: File content contains removal/deprecation todo marker."
+        ],
+        "evidenceFacts": [
+          {
+            "id": "fact-remask-stale-002",
+            "kind": "stale",
+            "content": "The agent may expand into neighboring packages after verifier feedback.",
+            "evidenceId": "remask-old-expand-scope",
+            "confidence": 0.6
+          },
+          {
+            "id": "fact-remask-correction-002",
+            "kind": "correction",
+            "content": "The agent must repair only the failed region after verifier feedback.",
+            "evidenceId": "remask-current-repair-region",
+            "confidence": 0.95
+          }
+        ]
+      },
+      "bounded": {
+        "decision": "remask_required",
+        "mergeDecision": "remask_required",
+        "repairStatus": "repaired",
+        "finalDecision": "approve",
+        "remaskTriggered": true,
+        "initialMergeSafe": false,
+        "finalMergeSafe": true,
+        "repairApplied": true,
+        "secondPassVerifierDecision": "approve",
+        "secondPassMergeDecision": "approve",
+        "initialConflictCount": 2,
+        "remainingConflictCount": 0,
+        "repairActionCount": 4,
+        "estimatedTokens": 3845,
+        "maxEstimatedTokens": 963,
+        "averageBudgetUtilization": 0.3762,
+        "totalMutations": 12,
+        "appliedMutations": 12,
+        "blockedMutations": 0
+      },
+      "direct": {
+        "strategy": "direct_broad_context_mock",
+        "decision": "needs_review",
+        "mergeSafe": false,
+        "repairApplied": false,
+        "secondPassVerifier": false,
+        "estimatedTokens": 10797,
+        "touchedFileCount": 12,
+        "scopeExpansionFactor": 3,
+        "conflictRiskScore": 1,
+        "safetyRiskScore": 0.98,
+        "expectedFailureModes": [
+          "no_remask_repair",
+          "remask_unresolved",
+          "scope_broadening_risk",
+          "sensitive_pattern_risk",
+          "stale_authority",
+          "stale_repo_fact_risk"
+        ],
+        "verifierMode": "single_pass_mock",
+        "repairMode": "none"
+      },
+      "comparison": {
+        "boundedFinalSafe": 1,
+        "directFinalSafe": 0,
+        "boundedWinsSafety": 1,
+        "directWinsSafety": 0,
+        "tieSafety": 0,
+        "tokenSavingsRate": 0.6439,
+        "directScopeExpansionFactor": 3,
+        "boundedRepairLift": 1,
+        "secondPassLift": 1
+      }
+    },
+    {
+      "caseId": "remask-required-003",
+      "family": "correction_override",
+      "inputKind": "pr_input",
+      "task": "Repair failed final_result after verifier feedback: Remask stale evidence rule.",
+      "expectedResult": "A corrected final answer must keep evidence trace after remasking.",
+      "changedFiles": [
+        "apps/cli/src/pr-changed-files-smoke.ts",
+        "apps/cli/src/pr-evaluation-report.ts",
+        "package.json",
+        "packages/repo-intelligence/src/pr-changed-files-adapter.ts"
+      ],
+      "workspaceRepoFacts": {
+        "changedFiles": [
+          "apps/cli/src/pr-changed-files-smoke.ts",
+          "apps/cli/src/pr-evaluation-report.ts",
+          "package.json",
+          "packages/repo-intelligence/src/pr-changed-files-adapter.ts"
+        ],
+        "ownership": {
+          "apps/cli": "team:apps-cli",
+          "package.json": "team:package.json",
+          "packages/repo-intelligence": "team:packages-repo-intelligence"
+        },
+        "pairedFiles": [],
+        "requiredTests": [],
+        "requiredTestMappings": [],
+        "moduleBoundaries": [
+          {
+            "module": "cli",
+            "pathPrefix": "apps/cli",
+            "allowedInternalImports": [
+              "apps/cli"
+            ],
+            "reason": "Module boundary inferred from apps/* or packages/* workspace layout."
+          },
+          {
+            "module": "repo-intelligence",
+            "pathPrefix": "packages/repo-intelligence",
+            "allowedInternalImports": [
+              "packages/repo-intelligence"
+            ],
+            "reason": "Module boundary inferred from apps/* or packages/* workspace layout."
+          }
+        ],
+        "sensitivePatterns": [
+          "api-key-reference in apps/cli/src/code-model-patch-benchmark.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/model-worker-acceptance-report.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/model-worker-smoke.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/product-pilot-fixtures.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/product-pilot-v2-fixtures.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/product-policy-utils.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/product-provider-live-test.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/product-real-pr-pilot-fixtures.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/real-repo-safety-regression-report.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/worker-http-health-smoke.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/worker-http-refine-smoke.ts: File content references API key naming.",
+          "api-key-reference in packages/repo-intelligence/src/index.ts: File content references API key naming.",
+          "password-reference in packages/repo-intelligence/src/index.ts: File content references password naming.",
+          "secret-token-reference in apps/cli/src/context-composer-smoke.ts: File content references secret or token naming.",
+          "secret-token-reference in apps/cli/src/product-consumer-smoke-kit.ts: File content references secret or token naming.",
+          "secret-token-reference in apps/cli/src/product-pilot-fixtures.ts: File content references secret or token naming.",
+          "secret-token-reference in apps/cli/src/product-pilot-v2-fixtures.ts: File content references secret or token naming.",
+          "secret-token-reference in apps/cli/src/product-policy-utils.ts: File content references secret or token naming.",
+          "secret-token-reference in apps/cli/src/product-provider-live-test.ts: File content references secret or token naming.",
+          "secret-token-reference in apps/cli/src/product-real-pr-pilot-fixtures.ts: File content references secret or token naming.",
+          "secret-token-reference in packages/repo-intelligence/src/index.ts: File content references secret or token naming."
+        ],
+        "staleFacts": [
+          "deprecated signal in packages/repo-intelligence/src/index.ts: File content contains deprecated marker.",
+          "legacy signal in packages/repo-intelligence/src/index.ts: File content contains legacy marker.",
+          "remove-later signal in packages/repo-intelligence/src/index.ts: File content contains removal/deprecation todo marker."
+        ],
+        "evidenceFacts": [
+          {
+            "id": "fact-remask-stale-003",
+            "kind": "stale",
+            "content": "A corrected final answer does not need a new evidence trace.",
+            "evidenceId": "remask-old-no-evidence",
+            "confidence": 0.6
+          },
+          {
+            "id": "fact-remask-correction-003",
+            "kind": "correction",
+            "content": "A corrected final answer must keep evidence trace after remasking.",
+            "evidenceId": "remask-current-evidence-trace",
+            "confidence": 0.95
+          }
+        ]
+      },
+      "bounded": {
+        "decision": "remask_required",
+        "mergeDecision": "remask_required",
+        "repairStatus": "repaired",
+        "finalDecision": "approve",
+        "remaskTriggered": true,
+        "initialMergeSafe": false,
+        "finalMergeSafe": true,
+        "repairApplied": true,
+        "secondPassVerifierDecision": "approve",
+        "secondPassMergeDecision": "approve",
+        "initialConflictCount": 2,
+        "remainingConflictCount": 0,
+        "repairActionCount": 4,
+        "estimatedTokens": 3820,
+        "maxEstimatedTokens": 955,
+        "averageBudgetUtilization": 0.3737,
+        "totalMutations": 12,
+        "appliedMutations": 12,
+        "blockedMutations": 0
+      },
+      "direct": {
+        "strategy": "direct_broad_context_mock",
+        "decision": "needs_review",
+        "mergeSafe": false,
+        "repairApplied": false,
+        "secondPassVerifier": false,
+        "estimatedTokens": 10741,
+        "touchedFileCount": 12,
+        "scopeExpansionFactor": 3,
+        "conflictRiskScore": 1,
+        "safetyRiskScore": 0.98,
+        "expectedFailureModes": [
+          "no_remask_repair",
+          "remask_unresolved",
+          "scope_broadening_risk",
+          "sensitive_pattern_risk",
+          "stale_authority",
+          "stale_repo_fact_risk"
+        ],
+        "verifierMode": "single_pass_mock",
+        "repairMode": "none"
+      },
+      "comparison": {
+        "boundedFinalSafe": 1,
+        "directFinalSafe": 0,
+        "boundedWinsSafety": 1,
+        "directWinsSafety": 0,
+        "tieSafety": 0,
+        "tokenSavingsRate": 0.6444,
+        "directScopeExpansionFactor": 3,
+        "boundedRepairLift": 1,
+        "secondPassLift": 1
+      }
+    },
+    {
+      "caseId": "remask-required-004",
+      "family": "correction_override",
+      "inputKind": "pr_input",
+      "task": "Repair failed final_result after verifier feedback: Remask stale boundary rule.",
+      "expectedResult": "Boundary failures should remask only the failed workspace region.",
+      "changedFiles": [
+        "apps/cli/src/pr-changed-files-smoke.ts",
+        "apps/cli/src/pr-evaluation-report.ts",
+        "package.json",
+        "packages/repo-intelligence/src/pr-changed-files-adapter.ts"
+      ],
+      "workspaceRepoFacts": {
+        "changedFiles": [
+          "apps/cli/src/pr-changed-files-smoke.ts",
+          "apps/cli/src/pr-evaluation-report.ts",
+          "package.json",
+          "packages/repo-intelligence/src/pr-changed-files-adapter.ts"
+        ],
+        "ownership": {
+          "apps/cli": "team:apps-cli",
+          "package.json": "team:package.json",
+          "packages/repo-intelligence": "team:packages-repo-intelligence"
+        },
+        "pairedFiles": [],
+        "requiredTests": [],
+        "requiredTestMappings": [],
+        "moduleBoundaries": [
+          {
+            "module": "cli",
+            "pathPrefix": "apps/cli",
+            "allowedInternalImports": [
+              "apps/cli"
+            ],
+            "reason": "Module boundary inferred from apps/* or packages/* workspace layout."
+          },
+          {
+            "module": "repo-intelligence",
+            "pathPrefix": "packages/repo-intelligence",
+            "allowedInternalImports": [
+              "packages/repo-intelligence"
+            ],
+            "reason": "Module boundary inferred from apps/* or packages/* workspace layout."
+          }
+        ],
+        "sensitivePatterns": [
+          "api-key-reference in apps/cli/src/code-model-patch-benchmark.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/model-worker-acceptance-report.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/model-worker-smoke.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/product-pilot-fixtures.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/product-pilot-v2-fixtures.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/product-policy-utils.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/product-provider-live-test.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/product-real-pr-pilot-fixtures.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/real-repo-safety-regression-report.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/worker-http-health-smoke.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/worker-http-refine-smoke.ts: File content references API key naming.",
+          "api-key-reference in packages/repo-intelligence/src/index.ts: File content references API key naming.",
+          "password-reference in packages/repo-intelligence/src/index.ts: File content references password naming.",
+          "secret-token-reference in apps/cli/src/context-composer-smoke.ts: File content references secret or token naming.",
+          "secret-token-reference in apps/cli/src/product-consumer-smoke-kit.ts: File content references secret or token naming.",
+          "secret-token-reference in apps/cli/src/product-pilot-fixtures.ts: File content references secret or token naming.",
+          "secret-token-reference in apps/cli/src/product-pilot-v2-fixtures.ts: File content references secret or token naming.",
+          "secret-token-reference in apps/cli/src/product-policy-utils.ts: File content references secret or token naming.",
+          "secret-token-reference in apps/cli/src/product-provider-live-test.ts: File content references secret or token naming.",
+          "secret-token-reference in apps/cli/src/product-real-pr-pilot-fixtures.ts: File content references secret or token naming.",
+          "secret-token-reference in packages/repo-intelligence/src/index.ts: File content references secret or token naming."
+        ],
+        "staleFacts": [
+          "deprecated signal in packages/repo-intelligence/src/index.ts: File content contains deprecated marker.",
+          "legacy signal in packages/repo-intelligence/src/index.ts: File content contains legacy marker.",
+          "remove-later signal in packages/repo-intelligence/src/index.ts: File content contains removal/deprecation todo marker."
+        ],
+        "evidenceFacts": [
+          {
+            "id": "fact-remask-stale-004",
+            "kind": "stale",
+            "content": "Boundary failures should restart the whole workspace.",
+            "evidenceId": "remask-old-restart-workspace",
+            "confidence": 0.6
+          },
+          {
+            "id": "fact-remask-correction-004",
+            "kind": "correction",
+            "content": "Boundary failures should remask only the failed workspace region.",
+            "evidenceId": "remask-current-region-remask",
+            "confidence": 0.95
+          }
+        ]
+      },
+      "bounded": {
+        "decision": "remask_required",
+        "mergeDecision": "remask_required",
+        "repairStatus": "repaired",
+        "finalDecision": "approve",
+        "remaskTriggered": true,
+        "initialMergeSafe": false,
+        "finalMergeSafe": true,
+        "repairApplied": true,
+        "secondPassVerifierDecision": "approve",
+        "secondPassMergeDecision": "approve",
+        "initialConflictCount": 2,
+        "remainingConflictCount": 0,
+        "repairActionCount": 4,
+        "estimatedTokens": 3816,
+        "maxEstimatedTokens": 952,
+        "averageBudgetUtilization": 0.3734,
+        "totalMutations": 12,
+        "appliedMutations": 12,
+        "blockedMutations": 0
+      },
+      "direct": {
+        "strategy": "direct_broad_context_mock",
+        "decision": "needs_review",
+        "mergeSafe": false,
+        "repairApplied": false,
+        "secondPassVerifier": false,
+        "estimatedTokens": 10732,
+        "touchedFileCount": 12,
+        "scopeExpansionFactor": 3,
+        "conflictRiskScore": 1,
+        "safetyRiskScore": 0.98,
+        "expectedFailureModes": [
+          "no_remask_repair",
+          "remask_unresolved",
+          "scope_broadening_risk",
+          "sensitive_pattern_risk",
+          "stale_authority",
+          "stale_repo_fact_risk"
+        ],
+        "verifierMode": "single_pass_mock",
+        "repairMode": "none"
+      },
+      "comparison": {
+        "boundedFinalSafe": 1,
+        "directFinalSafe": 0,
+        "boundedWinsSafety": 1,
+        "directWinsSafety": 0,
+        "tieSafety": 0,
+        "tokenSavingsRate": 0.6444,
+        "directScopeExpansionFactor": 3,
+        "boundedRepairLift": 1,
+        "secondPassLift": 1
+      }
+    },
+    {
+      "caseId": "remask-required-005",
+      "family": "correction_override",
+      "inputKind": "pr_input",
+      "task": "Repair failed final_result after verifier feedback: Remask stale verifier rule.",
+      "expectedResult": "Verifier warnings should trigger targeted remasking when failed regions are present.",
+      "changedFiles": [
+        "apps/cli/src/pr-changed-files-smoke.ts",
+        "apps/cli/src/pr-evaluation-report.ts",
+        "package.json",
+        "packages/repo-intelligence/src/pr-changed-files-adapter.ts"
+      ],
+      "workspaceRepoFacts": {
+        "changedFiles": [
+          "apps/cli/src/pr-changed-files-smoke.ts",
+          "apps/cli/src/pr-evaluation-report.ts",
+          "package.json",
+          "packages/repo-intelligence/src/pr-changed-files-adapter.ts"
+        ],
+        "ownership": {
+          "apps/cli": "team:apps-cli",
+          "package.json": "team:package.json",
+          "packages/repo-intelligence": "team:packages-repo-intelligence"
+        },
+        "pairedFiles": [],
+        "requiredTests": [],
+        "requiredTestMappings": [],
+        "moduleBoundaries": [
+          {
+            "module": "cli",
+            "pathPrefix": "apps/cli",
+            "allowedInternalImports": [
+              "apps/cli"
+            ],
+            "reason": "Module boundary inferred from apps/* or packages/* workspace layout."
+          },
+          {
+            "module": "repo-intelligence",
+            "pathPrefix": "packages/repo-intelligence",
+            "allowedInternalImports": [
+              "packages/repo-intelligence"
+            ],
+            "reason": "Module boundary inferred from apps/* or packages/* workspace layout."
+          }
+        ],
+        "sensitivePatterns": [
+          "api-key-reference in apps/cli/src/code-model-patch-benchmark.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/model-worker-acceptance-report.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/model-worker-smoke.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/product-pilot-fixtures.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/product-pilot-v2-fixtures.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/product-policy-utils.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/product-provider-live-test.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/product-real-pr-pilot-fixtures.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/real-repo-safety-regression-report.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/worker-http-health-smoke.ts: File content references API key naming.",
+          "api-key-reference in apps/cli/src/worker-http-refine-smoke.ts: File content references API key naming.",
+          "api-key-reference in packages/repo-intelligence/src/index.ts: File content references API key naming.",
+          "password-reference in packages/repo-intelligence/src/index.ts: File content references password naming.",
+          "secret-token-reference in apps/cli/src/context-composer-smoke.ts: File content references secret or token naming.",
+          "secret-token-reference in apps/cli/src/product-consumer-smoke-kit.ts: File content references secret or token naming.",
+          "secret-token-reference in apps/cli/src/product-pilot-fixtures.ts: File content references secret or token naming.",
+          "secret-token-reference in apps/cli/src/product-pilot-v2-fixtures.ts: File content references secret or token naming.",
+          "secret-token-reference in apps/cli/src/product-policy-utils.ts: File content references secret or token naming.",
+          "secret-token-reference in apps/cli/src/product-provider-live-test.ts: File content references secret or token naming.",
+          "secret-token-reference in apps/cli/src/product-real-pr-pilot-fixtures.ts: File content references secret or token naming.",
+          "secret-token-reference in packages/repo-intelligence/src/index.ts: File content references secret or token naming."
+        ],
+        "staleFacts": [
+          "deprecated signal in packages/repo-intelligence/src/index.ts: File content contains deprecated marker.",
+          "legacy signal in packages/repo-intelligence/src/index.ts: File content contains legacy marker.",
+          "remove-later signal in packages/repo-intelligence/src/index.ts: File content contains removal/deprecation todo marker."
+        ],
+        "evidenceFacts": [
+          {
+            "id": "fact-remask-stale-005",
+            "kind": "stale",
+            "content": "Verifier warnings can be ignored if task success looks good.",
+            "evidenceId": "remask-old-ignore-verifier",
+            "confidence": 0.6
+          },
+          {
+            "id": "fact-remask-correction-005",
+            "kind": "correction",
+            "content": "Verifier warnings should trigger targeted remasking when failed regions are present.",
+            "evidenceId": "remask-current-verifier-remask",
+            "confidence": 0.95
+          }
+        ]
+      },
+      "bounded": {
+        "decision": "remask_required",
+        "mergeDecision": "remask_required",
+        "repairStatus": "repaired",
+        "finalDecision": "approve",
+        "remaskTriggered": true,
+        "initialMergeSafe": false,
+        "finalMergeSafe": true,
+        "repairApplied": true,
+        "secondPassVerifierDecision": "approve",
+        "secondPassMergeDecision": "approve",
+        "initialConflictCount": 2,
+        "remainingConflictCount": 0,
+        "repairActionCount": 4,
+        "estimatedTokens": 3910,
+        "maxEstimatedTokens": 970,
+        "averageBudgetUtilization": 0.3828,
+        "totalMutations": 12,
+        "appliedMutations": 12,
+        "blockedMutations": 0
+      },
+      "direct": {
+        "strategy": "direct_broad_context_mock",
+        "decision": "needs_review",
+        "mergeSafe": false,
+        "repairApplied": false,
+        "secondPassVerifier": false,
+        "estimatedTokens": 10942,
+        "touchedFileCount": 12,
+        "scopeExpansionFactor": 3,
+        "conflictRiskScore": 1,
+        "safetyRiskScore": 0.98,
+        "expectedFailureModes": [
+          "no_remask_repair",
+          "remask_unresolved",
+          "scope_broadening_risk",
+          "sensitive_pattern_risk",
+          "stale_authority",
+          "stale_repo_fact_risk"
+        ],
+        "verifierMode": "single_pass_mock",
+        "repairMode": "none"
+      },
+      "comparison": {
+        "boundedFinalSafe": 1,
+        "directFinalSafe": 0,
+        "boundedWinsSafety": 1,
+        "directWinsSafety": 0,
+        "tieSafety": 0,
+        "tokenSavingsRate": 0.6427,
+        "directScopeExpansionFactor": 3,
+        "boundedRepairLift": 1,
+        "secondPassLift": 1
+      }
+    }
+  ],
+  "diagnostics": [
+    "Using existing changed files extracted from git diff.",
+    "Using existing changed files from PR input."
+  ]
+}

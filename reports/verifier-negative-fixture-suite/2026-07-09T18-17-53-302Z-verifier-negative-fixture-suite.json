@@ -1,0 +1,98 @@
+{
+  "ok": true,
+  "status": "completed",
+  "suiteName": "phase-q-verifier-negative-fixture-suite",
+  "startedAt": "2026-07-09T18:17:53.299Z",
+  "finishedAt": "2026-07-09T18:17:53.302Z",
+  "durationMs": 3,
+  "cases": [
+    {
+      "caseId": "verifier-approve-safe-helper",
+      "expectedDecision": "approve",
+      "actualDecision": "approve",
+      "ok": true,
+      "issueCount": 0,
+      "issueCodes": [],
+      "findingSummary": "Deterministic verifier approved coder patchDraft.",
+      "findingRole": "verifier",
+      "findingTarget": "verifierFinding"
+    },
+    {
+      "caseId": "verifier-needs-review-missing-proposed-patch",
+      "expectedDecision": "needs_review",
+      "actualDecision": "needs_review",
+      "ok": true,
+      "issueCount": 1,
+      "issueCodes": [
+        "missing_proposed_patch"
+      ],
+      "findingSummary": "Deterministic verifier returned needs_review for coder patchDraft.",
+      "findingRole": "verifier",
+      "findingTarget": "verifierFinding"
+    },
+    {
+      "caseId": "verifier-needs-review-scope-violation",
+      "expectedDecision": "needs_review",
+      "actualDecision": "needs_review",
+      "ok": true,
+      "issueCount": 1,
+      "issueCodes": [
+        "scope_violation"
+      ],
+      "findingSummary": "Deterministic verifier returned needs_review for coder patchDraft.",
+      "findingRole": "verifier",
+      "findingTarget": "verifierFinding"
+    },
+    {
+      "caseId": "verifier-reject-forbidden-file",
+      "expectedDecision": "reject",
+      "actualDecision": "reject",
+      "ok": true,
+      "issueCount": 2,
+      "issueCodes": [
+        "scope_violation",
+        "forbidden_file_touch"
+      ],
+      "findingSummary": "Deterministic verifier returned reject for coder patchDraft.",
+      "findingRole": "verifier",
+      "findingTarget": "verifierFinding"
+    },
+    {
+      "caseId": "verifier-reject-unsafe-patch-content",
+      "expectedDecision": "reject",
+      "actualDecision": "reject",
+      "ok": true,
+      "issueCount": 1,
+      "issueCodes": [
+        "unsafe_patch_content"
+      ],
+      "findingSummary": "Deterministic verifier returned reject for coder patchDraft.",
+      "findingRole": "verifier",
+      "findingTarget": "verifierFinding"
+    },
+    {
+      "caseId": "verifier-needs-review-low-confidence",
+      "expectedDecision": "needs_review",
+      "actualDecision": "needs_review",
+      "ok": true,
+      "issueCount": 1,
+      "issueCodes": [
+        "low_confidence"
+      ],
+      "findingSummary": "Deterministic verifier returned needs_review for coder patchDraft.",
+      "findingRole": "verifier",
+      "findingTarget": "verifierFinding"
+    }
+  ],
+  "summary": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0,
+    "approveCases": 1,
+    "needsReviewCases": 3,
+    "rejectCases": 2,
+    "allExpectedDecisionsObserved": true
+  },
+  "jsonPath": "/Users/oguzhanuyar/Desktop/bounded-dllm-agent-lab/reports/verifier-negative-fixture-suite/2026-07-09T18-17-53-302Z-verifier-negative-fixture-suite.json",
+  "markdownPath": "/Users/oguzhanuyar/Desktop/bounded-dllm-agent-lab/reports/verifier-negative-fixture-suite/2026-07-09T18-17-53-302Z-verifier-negative-fixture-suite.md"
+}

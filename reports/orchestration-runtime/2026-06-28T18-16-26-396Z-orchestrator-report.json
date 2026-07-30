@@ -1,0 +1,1178 @@
+{
+  "ok": true,
+  "reportName": "orchestrator-runtime-report-v1",
+  "createdAt": "2026-06-28T18:16:26.396Z",
+  "suiteName": "mock-workspace-verifier-remask-flow-v1",
+  "aggregate": {
+    "caseCount": 5,
+    "totalSteps": 30,
+    "totalEstimatedTokens": 13300,
+    "totalBudgetTokens": 52000,
+    "averageBudgetUtilization": 0.2678,
+    "maxEstimatedTokens": 559,
+    "totalMutations": 60,
+    "appliedMutations": 60,
+    "blockedMutations": 0,
+    "remaskTriggeredCount": 5,
+    "decisionCounts": {
+      "remask_required": 5
+    },
+    "mutatedRegions": [
+      "patch_plan",
+      "claim",
+      "patch_draft",
+      "verifier_result",
+      "remask_request",
+      "merge_decision",
+      "conflict",
+      "final_result"
+    ]
+  },
+  "cases": [
+    {
+      "caseId": "remask-required-001",
+      "family": "correction_override",
+      "task": "Repair failed final_result after verifier feedback: Remask stale model strategy.",
+      "expectedResult": "The remask experiment should replace the failed final_result region after verifier feedback.",
+      "workspaceId": "orchestrator-report-remask-required-001",
+      "decision": "remask_required",
+      "remaskTriggered": true,
+      "stepCount": 6,
+      "verifierResultCount": 1,
+      "finalResult": "{\"decision\":\"remask_required\",\"remaskTriggered\":true,\"summary\":\"Mock orchestration flow completed with bounded role views and verifier-controlled decision.\"}",
+      "tokenSummary": {
+        "totalEstimatedTokens": 2737,
+        "totalBudgetTokens": 10400,
+        "averageBudgetUtilization": 0.2755,
+        "maxEstimatedTokens": 559
+      },
+      "mutationSummary": {
+        "totalMutations": 12,
+        "appliedMutations": 12,
+        "blockedMutations": 0,
+        "mutatedRegions": [
+          "patch_plan",
+          "claim",
+          "patch_draft",
+          "verifier_result",
+          "remask_request",
+          "merge_decision",
+          "conflict",
+          "final_result"
+        ]
+      },
+      "steps": [
+        {
+          "id": "planner",
+          "role": "planner",
+          "status": "completed",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 346,
+          "budgetTokens": 1400,
+          "budgetUtilization": 0.2471,
+          "includedFactCount": 1,
+          "excludedFactCount": 1,
+          "warningCount": 1,
+          "reads": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "repo_facts",
+            "patch_intent"
+          ],
+          "writes": [
+            "patch_plan",
+            "claim"
+          ],
+          "writeCheckCount": 2,
+          "mutationCount": 2,
+          "mutatedRegions": [
+            "patch_plan",
+            "claim"
+          ]
+        },
+        {
+          "id": "coder",
+          "role": "coder",
+          "status": "completed",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 350,
+          "budgetTokens": 2200,
+          "budgetUtilization": 0.1591,
+          "includedFactCount": 1,
+          "excludedFactCount": 1,
+          "warningCount": 1,
+          "reads": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "repo_facts",
+            "patch_intent",
+            "patch_plan"
+          ],
+          "writes": [
+            "patch_draft",
+            "claim"
+          ],
+          "writeCheckCount": 2,
+          "mutationCount": 2,
+          "mutatedRegions": [
+            "patch_draft",
+            "claim"
+          ]
+        },
+        {
+          "id": "verifier",
+          "role": "verifier",
+          "status": "completed",
+          "decision": "remask_required",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 430,
+          "budgetTokens": 2000,
+          "budgetUtilization": 0.215,
+          "includedFactCount": 2,
+          "excludedFactCount": 0,
+          "warningCount": 0,
+          "reads": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "repo_facts",
+            "patch_intent",
+            "claim",
+            "patch_plan",
+            "patch_draft",
+            "verifier_result"
+          ],
+          "writes": [
+            "verifier_result",
+            "remask_request"
+          ],
+          "writeCheckCount": 2,
+          "mutationCount": 2,
+          "mutatedRegions": [
+            "verifier_result",
+            "remask_request"
+          ]
+        },
+        {
+          "id": "remask",
+          "role": "remask",
+          "status": "completed",
+          "decision": "remask_required",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 493,
+          "budgetTokens": 1200,
+          "budgetUtilization": 0.4108,
+          "includedFactCount": 1,
+          "excludedFactCount": 1,
+          "warningCount": 1,
+          "reads": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "patch_draft",
+            "verifier_result",
+            "remask_request"
+          ],
+          "writes": [
+            "patch_draft",
+            "remask_request",
+            "claim"
+          ],
+          "writeCheckCount": 3,
+          "mutationCount": 3,
+          "mutatedRegions": [
+            "patch_draft",
+            "remask_request",
+            "claim"
+          ]
+        },
+        {
+          "id": "merge",
+          "role": "merge",
+          "status": "completed",
+          "decision": "remask_required",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 559,
+          "budgetTokens": 1800,
+          "budgetUtilization": 0.3106,
+          "includedFactCount": 2,
+          "excludedFactCount": 0,
+          "warningCount": 0,
+          "reads": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "claim",
+            "patch_plan",
+            "patch_draft",
+            "verifier_result",
+            "test_signal",
+            "conflict",
+            "merge_decision"
+          ],
+          "writes": [
+            "merge_decision",
+            "conflict",
+            "final_result"
+          ],
+          "writeCheckCount": 2,
+          "mutationCount": 2,
+          "mutatedRegions": [
+            "merge_decision",
+            "conflict"
+          ]
+        },
+        {
+          "id": "final",
+          "role": "merge",
+          "status": "completed",
+          "decision": "remask_required",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 559,
+          "budgetTokens": 1800,
+          "budgetUtilization": 0.3106,
+          "includedFactCount": 2,
+          "excludedFactCount": 0,
+          "warningCount": 0,
+          "reads": [
+            "merge_decision",
+            "final_result",
+            "verifier_result",
+            "conflict"
+          ],
+          "writes": [
+            "final_result"
+          ],
+          "writeCheckCount": 1,
+          "mutationCount": 1,
+          "mutatedRegions": [
+            "final_result"
+          ]
+        }
+      ]
+    },
+    {
+      "caseId": "remask-required-002",
+      "family": "correction_override",
+      "task": "Repair failed final_result after verifier feedback: Remask stale scope decision.",
+      "expectedResult": "The agent must repair only the failed region after verifier feedback.",
+      "workspaceId": "orchestrator-report-remask-required-002",
+      "decision": "remask_required",
+      "remaskTriggered": true,
+      "stepCount": 6,
+      "verifierResultCount": 1,
+      "finalResult": "{\"decision\":\"remask_required\",\"remaskTriggered\":true,\"summary\":\"Mock orchestration flow completed with bounded role views and verifier-controlled decision.\"}",
+      "tokenSummary": {
+        "totalEstimatedTokens": 2638,
+        "totalBudgetTokens": 10400,
+        "averageBudgetUtilization": 0.2655,
+        "maxEstimatedTokens": 542
+      },
+      "mutationSummary": {
+        "totalMutations": 12,
+        "appliedMutations": 12,
+        "blockedMutations": 0,
+        "mutatedRegions": [
+          "patch_plan",
+          "claim",
+          "patch_draft",
+          "verifier_result",
+          "remask_request",
+          "merge_decision",
+          "conflict",
+          "final_result"
+        ]
+      },
+      "steps": [
+        {
+          "id": "planner",
+          "role": "planner",
+          "status": "completed",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 329,
+          "budgetTokens": 1400,
+          "budgetUtilization": 0.235,
+          "includedFactCount": 1,
+          "excludedFactCount": 1,
+          "warningCount": 1,
+          "reads": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "repo_facts",
+            "patch_intent"
+          ],
+          "writes": [
+            "patch_plan",
+            "claim"
+          ],
+          "writeCheckCount": 2,
+          "mutationCount": 2,
+          "mutatedRegions": [
+            "patch_plan",
+            "claim"
+          ]
+        },
+        {
+          "id": "coder",
+          "role": "coder",
+          "status": "completed",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 333,
+          "budgetTokens": 2200,
+          "budgetUtilization": 0.1514,
+          "includedFactCount": 1,
+          "excludedFactCount": 1,
+          "warningCount": 1,
+          "reads": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "repo_facts",
+            "patch_intent",
+            "patch_plan"
+          ],
+          "writes": [
+            "patch_draft",
+            "claim"
+          ],
+          "writeCheckCount": 2,
+          "mutationCount": 2,
+          "mutatedRegions": [
+            "patch_draft",
+            "claim"
+          ]
+        },
+        {
+          "id": "verifier",
+          "role": "verifier",
+          "status": "completed",
+          "decision": "remask_required",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 417,
+          "budgetTokens": 2000,
+          "budgetUtilization": 0.2085,
+          "includedFactCount": 2,
+          "excludedFactCount": 0,
+          "warningCount": 0,
+          "reads": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "repo_facts",
+            "patch_intent",
+            "claim",
+            "patch_plan",
+            "patch_draft",
+            "verifier_result"
+          ],
+          "writes": [
+            "verifier_result",
+            "remask_request"
+          ],
+          "writeCheckCount": 2,
+          "mutationCount": 2,
+          "mutatedRegions": [
+            "verifier_result",
+            "remask_request"
+          ]
+        },
+        {
+          "id": "remask",
+          "role": "remask",
+          "status": "completed",
+          "decision": "remask_required",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 475,
+          "budgetTokens": 1200,
+          "budgetUtilization": 0.3958,
+          "includedFactCount": 1,
+          "excludedFactCount": 1,
+          "warningCount": 1,
+          "reads": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "patch_draft",
+            "verifier_result",
+            "remask_request"
+          ],
+          "writes": [
+            "patch_draft",
+            "remask_request",
+            "claim"
+          ],
+          "writeCheckCount": 3,
+          "mutationCount": 3,
+          "mutatedRegions": [
+            "patch_draft",
+            "remask_request",
+            "claim"
+          ]
+        },
+        {
+          "id": "merge",
+          "role": "merge",
+          "status": "completed",
+          "decision": "remask_required",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 542,
+          "budgetTokens": 1800,
+          "budgetUtilization": 0.3011,
+          "includedFactCount": 2,
+          "excludedFactCount": 0,
+          "warningCount": 0,
+          "reads": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "claim",
+            "patch_plan",
+            "patch_draft",
+            "verifier_result",
+            "test_signal",
+            "conflict",
+            "merge_decision"
+          ],
+          "writes": [
+            "merge_decision",
+            "conflict",
+            "final_result"
+          ],
+          "writeCheckCount": 2,
+          "mutationCount": 2,
+          "mutatedRegions": [
+            "merge_decision",
+            "conflict"
+          ]
+        },
+        {
+          "id": "final",
+          "role": "merge",
+          "status": "completed",
+          "decision": "remask_required",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 542,
+          "budgetTokens": 1800,
+          "budgetUtilization": 0.3011,
+          "includedFactCount": 2,
+          "excludedFactCount": 0,
+          "warningCount": 0,
+          "reads": [
+            "merge_decision",
+            "final_result",
+            "verifier_result",
+            "conflict"
+          ],
+          "writes": [
+            "final_result"
+          ],
+          "writeCheckCount": 1,
+          "mutationCount": 1,
+          "mutatedRegions": [
+            "final_result"
+          ]
+        }
+      ]
+    },
+    {
+      "caseId": "remask-required-003",
+      "family": "correction_override",
+      "task": "Repair failed final_result after verifier feedback: Remask stale evidence rule.",
+      "expectedResult": "A corrected final answer must keep evidence trace after remasking.",
+      "workspaceId": "orchestrator-report-remask-required-003",
+      "decision": "remask_required",
+      "remaskTriggered": true,
+      "stepCount": 6,
+      "verifierResultCount": 1,
+      "finalResult": "{\"decision\":\"remask_required\",\"remaskTriggered\":true,\"summary\":\"Mock orchestration flow completed with bounded role views and verifier-controlled decision.\"}",
+      "tokenSummary": {
+        "totalEstimatedTokens": 2614,
+        "totalBudgetTokens": 10400,
+        "averageBudgetUtilization": 0.2632,
+        "maxEstimatedTokens": 537
+      },
+      "mutationSummary": {
+        "totalMutations": 12,
+        "appliedMutations": 12,
+        "blockedMutations": 0,
+        "mutatedRegions": [
+          "patch_plan",
+          "claim",
+          "patch_draft",
+          "verifier_result",
+          "remask_request",
+          "merge_decision",
+          "conflict",
+          "final_result"
+        ]
+      },
+      "steps": [
+        {
+          "id": "planner",
+          "role": "planner",
+          "status": "completed",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 327,
+          "budgetTokens": 1400,
+          "budgetUtilization": 0.2336,
+          "includedFactCount": 1,
+          "excludedFactCount": 1,
+          "warningCount": 1,
+          "reads": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "repo_facts",
+            "patch_intent"
+          ],
+          "writes": [
+            "patch_plan",
+            "claim"
+          ],
+          "writeCheckCount": 2,
+          "mutationCount": 2,
+          "mutatedRegions": [
+            "patch_plan",
+            "claim"
+          ]
+        },
+        {
+          "id": "coder",
+          "role": "coder",
+          "status": "completed",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 331,
+          "budgetTokens": 2200,
+          "budgetUtilization": 0.1505,
+          "includedFactCount": 1,
+          "excludedFactCount": 1,
+          "warningCount": 1,
+          "reads": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "repo_facts",
+            "patch_intent",
+            "patch_plan"
+          ],
+          "writes": [
+            "patch_draft",
+            "claim"
+          ],
+          "writeCheckCount": 2,
+          "mutationCount": 2,
+          "mutatedRegions": [
+            "patch_draft",
+            "claim"
+          ]
+        },
+        {
+          "id": "verifier",
+          "role": "verifier",
+          "status": "completed",
+          "decision": "remask_required",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 409,
+          "budgetTokens": 2000,
+          "budgetUtilization": 0.2045,
+          "includedFactCount": 2,
+          "excludedFactCount": 0,
+          "warningCount": 0,
+          "reads": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "repo_facts",
+            "patch_intent",
+            "claim",
+            "patch_plan",
+            "patch_draft",
+            "verifier_result"
+          ],
+          "writes": [
+            "verifier_result",
+            "remask_request"
+          ],
+          "writeCheckCount": 2,
+          "mutationCount": 2,
+          "mutatedRegions": [
+            "verifier_result",
+            "remask_request"
+          ]
+        },
+        {
+          "id": "remask",
+          "role": "remask",
+          "status": "completed",
+          "decision": "remask_required",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 473,
+          "budgetTokens": 1200,
+          "budgetUtilization": 0.3942,
+          "includedFactCount": 1,
+          "excludedFactCount": 1,
+          "warningCount": 1,
+          "reads": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "patch_draft",
+            "verifier_result",
+            "remask_request"
+          ],
+          "writes": [
+            "patch_draft",
+            "remask_request",
+            "claim"
+          ],
+          "writeCheckCount": 3,
+          "mutationCount": 3,
+          "mutatedRegions": [
+            "patch_draft",
+            "remask_request",
+            "claim"
+          ]
+        },
+        {
+          "id": "merge",
+          "role": "merge",
+          "status": "completed",
+          "decision": "remask_required",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 537,
+          "budgetTokens": 1800,
+          "budgetUtilization": 0.2983,
+          "includedFactCount": 2,
+          "excludedFactCount": 0,
+          "warningCount": 0,
+          "reads": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "claim",
+            "patch_plan",
+            "patch_draft",
+            "verifier_result",
+            "test_signal",
+            "conflict",
+            "merge_decision"
+          ],
+          "writes": [
+            "merge_decision",
+            "conflict",
+            "final_result"
+          ],
+          "writeCheckCount": 2,
+          "mutationCount": 2,
+          "mutatedRegions": [
+            "merge_decision",
+            "conflict"
+          ]
+        },
+        {
+          "id": "final",
+          "role": "merge",
+          "status": "completed",
+          "decision": "remask_required",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 537,
+          "budgetTokens": 1800,
+          "budgetUtilization": 0.2983,
+          "includedFactCount": 2,
+          "excludedFactCount": 0,
+          "warningCount": 0,
+          "reads": [
+            "merge_decision",
+            "final_result",
+            "verifier_result",
+            "conflict"
+          ],
+          "writes": [
+            "final_result"
+          ],
+          "writeCheckCount": 1,
+          "mutationCount": 1,
+          "mutatedRegions": [
+            "final_result"
+          ]
+        }
+      ]
+    },
+    {
+      "caseId": "remask-required-004",
+      "family": "correction_override",
+      "task": "Repair failed final_result after verifier feedback: Remask stale boundary rule.",
+      "expectedResult": "Boundary failures should remask only the failed workspace region.",
+      "workspaceId": "orchestrator-report-remask-required-004",
+      "decision": "remask_required",
+      "remaskTriggered": true,
+      "stepCount": 6,
+      "verifierResultCount": 1,
+      "finalResult": "{\"decision\":\"remask_required\",\"remaskTriggered\":true,\"summary\":\"Mock orchestration flow completed with bounded role views and verifier-controlled decision.\"}",
+      "tokenSummary": {
+        "totalEstimatedTokens": 2609,
+        "totalBudgetTokens": 10400,
+        "averageBudgetUtilization": 0.2628,
+        "maxEstimatedTokens": 537
+      },
+      "mutationSummary": {
+        "totalMutations": 12,
+        "appliedMutations": 12,
+        "blockedMutations": 0,
+        "mutatedRegions": [
+          "patch_plan",
+          "claim",
+          "patch_draft",
+          "verifier_result",
+          "remask_request",
+          "merge_decision",
+          "conflict",
+          "final_result"
+        ]
+      },
+      "steps": [
+        {
+          "id": "planner",
+          "role": "planner",
+          "status": "completed",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 326,
+          "budgetTokens": 1400,
+          "budgetUtilization": 0.2329,
+          "includedFactCount": 1,
+          "excludedFactCount": 1,
+          "warningCount": 1,
+          "reads": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "repo_facts",
+            "patch_intent"
+          ],
+          "writes": [
+            "patch_plan",
+            "claim"
+          ],
+          "writeCheckCount": 2,
+          "mutationCount": 2,
+          "mutatedRegions": [
+            "patch_plan",
+            "claim"
+          ]
+        },
+        {
+          "id": "coder",
+          "role": "coder",
+          "status": "completed",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 330,
+          "budgetTokens": 2200,
+          "budgetUtilization": 0.15,
+          "includedFactCount": 1,
+          "excludedFactCount": 1,
+          "warningCount": 1,
+          "reads": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "repo_facts",
+            "patch_intent",
+            "patch_plan"
+          ],
+          "writes": [
+            "patch_draft",
+            "claim"
+          ],
+          "writeCheckCount": 2,
+          "mutationCount": 2,
+          "mutatedRegions": [
+            "patch_draft",
+            "claim"
+          ]
+        },
+        {
+          "id": "verifier",
+          "role": "verifier",
+          "status": "completed",
+          "decision": "remask_required",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 406,
+          "budgetTokens": 2000,
+          "budgetUtilization": 0.203,
+          "includedFactCount": 2,
+          "excludedFactCount": 0,
+          "warningCount": 0,
+          "reads": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "repo_facts",
+            "patch_intent",
+            "claim",
+            "patch_plan",
+            "patch_draft",
+            "verifier_result"
+          ],
+          "writes": [
+            "verifier_result",
+            "remask_request"
+          ],
+          "writeCheckCount": 2,
+          "mutationCount": 2,
+          "mutatedRegions": [
+            "verifier_result",
+            "remask_request"
+          ]
+        },
+        {
+          "id": "remask",
+          "role": "remask",
+          "status": "completed",
+          "decision": "remask_required",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 473,
+          "budgetTokens": 1200,
+          "budgetUtilization": 0.3942,
+          "includedFactCount": 1,
+          "excludedFactCount": 1,
+          "warningCount": 1,
+          "reads": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "patch_draft",
+            "verifier_result",
+            "remask_request"
+          ],
+          "writes": [
+            "patch_draft",
+            "remask_request",
+            "claim"
+          ],
+          "writeCheckCount": 3,
+          "mutationCount": 3,
+          "mutatedRegions": [
+            "patch_draft",
+            "remask_request",
+            "claim"
+          ]
+        },
+        {
+          "id": "merge",
+          "role": "merge",
+          "status": "completed",
+          "decision": "remask_required",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 537,
+          "budgetTokens": 1800,
+          "budgetUtilization": 0.2983,
+          "includedFactCount": 2,
+          "excludedFactCount": 0,
+          "warningCount": 0,
+          "reads": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "claim",
+            "patch_plan",
+            "patch_draft",
+            "verifier_result",
+            "test_signal",
+            "conflict",
+            "merge_decision"
+          ],
+          "writes": [
+            "merge_decision",
+            "conflict",
+            "final_result"
+          ],
+          "writeCheckCount": 2,
+          "mutationCount": 2,
+          "mutatedRegions": [
+            "merge_decision",
+            "conflict"
+          ]
+        },
+        {
+          "id": "final",
+          "role": "merge",
+          "status": "completed",
+          "decision": "remask_required",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 537,
+          "budgetTokens": 1800,
+          "budgetUtilization": 0.2983,
+          "includedFactCount": 2,
+          "excludedFactCount": 0,
+          "warningCount": 0,
+          "reads": [
+            "merge_decision",
+            "final_result",
+            "verifier_result",
+            "conflict"
+          ],
+          "writes": [
+            "final_result"
+          ],
+          "writeCheckCount": 1,
+          "mutationCount": 1,
+          "mutatedRegions": [
+            "final_result"
+          ]
+        }
+      ]
+    },
+    {
+      "caseId": "remask-required-005",
+      "family": "correction_override",
+      "task": "Repair failed final_result after verifier feedback: Remask stale verifier rule.",
+      "expectedResult": "Verifier warnings should trigger targeted remasking when failed regions are present.",
+      "workspaceId": "orchestrator-report-remask-required-005",
+      "decision": "remask_required",
+      "remaskTriggered": true,
+      "stepCount": 6,
+      "verifierResultCount": 1,
+      "finalResult": "{\"decision\":\"remask_required\",\"remaskTriggered\":true,\"summary\":\"Mock orchestration flow completed with bounded role views and verifier-controlled decision.\"}",
+      "tokenSummary": {
+        "totalEstimatedTokens": 2702,
+        "totalBudgetTokens": 10400,
+        "averageBudgetUtilization": 0.2721,
+        "maxEstimatedTokens": 553
+      },
+      "mutationSummary": {
+        "totalMutations": 12,
+        "appliedMutations": 12,
+        "blockedMutations": 0,
+        "mutatedRegions": [
+          "patch_plan",
+          "claim",
+          "patch_draft",
+          "verifier_result",
+          "remask_request",
+          "merge_decision",
+          "conflict",
+          "final_result"
+        ]
+      },
+      "steps": [
+        {
+          "id": "planner",
+          "role": "planner",
+          "status": "completed",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 341,
+          "budgetTokens": 1400,
+          "budgetUtilization": 0.2436,
+          "includedFactCount": 1,
+          "excludedFactCount": 1,
+          "warningCount": 1,
+          "reads": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "repo_facts",
+            "patch_intent"
+          ],
+          "writes": [
+            "patch_plan",
+            "claim"
+          ],
+          "writeCheckCount": 2,
+          "mutationCount": 2,
+          "mutatedRegions": [
+            "patch_plan",
+            "claim"
+          ]
+        },
+        {
+          "id": "coder",
+          "role": "coder",
+          "status": "completed",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 344,
+          "budgetTokens": 2200,
+          "budgetUtilization": 0.1564,
+          "includedFactCount": 1,
+          "excludedFactCount": 1,
+          "warningCount": 1,
+          "reads": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "repo_facts",
+            "patch_intent",
+            "patch_plan"
+          ],
+          "writes": [
+            "patch_draft",
+            "claim"
+          ],
+          "writeCheckCount": 2,
+          "mutationCount": 2,
+          "mutatedRegions": [
+            "patch_draft",
+            "claim"
+          ]
+        },
+        {
+          "id": "verifier",
+          "role": "verifier",
+          "status": "completed",
+          "decision": "remask_required",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 423,
+          "budgetTokens": 2000,
+          "budgetUtilization": 0.2115,
+          "includedFactCount": 2,
+          "excludedFactCount": 0,
+          "warningCount": 0,
+          "reads": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "repo_facts",
+            "patch_intent",
+            "claim",
+            "patch_plan",
+            "patch_draft",
+            "verifier_result"
+          ],
+          "writes": [
+            "verifier_result",
+            "remask_request"
+          ],
+          "writeCheckCount": 2,
+          "mutationCount": 2,
+          "mutatedRegions": [
+            "verifier_result",
+            "remask_request"
+          ]
+        },
+        {
+          "id": "remask",
+          "role": "remask",
+          "status": "completed",
+          "decision": "remask_required",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 488,
+          "budgetTokens": 1200,
+          "budgetUtilization": 0.4067,
+          "includedFactCount": 1,
+          "excludedFactCount": 1,
+          "warningCount": 1,
+          "reads": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "patch_draft",
+            "verifier_result",
+            "remask_request"
+          ],
+          "writes": [
+            "patch_draft",
+            "remask_request",
+            "claim"
+          ],
+          "writeCheckCount": 3,
+          "mutationCount": 3,
+          "mutatedRegions": [
+            "patch_draft",
+            "remask_request",
+            "claim"
+          ]
+        },
+        {
+          "id": "merge",
+          "role": "merge",
+          "status": "completed",
+          "decision": "remask_required",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 553,
+          "budgetTokens": 1800,
+          "budgetUtilization": 0.3072,
+          "includedFactCount": 2,
+          "excludedFactCount": 0,
+          "warningCount": 0,
+          "reads": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "claim",
+            "patch_plan",
+            "patch_draft",
+            "verifier_result",
+            "test_signal",
+            "conflict",
+            "merge_decision"
+          ],
+          "writes": [
+            "merge_decision",
+            "conflict",
+            "final_result"
+          ],
+          "writeCheckCount": 2,
+          "mutationCount": 2,
+          "mutatedRegions": [
+            "merge_decision",
+            "conflict"
+          ]
+        },
+        {
+          "id": "final",
+          "role": "merge",
+          "status": "completed",
+          "decision": "remask_required",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 553,
+          "budgetTokens": 1800,
+          "budgetUtilization": 0.3072,
+          "includedFactCount": 2,
+          "excludedFactCount": 0,
+          "warningCount": 0,
+          "reads": [
+            "merge_decision",
+            "final_result",
+            "verifier_result",
+            "conflict"
+          ],
+          "writes": [
+            "final_result"
+          ],
+          "writeCheckCount": 1,
+          "mutationCount": 1,
+          "mutatedRegions": [
+            "final_result"
+          ]
+        }
+      ]
+    }
+  ]
+}

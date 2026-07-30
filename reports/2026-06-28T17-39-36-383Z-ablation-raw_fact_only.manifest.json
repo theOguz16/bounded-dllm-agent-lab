@@ -1,0 +1,38 @@
+{
+  "runId": "2026-06-28T17-39-36-383Z-ablation-raw_fact_only",
+  "suiteName": "hard-ablation-benchmark-v1",
+  "architectureName": "raw_fact_only",
+  "engineName": "raw_fact_only",
+  "modelName": "controlled-ablation",
+  "modelVersion": "0.1.0",
+  "seed": 0,
+  "maxAttempts": 1,
+  "ablation": {
+    "maskPolicyEnabled": false,
+    "verifierEnabled": false,
+    "syntheticContextEnabled": false,
+    "refinementMaxAttempts": 1
+  },
+  "maskPolicyVersion": "none",
+  "gitCommit": "a946d071b9297cab2db86f3f99634fa420d03bbd",
+  "hardware": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "cpuCount": 10,
+    "totalMemoryMb": 16384
+  },
+  "createdAt": "2026-06-28T17:39:36.383Z",
+  "caseCount": 25,
+  "reportPaths": {
+    "jsonPath": "reports/2026-06-28T17-39-36-383Z-ablation-raw_fact_only.json",
+    "markdownPath": "reports/2026-06-28T17-39-36-383Z-ablation-raw_fact_only.md",
+    "manifestPath": "reports/2026-06-28T17-39-36-383Z-ablation-raw_fact_only.manifest.json"
+  },
+  "summary": {
+    "taskSuccessRate": 0.6,
+    "scopeDriftRate": 0,
+    "sensitiveLeakageRate": 0.2,
+    "evidenceCoverage": 0,
+    "traceCompletenessRate": 0
+  }
+}

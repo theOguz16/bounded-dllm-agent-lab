@@ -1,0 +1,32 @@
+{
+  "createdAt": "2026-06-19T17:05:06.218Z",
+  "runCount": 0,
+  "missingRuns": [
+    {
+      "id": "bounded_dllm",
+      "label": "Dream-Coder dLLM bounded",
+      "suffix": "-worker-hard-benchmark.json"
+    },
+    {
+      "id": "plain_llm",
+      "label": "Qwen2.5 plain bounded",
+      "suffix": "-llm-hard-baseline.json"
+    },
+    {
+      "id": "rag_llm",
+      "label": "Qwen2.5 RAG-style",
+      "suffix": "-llm-rag-hard-baseline.json"
+    },
+    {
+      "id": "expanded_llm",
+      "label": "Qwen2.5 expanded-context",
+      "suffix": "-llm-expanded-hard-baseline.json"
+    },
+    {
+      "id": "synthetic_llm",
+      "label": "Qwen2.5 synthetic-context",
+      "suffix": "-llm-synthetic-hard-baseline.json"
+    }
+  ],
+  "runs": []
+}

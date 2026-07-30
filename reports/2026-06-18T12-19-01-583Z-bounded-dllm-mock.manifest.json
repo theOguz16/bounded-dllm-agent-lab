@@ -1,0 +1,32 @@
+{
+  "runId": "2026-06-18T12-19-01-583Z-bounded-dllm-mock",
+  "suiteName": "demo-bounded-context-v1",
+  "architectureName": "bounded-dllm-refinement-loop",
+  "engineName": "mock-dllm-engine",
+  "modelName": "mock-dllm",
+  "modelVersion": "0.1.0",
+  "seed": 0,
+  "maxAttempts": 2,
+  "maskPolicyVersion": "role-mask-v1",
+  "gitCommit": "7e88a033c3ff82e158d1068d7bc823acc5b38a68",
+  "hardware": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "cpuCount": 10,
+    "totalMemoryMb": 16384
+  },
+  "createdAt": "2026-06-18T12:19:01.583Z",
+  "caseCount": 50,
+  "reportPaths": {
+    "jsonPath": "reports/2026-06-18T12-19-01-583Z-bounded-dllm-mock.json",
+    "markdownPath": "reports/2026-06-18T12-19-01-583Z-bounded-dllm-mock.md",
+    "manifestPath": "reports/2026-06-18T12-19-01-583Z-bounded-dllm-mock.manifest.json"
+  },
+  "summary": {
+    "taskSuccessRate": 1,
+    "scopeDriftRate": 0,
+    "sensitiveLeakageRate": 0,
+    "evidenceCoverage": 1,
+    "traceCompletenessRate": 1
+  }
+}

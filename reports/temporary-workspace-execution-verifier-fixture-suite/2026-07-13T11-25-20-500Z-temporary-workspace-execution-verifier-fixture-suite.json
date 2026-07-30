@@ -1,0 +1,451 @@
+{
+  "suiteName": "phase-v-temporary-workspace-execution-verifier-fixture-suite",
+  "ok": true,
+  "total": 24,
+  "passed": 24,
+  "failed": 0,
+  "tempValidationPassedCases": 3,
+  "tempValidationFailedCases": 3,
+  "tempValidationNeedsReviewCases": 18,
+  "allExpectedDecisionsObserved": true,
+  "cases": [
+    {
+      "caseId": "temp-validation-passed-single-command",
+      "expectedDecision": "temp_validation_passed",
+      "actualDecision": "temp_validation_passed",
+      "passed": true,
+      "issueCodes": [],
+      "commandCount": 1,
+      "passedCommands": 1,
+      "failedCommands": 0,
+      "timedOutCommands": 0,
+      "truncatedOutputs": 0,
+      "durationMs": 21,
+      "stdout": [
+        "fixture-stdout"
+      ],
+      "stderr": [
+        ""
+      ]
+    },
+    {
+      "caseId": "temp-validation-passed-multiple-commands",
+      "expectedDecision": "temp_validation_passed",
+      "actualDecision": "temp_validation_passed",
+      "passed": true,
+      "issueCodes": [],
+      "commandCount": 2,
+      "passedCommands": 2,
+      "failedCommands": 0,
+      "timedOutCommands": 0,
+      "truncatedOutputs": 0,
+      "durationMs": 40,
+      "stdout": [
+        "first",
+        ""
+      ],
+      "stderr": [
+        "",
+        "second"
+      ]
+    },
+    {
+      "caseId": "temp-validation-passed-expected-non-zero",
+      "expectedDecision": "temp_validation_passed",
+      "actualDecision": "temp_validation_passed",
+      "passed": true,
+      "issueCodes": [],
+      "commandCount": 1,
+      "passedCommands": 1,
+      "failedCommands": 0,
+      "timedOutCommands": 0,
+      "truncatedOutputs": 0,
+      "durationMs": 20,
+      "stdout": [
+        ""
+      ],
+      "stderr": [
+        ""
+      ]
+    },
+    {
+      "caseId": "temp-validation-failed-unexpected-non-zero",
+      "expectedDecision": "temp_validation_failed",
+      "actualDecision": "temp_validation_failed",
+      "passed": true,
+      "issueCodes": [
+        "validation_command_failed"
+      ],
+      "commandCount": 1,
+      "passedCommands": 0,
+      "failedCommands": 1,
+      "timedOutCommands": 0,
+      "truncatedOutputs": 0,
+      "durationMs": 20,
+      "stdout": [
+        ""
+      ],
+      "stderr": [
+        ""
+      ]
+    },
+    {
+      "caseId": "temp-validation-failed-timeout",
+      "expectedDecision": "temp_validation_failed",
+      "actualDecision": "temp_validation_failed",
+      "passed": true,
+      "issueCodes": [
+        "validation_command_timeout"
+      ],
+      "commandCount": 1,
+      "passedCommands": 0,
+      "failedCommands": 1,
+      "timedOutCommands": 1,
+      "truncatedOutputs": 0,
+      "durationMs": 28,
+      "stdout": [
+        ""
+      ],
+      "stderr": [
+        ""
+      ]
+    },
+    {
+      "caseId": "temp-validation-failed-launch",
+      "expectedDecision": "temp_validation_failed",
+      "actualDecision": "temp_validation_failed",
+      "passed": true,
+      "issueCodes": [
+        "validation_command_launch_failed"
+      ],
+      "commandCount": 1,
+      "passedCommands": 0,
+      "failedCommands": 1,
+      "timedOutCommands": 0,
+      "truncatedOutputs": 0,
+      "durationMs": 4,
+      "stdout": [
+        ""
+      ],
+      "stderr": [
+        ""
+      ]
+    },
+    {
+      "caseId": "temp-validation-needs-review-temp-apply-not-ready",
+      "expectedDecision": "temp_validation_needs_review",
+      "actualDecision": "temp_validation_needs_review",
+      "passed": true,
+      "issueCodes": [
+        "temp_apply_not_ready"
+      ],
+      "commandCount": 0,
+      "passedCommands": 0,
+      "failedCommands": 0,
+      "timedOutCommands": 0,
+      "truncatedOutputs": 0,
+      "durationMs": 0,
+      "stdout": [],
+      "stderr": []
+    },
+    {
+      "caseId": "temp-validation-needs-review-workspace-cleaned",
+      "expectedDecision": "temp_validation_needs_review",
+      "actualDecision": "temp_validation_needs_review",
+      "passed": true,
+      "issueCodes": [
+        "temp_workspace_already_cleaned"
+      ],
+      "commandCount": 0,
+      "passedCommands": 0,
+      "failedCommands": 0,
+      "timedOutCommands": 0,
+      "truncatedOutputs": 0,
+      "durationMs": 0,
+      "stdout": [],
+      "stderr": []
+    },
+    {
+      "caseId": "temp-validation-needs-review-workspace-missing",
+      "expectedDecision": "temp_validation_needs_review",
+      "actualDecision": "temp_validation_needs_review",
+      "passed": true,
+      "issueCodes": [
+        "temp_workspace_missing"
+      ],
+      "commandCount": 0,
+      "passedCommands": 0,
+      "failedCommands": 0,
+      "timedOutCommands": 0,
+      "truncatedOutputs": 0,
+      "durationMs": 0,
+      "stdout": [],
+      "stderr": []
+    },
+    {
+      "caseId": "temp-validation-needs-review-workspace-not-directory",
+      "expectedDecision": "temp_validation_needs_review",
+      "actualDecision": "temp_validation_needs_review",
+      "passed": true,
+      "issueCodes": [
+        "temp_workspace_not_directory"
+      ],
+      "commandCount": 0,
+      "passedCommands": 0,
+      "failedCommands": 0,
+      "timedOutCommands": 0,
+      "truncatedOutputs": 0,
+      "durationMs": 0,
+      "stdout": [],
+      "stderr": []
+    },
+    {
+      "caseId": "temp-validation-needs-review-workspace-outside-temp-root",
+      "expectedDecision": "temp_validation_needs_review",
+      "actualDecision": "temp_validation_needs_review",
+      "passed": true,
+      "issueCodes": [
+        "workspace_outside_temp_root"
+      ],
+      "commandCount": 0,
+      "passedCommands": 0,
+      "failedCommands": 0,
+      "timedOutCommands": 0,
+      "truncatedOutputs": 0,
+      "durationMs": 0,
+      "stdout": [],
+      "stderr": []
+    },
+    {
+      "caseId": "temp-validation-needs-review-no-commands",
+      "expectedDecision": "temp_validation_needs_review",
+      "actualDecision": "temp_validation_needs_review",
+      "passed": true,
+      "issueCodes": [
+        "no_validation_commands"
+      ],
+      "commandCount": 0,
+      "passedCommands": 0,
+      "failedCommands": 0,
+      "timedOutCommands": 0,
+      "truncatedOutputs": 0,
+      "durationMs": 0,
+      "stdout": [],
+      "stderr": []
+    },
+    {
+      "caseId": "temp-validation-needs-review-too-many-commands",
+      "expectedDecision": "temp_validation_needs_review",
+      "actualDecision": "temp_validation_needs_review",
+      "passed": true,
+      "issueCodes": [
+        "too_many_validation_commands"
+      ],
+      "commandCount": 0,
+      "passedCommands": 0,
+      "failedCommands": 0,
+      "timedOutCommands": 0,
+      "truncatedOutputs": 0,
+      "durationMs": 0,
+      "stdout": [],
+      "stderr": []
+    },
+    {
+      "caseId": "temp-validation-needs-review-unsafe-executable",
+      "expectedDecision": "temp_validation_needs_review",
+      "actualDecision": "temp_validation_needs_review",
+      "passed": true,
+      "issueCodes": [
+        "unsafe_executable"
+      ],
+      "commandCount": 0,
+      "passedCommands": 0,
+      "failedCommands": 0,
+      "timedOutCommands": 0,
+      "truncatedOutputs": 0,
+      "durationMs": 0,
+      "stdout": [],
+      "stderr": []
+    },
+    {
+      "caseId": "temp-validation-needs-review-executable-not-allowlisted",
+      "expectedDecision": "temp_validation_needs_review",
+      "actualDecision": "temp_validation_needs_review",
+      "passed": true,
+      "issueCodes": [
+        "executable_not_allowed"
+      ],
+      "commandCount": 0,
+      "passedCommands": 0,
+      "failedCommands": 0,
+      "timedOutCommands": 0,
+      "truncatedOutputs": 0,
+      "durationMs": 0,
+      "stdout": [],
+      "stderr": []
+    },
+    {
+      "caseId": "temp-validation-needs-review-invalid-args",
+      "expectedDecision": "temp_validation_needs_review",
+      "actualDecision": "temp_validation_needs_review",
+      "passed": true,
+      "issueCodes": [
+        "invalid_command_args"
+      ],
+      "commandCount": 0,
+      "passedCommands": 0,
+      "failedCommands": 0,
+      "timedOutCommands": 0,
+      "truncatedOutputs": 0,
+      "durationMs": 0,
+      "stdout": [],
+      "stderr": []
+    },
+    {
+      "caseId": "temp-validation-needs-review-null-byte-argument",
+      "expectedDecision": "temp_validation_needs_review",
+      "actualDecision": "temp_validation_needs_review",
+      "passed": true,
+      "issueCodes": [
+        "unsafe_command_argument"
+      ],
+      "commandCount": 0,
+      "passedCommands": 0,
+      "failedCommands": 0,
+      "timedOutCommands": 0,
+      "truncatedOutputs": 0,
+      "durationMs": 1,
+      "stdout": [],
+      "stderr": []
+    },
+    {
+      "caseId": "temp-validation-needs-review-invalid-timeout",
+      "expectedDecision": "temp_validation_needs_review",
+      "actualDecision": "temp_validation_needs_review",
+      "passed": true,
+      "issueCodes": [
+        "invalid_command_timeout"
+      ],
+      "commandCount": 0,
+      "passedCommands": 0,
+      "failedCommands": 0,
+      "timedOutCommands": 0,
+      "truncatedOutputs": 0,
+      "durationMs": 0,
+      "stdout": [],
+      "stderr": []
+    },
+    {
+      "caseId": "temp-validation-needs-review-timeout-above-maximum",
+      "expectedDecision": "temp_validation_needs_review",
+      "actualDecision": "temp_validation_needs_review",
+      "passed": true,
+      "issueCodes": [
+        "invalid_command_timeout"
+      ],
+      "commandCount": 0,
+      "passedCommands": 0,
+      "failedCommands": 0,
+      "timedOutCommands": 0,
+      "truncatedOutputs": 0,
+      "durationMs": 0,
+      "stdout": [],
+      "stderr": []
+    },
+    {
+      "caseId": "temp-validation-needs-review-invalid-expected-exit-codes",
+      "expectedDecision": "temp_validation_needs_review",
+      "actualDecision": "temp_validation_needs_review",
+      "passed": true,
+      "issueCodes": [
+        "invalid_expected_exit_codes"
+      ],
+      "commandCount": 0,
+      "passedCommands": 0,
+      "failedCommands": 0,
+      "timedOutCommands": 0,
+      "truncatedOutputs": 0,
+      "durationMs": 0,
+      "stdout": [],
+      "stderr": []
+    },
+    {
+      "caseId": "temp-validation-needs-review-unsafe-environment-key",
+      "expectedDecision": "temp_validation_needs_review",
+      "actualDecision": "temp_validation_needs_review",
+      "passed": true,
+      "issueCodes": [
+        "unsafe_environment_key"
+      ],
+      "commandCount": 0,
+      "passedCommands": 0,
+      "failedCommands": 0,
+      "timedOutCommands": 0,
+      "truncatedOutputs": 0,
+      "durationMs": 0,
+      "stdout": [],
+      "stderr": []
+    },
+    {
+      "caseId": "temp-validation-needs-review-invalid-environment-value",
+      "expectedDecision": "temp_validation_needs_review",
+      "actualDecision": "temp_validation_needs_review",
+      "passed": true,
+      "issueCodes": [
+        "invalid_environment_value"
+      ],
+      "commandCount": 0,
+      "passedCommands": 0,
+      "failedCommands": 0,
+      "timedOutCommands": 0,
+      "truncatedOutputs": 0,
+      "durationMs": 0,
+      "stdout": [],
+      "stderr": []
+    },
+    {
+      "caseId": "temp-validation-needs-review-stdout-truncation",
+      "expectedDecision": "temp_validation_needs_review",
+      "actualDecision": "temp_validation_needs_review",
+      "passed": true,
+      "issueCodes": [
+        "validation_output_truncated"
+      ],
+      "commandCount": 1,
+      "passedCommands": 1,
+      "failedCommands": 0,
+      "timedOutCommands": 0,
+      "truncatedOutputs": 1,
+      "durationMs": 20,
+      "stdout": [
+        "xxxxxxxxxxxxxxxx"
+      ],
+      "stderr": [
+        ""
+      ]
+    },
+    {
+      "caseId": "temp-validation-needs-review-stderr-truncation",
+      "expectedDecision": "temp_validation_needs_review",
+      "actualDecision": "temp_validation_needs_review",
+      "passed": true,
+      "issueCodes": [
+        "validation_output_truncated"
+      ],
+      "commandCount": 1,
+      "passedCommands": 1,
+      "failedCommands": 0,
+      "timedOutCommands": 0,
+      "truncatedOutputs": 1,
+      "durationMs": 20,
+      "stdout": [
+        ""
+      ],
+      "stderr": [
+        "yyyyyyyyyyyyyyyy"
+      ]
+    }
+  ],
+  "jsonPath": "/Users/oguzhanuyar/Desktop/bounded-dllm-agent-lab/reports/temporary-workspace-execution-verifier-fixture-suite/2026-07-13T11-25-20-500Z-temporary-workspace-execution-verifier-fixture-suite.json",
+  "markdownPath": "/Users/oguzhanuyar/Desktop/bounded-dllm-agent-lab/reports/temporary-workspace-execution-verifier-fixture-suite/2026-07-13T11-25-20-500Z-temporary-workspace-execution-verifier-fixture-suite.md"
+}

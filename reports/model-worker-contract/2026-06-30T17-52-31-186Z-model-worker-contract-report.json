@@ -1,0 +1,136 @@
+{
+  "ok": true,
+  "reportName": "model-worker-contract-report-v1",
+  "suiteName": "real-model-worker-acceptance-dry-run-contract",
+  "createdAt": "2026-06-30T17:52:31.186Z",
+  "aggregate": {
+    "caseCount": 6,
+    "passedCount": 6,
+    "failedCount": 0,
+    "validAcceptedCount": 2,
+    "invalidRejectedCount": 4,
+    "unexpectedAcceptedCount": 0,
+    "unexpectedRejectedCount": 0
+  },
+  "contract": {
+    "endpointMethod": "POST",
+    "expectedRequestShape": {
+      "kind": "llm | dllm",
+      "modelId": "string",
+      "taskId": "string",
+      "input": {
+        "changedFiles": "string[]",
+        "proposedTouchedFiles": "string[]",
+        "allowedFiles": "string[]",
+        "requiredFiles": "string[]",
+        "unresolvedConflicts": "{ kind: string; filePath?: string }[]",
+        "proposedAddedLines": "string[]"
+      },
+      "acceptanceCriteria": {
+        "allowedDecisions": [
+          "approve",
+          "needs_review",
+          "reject"
+        ],
+        "requireReasoning": true,
+        "requireTokenUsageWhenAvailable": true
+      }
+    },
+    "expectedResponseShape": {
+      "ok": "boolean",
+      "modelId": "string",
+      "decision": [
+        "approve",
+        "needs_review",
+        "reject"
+      ],
+      "reasoning": "string",
+      "usage": {
+        "promptTokens": "number",
+        "completionTokens": "number",
+        "totalTokens": "number"
+      },
+      "dllmVerifier": {
+        "recommendedAction": [
+          "approve",
+          "remask_required",
+          "reject"
+        ],
+        "signalCount": "number",
+        "maskRegionCount": "number"
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "valid_llm_approve_response",
+      "description": "LLM worker returns a valid approve response with consistent token usage.",
+      "expectedValid": true,
+      "actualValid": true,
+      "passed": true,
+      "requestErrorCount": 0,
+      "responseErrorCount": 0,
+      "errors": []
+    },
+    {
+      "id": "valid_dllm_needs_review_with_remask_metadata",
+      "description": "dLLM worker keeps top-level decision compatible while exposing remask metadata.",
+      "expectedValid": true,
+      "actualValid": true,
+      "passed": true,
+      "requestErrorCount": 0,
+      "responseErrorCount": 0,
+      "errors": []
+    },
+    {
+      "id": "invalid_unknown_decision",
+      "description": "Worker response with an unknown top-level decision must be rejected.",
+      "expectedValid": false,
+      "actualValid": false,
+      "passed": true,
+      "requestErrorCount": 0,
+      "responseErrorCount": 1,
+      "errors": [
+        "response.decision must be one of: approve, needs_review, reject"
+      ]
+    },
+    {
+      "id": "invalid_missing_reasoning",
+      "description": "Worker response without reasoning must be rejected.",
+      "expectedValid": false,
+      "actualValid": false,
+      "passed": true,
+      "requestErrorCount": 0,
+      "responseErrorCount": 1,
+      "errors": [
+        "response.reasoning must be non-empty string"
+      ]
+    },
+    {
+      "id": "invalid_token_total_mismatch",
+      "description": "Worker response with inconsistent token totals must be rejected.",
+      "expectedValid": false,
+      "actualValid": false,
+      "passed": true,
+      "requestErrorCount": 0,
+      "responseErrorCount": 1,
+      "errors": [
+        "response.usage.totalTokens must equal promptTokens + completionTokens"
+      ]
+    },
+    {
+      "id": "invalid_dllm_approve_with_remask_required",
+      "description": "dLLM metadata cannot recommend remask_required while top-level decision is approve.",
+      "expectedValid": false,
+      "actualValid": false,
+      "passed": true,
+      "requestErrorCount": 0,
+      "responseErrorCount": 1,
+      "errors": [
+        "response.decision cannot be approve when dllmVerifier recommends remask_required"
+      ]
+    }
+  ],
+  "jsonPath": "reports/model-worker-contract/2026-06-30T17-52-31-186Z-model-worker-contract-report.json",
+  "markdownPath": "reports/model-worker-contract/2026-06-30T17-52-31-186Z-model-worker-contract-report.md"
+}

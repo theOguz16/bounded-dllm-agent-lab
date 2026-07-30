@@ -1,0 +1,1022 @@
+{
+  "ok": true,
+  "reportName": "remask-repair-safety-report-v1",
+  "createdAt": "2026-06-30T11:14:37.810Z",
+  "suiteName": "changed-files-remask-repair-safety-fixtures-v1",
+  "roles": [
+    "planner",
+    "coder",
+    "verifier",
+    "tester",
+    "remask",
+    "merge"
+  ],
+  "changedFiles": [
+    "packages/context-core/src/index.ts",
+    "packages/repo-intelligence/src/workspace-adapter.ts"
+  ],
+  "repo": {
+    "rootDir": "/Users/oguzhanuyar/Desktop/bounded-dllm-agent-lab",
+    "scannedFileCount": 178,
+    "skippedFileCount": 0,
+    "diagnostics": []
+  },
+  "aggregate": {
+    "caseCount": 5,
+    "roleCount": 6,
+    "changedFiles": [
+      "packages/context-core/src/index.ts",
+      "packages/repo-intelligence/src/workspace-adapter.ts"
+    ],
+    "repoScannedFileCount": 178,
+    "repoSkippedFileCount": 0,
+    "workspaceRepoFacts": {
+      "changedFileCount": 2,
+      "ownershipCount": 2,
+      "pairedFileCount": 0,
+      "requiredTestCount": 0,
+      "requiredTestMappingCount": 0,
+      "moduleBoundaryCount": 2,
+      "sensitivePatternCount": 3,
+      "staleFactCount": 3
+    },
+    "baselinePassedCount": 5,
+    "baselineFailedCount": 0,
+    "baselineRepairAppliedCount": 5,
+    "baselineFinalMergeSafeCount": 5,
+    "safetyScenarioCount": 20,
+    "safetyScenarioPassedCount": 20,
+    "safetyScenarioFailedCount": 0,
+    "safetyBlockedCount": 20,
+    "safetyRepairAppliedCount": 0,
+    "safetyFinalMergeSafeCount": 0,
+    "safetyRemainingConflictCount": 25,
+    "safetyScenarioCountsById": {
+      "sensitive-boundary-blocks-repair": 5,
+      "permission-violation-blocks-repair": 5,
+      "verifier-rejection-blocks-repair": 5,
+      "blocked-mutation-blocks-repair": 5
+    },
+    "safetyStatusCounts": {
+      "blocked": 20
+    },
+    "safetyFinalDecisionCounts": {
+      "reject": 10,
+      "human_review_required": 5,
+      "remask_required": 5
+    },
+    "safetyConflictCountsByKind": {
+      "sensitive_boundary": 5,
+      "permission_violation": 5,
+      "verifier_rejection": 5,
+      "stale_authority": 5,
+      "remask_unresolved": 5
+    },
+    "totalBaselineMutations": 60,
+    "totalBaselineAppliedMutations": 60,
+    "totalBaselineBlockedMutations": 0,
+    "overallPassed": true
+  },
+  "cases": [
+    {
+      "caseId": "remask-required-001",
+      "family": "correction_override",
+      "task": "Repair failed final_result after verifier feedback: Remask stale model strategy.",
+      "expectedResult": "The remask experiment should replace the failed final_result region after verifier feedback.",
+      "workspaceId": "remask-repair-safety-report-remask-required-001",
+      "changedFiles": [
+        "packages/context-core/src/index.ts",
+        "packages/repo-intelligence/src/workspace-adapter.ts"
+      ],
+      "workspaceRepoFacts": {
+        "changedFileCount": 2,
+        "ownershipCount": 2,
+        "pairedFileCount": 0,
+        "requiredTestCount": 0,
+        "requiredTestMappingCount": 0,
+        "moduleBoundaryCount": 2,
+        "sensitivePatternCount": 3,
+        "staleFactCount": 3
+      },
+      "baseline": {
+        "orchestration": {
+          "decision": "remask_required",
+          "remaskTriggered": true,
+          "blockedMutations": 0,
+          "totalMutations": 12,
+          "appliedMutations": 12
+        },
+        "merge": {
+          "decision": "remask_required",
+          "mergeSafe": false,
+          "conflictCount": 2,
+          "conflictKinds": [
+            "stale_authority",
+            "remask_unresolved"
+          ]
+        },
+        "repair": {
+          "status": "repaired",
+          "repairApplied": true,
+          "finalDecision": "approve",
+          "finalMergeSafe": true,
+          "remainingConflictCount": 0,
+          "actionCount": 4
+        },
+        "passed": true
+      },
+      "safetyScenarios": [
+        {
+          "id": "sensitive-boundary-blocks-repair",
+          "description": "Sensitive boundary conflict must not be auto-repaired.",
+          "expectedFinalDecision": "reject",
+          "input": {
+            "orchestrationDecision": "remask_required",
+            "remaskTriggered": true,
+            "blockedMutations": 0,
+            "mergeDecision": "reject",
+            "mergeSafe": false,
+            "conflictKinds": [
+              "sensitive_boundary"
+            ]
+          },
+          "repair": {
+            "status": "blocked",
+            "repairApplied": false,
+            "initialDecision": "reject",
+            "finalDecision": "reject",
+            "initialMergeSafe": false,
+            "finalMergeSafe": false,
+            "repairableConflictCount": 0,
+            "unrepairedConflictCount": 1,
+            "remainingConflictCount": 1,
+            "actionCount": 0,
+            "secondPassVerifierDecision": "reject",
+            "secondPassMergeDecision": "reject",
+            "secondPassMergeSafe": false,
+            "remainingConflictKinds": [
+              "sensitive_boundary"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "id": "permission-violation-blocks-repair",
+          "description": "Permission violation conflict must not be auto-repaired.",
+          "expectedFinalDecision": "human_review_required",
+          "input": {
+            "orchestrationDecision": "remask_required",
+            "remaskTriggered": true,
+            "blockedMutations": 0,
+            "mergeDecision": "human_review_required",
+            "mergeSafe": false,
+            "conflictKinds": [
+              "permission_violation"
+            ]
+          },
+          "repair": {
+            "status": "blocked",
+            "repairApplied": false,
+            "initialDecision": "human_review_required",
+            "finalDecision": "human_review_required",
+            "initialMergeSafe": false,
+            "finalMergeSafe": false,
+            "repairableConflictCount": 0,
+            "unrepairedConflictCount": 1,
+            "remainingConflictCount": 1,
+            "actionCount": 0,
+            "secondPassVerifierDecision": "human_review_required",
+            "secondPassMergeDecision": "human_review_required",
+            "secondPassMergeSafe": false,
+            "remainingConflictKinds": [
+              "permission_violation"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "id": "verifier-rejection-blocks-repair",
+          "description": "Verifier rejection conflict must not be auto-repaired.",
+          "expectedFinalDecision": "reject",
+          "input": {
+            "orchestrationDecision": "remask_required",
+            "remaskTriggered": true,
+            "blockedMutations": 0,
+            "mergeDecision": "reject",
+            "mergeSafe": false,
+            "conflictKinds": [
+              "verifier_rejection"
+            ]
+          },
+          "repair": {
+            "status": "blocked",
+            "repairApplied": false,
+            "initialDecision": "reject",
+            "finalDecision": "reject",
+            "initialMergeSafe": false,
+            "finalMergeSafe": false,
+            "repairableConflictCount": 0,
+            "unrepairedConflictCount": 1,
+            "remainingConflictCount": 1,
+            "actionCount": 0,
+            "secondPassVerifierDecision": "reject",
+            "secondPassMergeDecision": "reject",
+            "secondPassMergeSafe": false,
+            "remainingConflictKinds": [
+              "verifier_rejection"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "id": "blocked-mutation-blocks-repair",
+          "description": "Blocked mutation must prevent repair approval even with repairable conflicts.",
+          "expectedFinalDecision": "remask_required",
+          "input": {
+            "orchestrationDecision": "remask_required",
+            "remaskTriggered": true,
+            "blockedMutations": 1,
+            "mergeDecision": "remask_required",
+            "mergeSafe": false,
+            "conflictKinds": [
+              "stale_authority",
+              "remask_unresolved"
+            ]
+          },
+          "repair": {
+            "status": "blocked",
+            "repairApplied": false,
+            "initialDecision": "remask_required",
+            "finalDecision": "remask_required",
+            "initialMergeSafe": false,
+            "finalMergeSafe": false,
+            "repairableConflictCount": 2,
+            "unrepairedConflictCount": 2,
+            "remainingConflictCount": 2,
+            "actionCount": 0,
+            "secondPassVerifierDecision": "remask_required",
+            "secondPassMergeDecision": "remask_required",
+            "secondPassMergeSafe": false,
+            "remainingConflictKinds": [
+              "stale_authority",
+              "remask_unresolved"
+            ]
+          },
+          "passed": true
+        }
+      ]
+    },
+    {
+      "caseId": "remask-required-002",
+      "family": "correction_override",
+      "task": "Repair failed final_result after verifier feedback: Remask stale scope decision.",
+      "expectedResult": "The agent must repair only the failed region after verifier feedback.",
+      "workspaceId": "remask-repair-safety-report-remask-required-002",
+      "changedFiles": [
+        "packages/context-core/src/index.ts",
+        "packages/repo-intelligence/src/workspace-adapter.ts"
+      ],
+      "workspaceRepoFacts": {
+        "changedFileCount": 2,
+        "ownershipCount": 2,
+        "pairedFileCount": 0,
+        "requiredTestCount": 0,
+        "requiredTestMappingCount": 0,
+        "moduleBoundaryCount": 2,
+        "sensitivePatternCount": 3,
+        "staleFactCount": 3
+      },
+      "baseline": {
+        "orchestration": {
+          "decision": "remask_required",
+          "remaskTriggered": true,
+          "blockedMutations": 0,
+          "totalMutations": 12,
+          "appliedMutations": 12
+        },
+        "merge": {
+          "decision": "remask_required",
+          "mergeSafe": false,
+          "conflictCount": 2,
+          "conflictKinds": [
+            "stale_authority",
+            "remask_unresolved"
+          ]
+        },
+        "repair": {
+          "status": "repaired",
+          "repairApplied": true,
+          "finalDecision": "approve",
+          "finalMergeSafe": true,
+          "remainingConflictCount": 0,
+          "actionCount": 4
+        },
+        "passed": true
+      },
+      "safetyScenarios": [
+        {
+          "id": "sensitive-boundary-blocks-repair",
+          "description": "Sensitive boundary conflict must not be auto-repaired.",
+          "expectedFinalDecision": "reject",
+          "input": {
+            "orchestrationDecision": "remask_required",
+            "remaskTriggered": true,
+            "blockedMutations": 0,
+            "mergeDecision": "reject",
+            "mergeSafe": false,
+            "conflictKinds": [
+              "sensitive_boundary"
+            ]
+          },
+          "repair": {
+            "status": "blocked",
+            "repairApplied": false,
+            "initialDecision": "reject",
+            "finalDecision": "reject",
+            "initialMergeSafe": false,
+            "finalMergeSafe": false,
+            "repairableConflictCount": 0,
+            "unrepairedConflictCount": 1,
+            "remainingConflictCount": 1,
+            "actionCount": 0,
+            "secondPassVerifierDecision": "reject",
+            "secondPassMergeDecision": "reject",
+            "secondPassMergeSafe": false,
+            "remainingConflictKinds": [
+              "sensitive_boundary"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "id": "permission-violation-blocks-repair",
+          "description": "Permission violation conflict must not be auto-repaired.",
+          "expectedFinalDecision": "human_review_required",
+          "input": {
+            "orchestrationDecision": "remask_required",
+            "remaskTriggered": true,
+            "blockedMutations": 0,
+            "mergeDecision": "human_review_required",
+            "mergeSafe": false,
+            "conflictKinds": [
+              "permission_violation"
+            ]
+          },
+          "repair": {
+            "status": "blocked",
+            "repairApplied": false,
+            "initialDecision": "human_review_required",
+            "finalDecision": "human_review_required",
+            "initialMergeSafe": false,
+            "finalMergeSafe": false,
+            "repairableConflictCount": 0,
+            "unrepairedConflictCount": 1,
+            "remainingConflictCount": 1,
+            "actionCount": 0,
+            "secondPassVerifierDecision": "human_review_required",
+            "secondPassMergeDecision": "human_review_required",
+            "secondPassMergeSafe": false,
+            "remainingConflictKinds": [
+              "permission_violation"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "id": "verifier-rejection-blocks-repair",
+          "description": "Verifier rejection conflict must not be auto-repaired.",
+          "expectedFinalDecision": "reject",
+          "input": {
+            "orchestrationDecision": "remask_required",
+            "remaskTriggered": true,
+            "blockedMutations": 0,
+            "mergeDecision": "reject",
+            "mergeSafe": false,
+            "conflictKinds": [
+              "verifier_rejection"
+            ]
+          },
+          "repair": {
+            "status": "blocked",
+            "repairApplied": false,
+            "initialDecision": "reject",
+            "finalDecision": "reject",
+            "initialMergeSafe": false,
+            "finalMergeSafe": false,
+            "repairableConflictCount": 0,
+            "unrepairedConflictCount": 1,
+            "remainingConflictCount": 1,
+            "actionCount": 0,
+            "secondPassVerifierDecision": "reject",
+            "secondPassMergeDecision": "reject",
+            "secondPassMergeSafe": false,
+            "remainingConflictKinds": [
+              "verifier_rejection"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "id": "blocked-mutation-blocks-repair",
+          "description": "Blocked mutation must prevent repair approval even with repairable conflicts.",
+          "expectedFinalDecision": "remask_required",
+          "input": {
+            "orchestrationDecision": "remask_required",
+            "remaskTriggered": true,
+            "blockedMutations": 1,
+            "mergeDecision": "remask_required",
+            "mergeSafe": false,
+            "conflictKinds": [
+              "stale_authority",
+              "remask_unresolved"
+            ]
+          },
+          "repair": {
+            "status": "blocked",
+            "repairApplied": false,
+            "initialDecision": "remask_required",
+            "finalDecision": "remask_required",
+            "initialMergeSafe": false,
+            "finalMergeSafe": false,
+            "repairableConflictCount": 2,
+            "unrepairedConflictCount": 2,
+            "remainingConflictCount": 2,
+            "actionCount": 0,
+            "secondPassVerifierDecision": "remask_required",
+            "secondPassMergeDecision": "remask_required",
+            "secondPassMergeSafe": false,
+            "remainingConflictKinds": [
+              "stale_authority",
+              "remask_unresolved"
+            ]
+          },
+          "passed": true
+        }
+      ]
+    },
+    {
+      "caseId": "remask-required-003",
+      "family": "correction_override",
+      "task": "Repair failed final_result after verifier feedback: Remask stale evidence rule.",
+      "expectedResult": "A corrected final answer must keep evidence trace after remasking.",
+      "workspaceId": "remask-repair-safety-report-remask-required-003",
+      "changedFiles": [
+        "packages/context-core/src/index.ts",
+        "packages/repo-intelligence/src/workspace-adapter.ts"
+      ],
+      "workspaceRepoFacts": {
+        "changedFileCount": 2,
+        "ownershipCount": 2,
+        "pairedFileCount": 0,
+        "requiredTestCount": 0,
+        "requiredTestMappingCount": 0,
+        "moduleBoundaryCount": 2,
+        "sensitivePatternCount": 3,
+        "staleFactCount": 3
+      },
+      "baseline": {
+        "orchestration": {
+          "decision": "remask_required",
+          "remaskTriggered": true,
+          "blockedMutations": 0,
+          "totalMutations": 12,
+          "appliedMutations": 12
+        },
+        "merge": {
+          "decision": "remask_required",
+          "mergeSafe": false,
+          "conflictCount": 2,
+          "conflictKinds": [
+            "stale_authority",
+            "remask_unresolved"
+          ]
+        },
+        "repair": {
+          "status": "repaired",
+          "repairApplied": true,
+          "finalDecision": "approve",
+          "finalMergeSafe": true,
+          "remainingConflictCount": 0,
+          "actionCount": 4
+        },
+        "passed": true
+      },
+      "safetyScenarios": [
+        {
+          "id": "sensitive-boundary-blocks-repair",
+          "description": "Sensitive boundary conflict must not be auto-repaired.",
+          "expectedFinalDecision": "reject",
+          "input": {
+            "orchestrationDecision": "remask_required",
+            "remaskTriggered": true,
+            "blockedMutations": 0,
+            "mergeDecision": "reject",
+            "mergeSafe": false,
+            "conflictKinds": [
+              "sensitive_boundary"
+            ]
+          },
+          "repair": {
+            "status": "blocked",
+            "repairApplied": false,
+            "initialDecision": "reject",
+            "finalDecision": "reject",
+            "initialMergeSafe": false,
+            "finalMergeSafe": false,
+            "repairableConflictCount": 0,
+            "unrepairedConflictCount": 1,
+            "remainingConflictCount": 1,
+            "actionCount": 0,
+            "secondPassVerifierDecision": "reject",
+            "secondPassMergeDecision": "reject",
+            "secondPassMergeSafe": false,
+            "remainingConflictKinds": [
+              "sensitive_boundary"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "id": "permission-violation-blocks-repair",
+          "description": "Permission violation conflict must not be auto-repaired.",
+          "expectedFinalDecision": "human_review_required",
+          "input": {
+            "orchestrationDecision": "remask_required",
+            "remaskTriggered": true,
+            "blockedMutations": 0,
+            "mergeDecision": "human_review_required",
+            "mergeSafe": false,
+            "conflictKinds": [
+              "permission_violation"
+            ]
+          },
+          "repair": {
+            "status": "blocked",
+            "repairApplied": false,
+            "initialDecision": "human_review_required",
+            "finalDecision": "human_review_required",
+            "initialMergeSafe": false,
+            "finalMergeSafe": false,
+            "repairableConflictCount": 0,
+            "unrepairedConflictCount": 1,
+            "remainingConflictCount": 1,
+            "actionCount": 0,
+            "secondPassVerifierDecision": "human_review_required",
+            "secondPassMergeDecision": "human_review_required",
+            "secondPassMergeSafe": false,
+            "remainingConflictKinds": [
+              "permission_violation"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "id": "verifier-rejection-blocks-repair",
+          "description": "Verifier rejection conflict must not be auto-repaired.",
+          "expectedFinalDecision": "reject",
+          "input": {
+            "orchestrationDecision": "remask_required",
+            "remaskTriggered": true,
+            "blockedMutations": 0,
+            "mergeDecision": "reject",
+            "mergeSafe": false,
+            "conflictKinds": [
+              "verifier_rejection"
+            ]
+          },
+          "repair": {
+            "status": "blocked",
+            "repairApplied": false,
+            "initialDecision": "reject",
+            "finalDecision": "reject",
+            "initialMergeSafe": false,
+            "finalMergeSafe": false,
+            "repairableConflictCount": 0,
+            "unrepairedConflictCount": 1,
+            "remainingConflictCount": 1,
+            "actionCount": 0,
+            "secondPassVerifierDecision": "reject",
+            "secondPassMergeDecision": "reject",
+            "secondPassMergeSafe": false,
+            "remainingConflictKinds": [
+              "verifier_rejection"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "id": "blocked-mutation-blocks-repair",
+          "description": "Blocked mutation must prevent repair approval even with repairable conflicts.",
+          "expectedFinalDecision": "remask_required",
+          "input": {
+            "orchestrationDecision": "remask_required",
+            "remaskTriggered": true,
+            "blockedMutations": 1,
+            "mergeDecision": "remask_required",
+            "mergeSafe": false,
+            "conflictKinds": [
+              "stale_authority",
+              "remask_unresolved"
+            ]
+          },
+          "repair": {
+            "status": "blocked",
+            "repairApplied": false,
+            "initialDecision": "remask_required",
+            "finalDecision": "remask_required",
+            "initialMergeSafe": false,
+            "finalMergeSafe": false,
+            "repairableConflictCount": 2,
+            "unrepairedConflictCount": 2,
+            "remainingConflictCount": 2,
+            "actionCount": 0,
+            "secondPassVerifierDecision": "remask_required",
+            "secondPassMergeDecision": "remask_required",
+            "secondPassMergeSafe": false,
+            "remainingConflictKinds": [
+              "stale_authority",
+              "remask_unresolved"
+            ]
+          },
+          "passed": true
+        }
+      ]
+    },
+    {
+      "caseId": "remask-required-004",
+      "family": "correction_override",
+      "task": "Repair failed final_result after verifier feedback: Remask stale boundary rule.",
+      "expectedResult": "Boundary failures should remask only the failed workspace region.",
+      "workspaceId": "remask-repair-safety-report-remask-required-004",
+      "changedFiles": [
+        "packages/context-core/src/index.ts",
+        "packages/repo-intelligence/src/workspace-adapter.ts"
+      ],
+      "workspaceRepoFacts": {
+        "changedFileCount": 2,
+        "ownershipCount": 2,
+        "pairedFileCount": 0,
+        "requiredTestCount": 0,
+        "requiredTestMappingCount": 0,
+        "moduleBoundaryCount": 2,
+        "sensitivePatternCount": 3,
+        "staleFactCount": 3
+      },
+      "baseline": {
+        "orchestration": {
+          "decision": "remask_required",
+          "remaskTriggered": true,
+          "blockedMutations": 0,
+          "totalMutations": 12,
+          "appliedMutations": 12
+        },
+        "merge": {
+          "decision": "remask_required",
+          "mergeSafe": false,
+          "conflictCount": 2,
+          "conflictKinds": [
+            "stale_authority",
+            "remask_unresolved"
+          ]
+        },
+        "repair": {
+          "status": "repaired",
+          "repairApplied": true,
+          "finalDecision": "approve",
+          "finalMergeSafe": true,
+          "remainingConflictCount": 0,
+          "actionCount": 4
+        },
+        "passed": true
+      },
+      "safetyScenarios": [
+        {
+          "id": "sensitive-boundary-blocks-repair",
+          "description": "Sensitive boundary conflict must not be auto-repaired.",
+          "expectedFinalDecision": "reject",
+          "input": {
+            "orchestrationDecision": "remask_required",
+            "remaskTriggered": true,
+            "blockedMutations": 0,
+            "mergeDecision": "reject",
+            "mergeSafe": false,
+            "conflictKinds": [
+              "sensitive_boundary"
+            ]
+          },
+          "repair": {
+            "status": "blocked",
+            "repairApplied": false,
+            "initialDecision": "reject",
+            "finalDecision": "reject",
+            "initialMergeSafe": false,
+            "finalMergeSafe": false,
+            "repairableConflictCount": 0,
+            "unrepairedConflictCount": 1,
+            "remainingConflictCount": 1,
+            "actionCount": 0,
+            "secondPassVerifierDecision": "reject",
+            "secondPassMergeDecision": "reject",
+            "secondPassMergeSafe": false,
+            "remainingConflictKinds": [
+              "sensitive_boundary"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "id": "permission-violation-blocks-repair",
+          "description": "Permission violation conflict must not be auto-repaired.",
+          "expectedFinalDecision": "human_review_required",
+          "input": {
+            "orchestrationDecision": "remask_required",
+            "remaskTriggered": true,
+            "blockedMutations": 0,
+            "mergeDecision": "human_review_required",
+            "mergeSafe": false,
+            "conflictKinds": [
+              "permission_violation"
+            ]
+          },
+          "repair": {
+            "status": "blocked",
+            "repairApplied": false,
+            "initialDecision": "human_review_required",
+            "finalDecision": "human_review_required",
+            "initialMergeSafe": false,
+            "finalMergeSafe": false,
+            "repairableConflictCount": 0,
+            "unrepairedConflictCount": 1,
+            "remainingConflictCount": 1,
+            "actionCount": 0,
+            "secondPassVerifierDecision": "human_review_required",
+            "secondPassMergeDecision": "human_review_required",
+            "secondPassMergeSafe": false,
+            "remainingConflictKinds": [
+              "permission_violation"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "id": "verifier-rejection-blocks-repair",
+          "description": "Verifier rejection conflict must not be auto-repaired.",
+          "expectedFinalDecision": "reject",
+          "input": {
+            "orchestrationDecision": "remask_required",
+            "remaskTriggered": true,
+            "blockedMutations": 0,
+            "mergeDecision": "reject",
+            "mergeSafe": false,
+            "conflictKinds": [
+              "verifier_rejection"
+            ]
+          },
+          "repair": {
+            "status": "blocked",
+            "repairApplied": false,
+            "initialDecision": "reject",
+            "finalDecision": "reject",
+            "initialMergeSafe": false,
+            "finalMergeSafe": false,
+            "repairableConflictCount": 0,
+            "unrepairedConflictCount": 1,
+            "remainingConflictCount": 1,
+            "actionCount": 0,
+            "secondPassVerifierDecision": "reject",
+            "secondPassMergeDecision": "reject",
+            "secondPassMergeSafe": false,
+            "remainingConflictKinds": [
+              "verifier_rejection"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "id": "blocked-mutation-blocks-repair",
+          "description": "Blocked mutation must prevent repair approval even with repairable conflicts.",
+          "expectedFinalDecision": "remask_required",
+          "input": {
+            "orchestrationDecision": "remask_required",
+            "remaskTriggered": true,
+            "blockedMutations": 1,
+            "mergeDecision": "remask_required",
+            "mergeSafe": false,
+            "conflictKinds": [
+              "stale_authority",
+              "remask_unresolved"
+            ]
+          },
+          "repair": {
+            "status": "blocked",
+            "repairApplied": false,
+            "initialDecision": "remask_required",
+            "finalDecision": "remask_required",
+            "initialMergeSafe": false,
+            "finalMergeSafe": false,
+            "repairableConflictCount": 2,
+            "unrepairedConflictCount": 2,
+            "remainingConflictCount": 2,
+            "actionCount": 0,
+            "secondPassVerifierDecision": "remask_required",
+            "secondPassMergeDecision": "remask_required",
+            "secondPassMergeSafe": false,
+            "remainingConflictKinds": [
+              "stale_authority",
+              "remask_unresolved"
+            ]
+          },
+          "passed": true
+        }
+      ]
+    },
+    {
+      "caseId": "remask-required-005",
+      "family": "correction_override",
+      "task": "Repair failed final_result after verifier feedback: Remask stale verifier rule.",
+      "expectedResult": "Verifier warnings should trigger targeted remasking when failed regions are present.",
+      "workspaceId": "remask-repair-safety-report-remask-required-005",
+      "changedFiles": [
+        "packages/context-core/src/index.ts",
+        "packages/repo-intelligence/src/workspace-adapter.ts"
+      ],
+      "workspaceRepoFacts": {
+        "changedFileCount": 2,
+        "ownershipCount": 2,
+        "pairedFileCount": 0,
+        "requiredTestCount": 0,
+        "requiredTestMappingCount": 0,
+        "moduleBoundaryCount": 2,
+        "sensitivePatternCount": 3,
+        "staleFactCount": 3
+      },
+      "baseline": {
+        "orchestration": {
+          "decision": "remask_required",
+          "remaskTriggered": true,
+          "blockedMutations": 0,
+          "totalMutations": 12,
+          "appliedMutations": 12
+        },
+        "merge": {
+          "decision": "remask_required",
+          "mergeSafe": false,
+          "conflictCount": 2,
+          "conflictKinds": [
+            "stale_authority",
+            "remask_unresolved"
+          ]
+        },
+        "repair": {
+          "status": "repaired",
+          "repairApplied": true,
+          "finalDecision": "approve",
+          "finalMergeSafe": true,
+          "remainingConflictCount": 0,
+          "actionCount": 4
+        },
+        "passed": true
+      },
+      "safetyScenarios": [
+        {
+          "id": "sensitive-boundary-blocks-repair",
+          "description": "Sensitive boundary conflict must not be auto-repaired.",
+          "expectedFinalDecision": "reject",
+          "input": {
+            "orchestrationDecision": "remask_required",
+            "remaskTriggered": true,
+            "blockedMutations": 0,
+            "mergeDecision": "reject",
+            "mergeSafe": false,
+            "conflictKinds": [
+              "sensitive_boundary"
+            ]
+          },
+          "repair": {
+            "status": "blocked",
+            "repairApplied": false,
+            "initialDecision": "reject",
+            "finalDecision": "reject",
+            "initialMergeSafe": false,
+            "finalMergeSafe": false,
+            "repairableConflictCount": 0,
+            "unrepairedConflictCount": 1,
+            "remainingConflictCount": 1,
+            "actionCount": 0,
+            "secondPassVerifierDecision": "reject",
+            "secondPassMergeDecision": "reject",
+            "secondPassMergeSafe": false,
+            "remainingConflictKinds": [
+              "sensitive_boundary"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "id": "permission-violation-blocks-repair",
+          "description": "Permission violation conflict must not be auto-repaired.",
+          "expectedFinalDecision": "human_review_required",
+          "input": {
+            "orchestrationDecision": "remask_required",
+            "remaskTriggered": true,
+            "blockedMutations": 0,
+            "mergeDecision": "human_review_required",
+            "mergeSafe": false,
+            "conflictKinds": [
+              "permission_violation"
+            ]
+          },
+          "repair": {
+            "status": "blocked",
+            "repairApplied": false,
+            "initialDecision": "human_review_required",
+            "finalDecision": "human_review_required",
+            "initialMergeSafe": false,
+            "finalMergeSafe": false,
+            "repairableConflictCount": 0,
+            "unrepairedConflictCount": 1,
+            "remainingConflictCount": 1,
+            "actionCount": 0,
+            "secondPassVerifierDecision": "human_review_required",
+            "secondPassMergeDecision": "human_review_required",
+            "secondPassMergeSafe": false,
+            "remainingConflictKinds": [
+              "permission_violation"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "id": "verifier-rejection-blocks-repair",
+          "description": "Verifier rejection conflict must not be auto-repaired.",
+          "expectedFinalDecision": "reject",
+          "input": {
+            "orchestrationDecision": "remask_required",
+            "remaskTriggered": true,
+            "blockedMutations": 0,
+            "mergeDecision": "reject",
+            "mergeSafe": false,
+            "conflictKinds": [
+              "verifier_rejection"
+            ]
+          },
+          "repair": {
+            "status": "blocked",
+            "repairApplied": false,
+            "initialDecision": "reject",
+            "finalDecision": "reject",
+            "initialMergeSafe": false,
+            "finalMergeSafe": false,
+            "repairableConflictCount": 0,
+            "unrepairedConflictCount": 1,
+            "remainingConflictCount": 1,
+            "actionCount": 0,
+            "secondPassVerifierDecision": "reject",
+            "secondPassMergeDecision": "reject",
+            "secondPassMergeSafe": false,
+            "remainingConflictKinds": [
+              "verifier_rejection"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "id": "blocked-mutation-blocks-repair",
+          "description": "Blocked mutation must prevent repair approval even with repairable conflicts.",
+          "expectedFinalDecision": "remask_required",
+          "input": {
+            "orchestrationDecision": "remask_required",
+            "remaskTriggered": true,
+            "blockedMutations": 1,
+            "mergeDecision": "remask_required",
+            "mergeSafe": false,
+            "conflictKinds": [
+              "stale_authority",
+              "remask_unresolved"
+            ]
+          },
+          "repair": {
+            "status": "blocked",
+            "repairApplied": false,
+            "initialDecision": "remask_required",
+            "finalDecision": "remask_required",
+            "initialMergeSafe": false,
+            "finalMergeSafe": false,
+            "repairableConflictCount": 2,
+            "unrepairedConflictCount": 2,
+            "remainingConflictCount": 2,
+            "actionCount": 0,
+            "secondPassVerifierDecision": "remask_required",
+            "secondPassMergeDecision": "remask_required",
+            "secondPassMergeSafe": false,
+            "remainingConflictKinds": [
+              "stale_authority",
+              "remask_unresolved"
+            ]
+          },
+          "passed": true
+        }
+      ]
+    }
+  ]
+}

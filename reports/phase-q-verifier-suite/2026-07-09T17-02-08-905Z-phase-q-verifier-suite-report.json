@@ -1,0 +1,73 @@
+{
+  "ok": true,
+  "status": "partial",
+  "suiteName": "phase-q-verifier-suite-report",
+  "required": false,
+  "configured": false,
+  "startedAt": "2026-07-09T17:02:08.670Z",
+  "finishedAt": "2026-07-09T17:02:08.904Z",
+  "durationMs": 234,
+  "children": {
+    "deterministicVerifierGate": {
+      "command": "npm run test:deterministic-verifier-gate",
+      "exitCode": 0,
+      "ok": true
+    },
+    "verifierNegativeFixtures": {
+      "command": "npm run report:verifier-negative-fixture-suite",
+      "exitCode": 0,
+      "reportPath": "/Users/oguzhanuyar/Desktop/bounded-dllm-agent-lab/reports/verifier-negative-fixture-suite/2026-07-09T17-02-08-821Z-verifier-negative-fixture-suite.json",
+      "ok": true,
+      "status": "completed",
+      "total": 6,
+      "passed": 6,
+      "failed": 0,
+      "approveCases": 1,
+      "needsReviewCases": 3,
+      "rejectCases": 2,
+      "allExpectedDecisionsObserved": true
+    },
+    "orchestrator": {
+      "command": "npm run worker:orchestrator-smoke",
+      "exitCode": 0,
+      "reportPath": "/Users/oguzhanuyar/Desktop/bounded-dllm-agent-lab/reports/worker-backed-orchestrator-smoke/2026-07-09T17-02-08-894Z-worker-backed-orchestrator-smoke.json",
+      "status": "skipped",
+      "ok": true,
+      "configured": false,
+      "finalDecision": "skipped",
+      "plannerValidationOk": false,
+      "coderValidationOk": false,
+      "verifierCalled": false,
+      "verifierDecision": null,
+      "verifierIssueCount": 0,
+      "remaskRequested": false,
+      "remaskRepairability": null,
+      "remaskValidationOk": null,
+      "repairDraftChecksOk": null
+    }
+  },
+  "summary": {
+    "verifierGateTestPassed": true,
+    "negativeFixtureSuitePassed": true,
+    "negativeFixtureAllExpectedDecisionsObserved": true,
+    "negativeFixtureApproveCases": 1,
+    "negativeFixtureNeedsReviewCases": 3,
+    "negativeFixtureRejectCases": 2,
+    "orchestratorCommandExitedZero": true,
+    "orchestratorConfigured": false,
+    "plannerValidationPassed": false,
+    "coderValidationPassed": false,
+    "verifierCalled": false,
+    "verifierApproved": false,
+    "verifierNeedsReview": false,
+    "verifierRejected": false,
+    "remaskRequested": false,
+    "remaskRepairability": null,
+    "remaskValidationOk": null,
+    "repairDraftChecksOk": null,
+    "anySkipped": true,
+    "readyForRunPodLiveValidation": false
+  },
+  "jsonPath": "/Users/oguzhanuyar/Desktop/bounded-dllm-agent-lab/reports/phase-q-verifier-suite/2026-07-09T17-02-08-905Z-phase-q-verifier-suite-report.json",
+  "markdownPath": "/Users/oguzhanuyar/Desktop/bounded-dllm-agent-lab/reports/phase-q-verifier-suite/2026-07-09T17-02-08-905Z-phase-q-verifier-suite-report.md"
+}

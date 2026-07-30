@@ -1,0 +1,30 @@
+{
+  "ok": false,
+  "verificationName": "real-repo-verify-v1",
+  "suiteName": "phase-k-real-repo-pr-model-free-verification",
+  "createdAt": "2026-06-30T11:54:19.472Z",
+  "commandCount": 6,
+  "passedCount": 0,
+  "failedCount": 1,
+  "totalDurationMs": 131,
+  "failedScripts": [
+    "real:diff-smoke"
+  ],
+  "commands": [
+    {
+      "id": "real_diff_smoke",
+      "script": "real:diff-smoke",
+      "description": "Verify git diff adapter, changed files extraction, and changed-files scoped repo intelligence.",
+      "ok": false,
+      "exitCode": 1,
+      "durationMs": 128,
+      "stdoutPreview": "",
+      "stderrPreview": "file:///Users/oguzhanuyar/Desktop/bounded-dllm-agent-lab/dist/apps/cli/src/real-repo-diff-smoke.js:32 throw new Error(JSON.stringify({ ^ Error: { \"ok\": false, \"smokeName\": \"real-repo-diff-smoke\", \"reason\": \"Real repo diff smoke failed.\", \"failures\": [ \"Expected module boundary facts for changed files.\" ], \"summary\": { \"rootDir\": \"/Users/oguzhanuyar/Desktop/bounded-dllm-agent-lab\", \"diff\": { \"mode\": \"working_tree\", \"baseRef\": null, \"headRef\": null, \"diffFilePath\": null, \"rawDiffBytes\": 2251, \"changedFiles\": [ \"package.json\" ], \"existingChangedFiles\": [ \"package.json\" ], \"fileChangeCount\": 1, \"hunkCount\": 1, \"additionCount\": 2, \"deletionCount\": 1 }, \"selectedChangedFiles\": [ \"package.json\" ], \"repo\": { \"scannedFileCount\": 190, \"skippedFileCount\": 0, \"changedFileCount\": 1, \"ownershipCount\": 1, \"pairedFileCount\": 0, \"requiredTestCount\": 0, \"requiredTestMappingCount\": 0, \"moduleBoundaryCount\": 0, \"sensitivePatternCount\": 0, \"staleFactCount\": 0 }, \"diagnostics\": [ \"Using existing changed files extracted from git diff.\" ] } } at file:///Users/oguzhanuyar/Desktop/bounded-dllm-agent-lab/dist/apps/cli/src/real-repo-diff-smoke.js:32:11 Node.js v22.14.0",
+      "parsedOutput": null,
+      "failures": [
+        "Command exited with status 1.",
+        "Command did not emit parseable JSON output."
+      ]
+    }
+  ]
+}

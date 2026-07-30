@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "bounded.operator-workflow-request/v1",
+  "repository": {
+    "repositoryId": "example.repository",
+    "expectedCommitSha": "0000000000000000000000000000000000000000"
+  },
+  "task": {
+    "taskId": "task-production-001",
+    "summary": "Update the configured target safely",
+    "targetSymbols": [
+      "targetFunction"
+    ],
+    "candidatePaths": [
+      "src/target.ts"
+    ]
+  },
+  "authority": {
+    "readablePaths": [
+      "src/**",
+      "test/**"
+    ],
+    "allowedChangePaths": [
+      "src/target.ts"
+    ],
+    "forbiddenPaths": [
+      ".github/**",
+      "secrets/**"
+    ]
+  },
+  "executionBudget": {
+    "schemaVersion": "bounded.execution-budget/v1",
+    "maxRuntimeMs": 120000,
+    "maxAgentIterations": 2,
+    "maxToolCalls": 10,
+    "maxChangedFiles": 3,
+    "maxChangedLines": 100,
+    "maxRemaskRounds": 1,
+    "maxContextExpansionRounds": 1
+  },
+  "executor": {
+    "adapterId": "production-coding-executor",
+    "modelId": "<configured-model-id>",
+    "maxInputBytes": 250000,
+    "maxOutputBytes": 50000
+  },
+  "configuration": {
+    "adaptiveExpansion": {
+      "enabled": true,
+      "maxRetries": 1
+    },
+    "artifact": {
+      "enabled": true
+    },
+    "publication": {
+      "adapterId": "github-draft-pr",
+      "enabled": false
+    }
+  }
+}

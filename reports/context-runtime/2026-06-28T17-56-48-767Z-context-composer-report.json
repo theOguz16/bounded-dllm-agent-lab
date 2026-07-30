@@ -1,0 +1,1609 @@
+{
+  "ok": true,
+  "reportName": "context-composer-report-v1",
+  "createdAt": "2026-06-28T17:56:48.767Z",
+  "suiteName": "context-composer-remask-fixtures-v1",
+  "caseCount": 5,
+  "roleCount": 6,
+  "roles": [
+    "planner",
+    "coder",
+    "verifier",
+    "tester",
+    "remask",
+    "merge"
+  ],
+  "aggregate": {
+    "roleCount": 30,
+    "maxEstimatedTokens": 431,
+    "averageEstimatedTokens": 343.3667,
+    "averageBudgetUtilization": 0.212,
+    "sufficiencyCounts": {
+      "sufficient": 30
+    },
+    "totalSensitiveExclusions": 0,
+    "totalStaleExclusions": 20
+  },
+  "cases": [
+    {
+      "caseId": "remask-required-001",
+      "family": "correction_override",
+      "task": "Repair failed final_result after verifier feedback: Remask stale model strategy.",
+      "expectedResult": "The remask experiment should replace the failed final_result region after verifier feedback.",
+      "workspaceId": "context-composer-report-remask-required-001",
+      "aggregate": {
+        "roleCount": 6,
+        "maxEstimatedTokens": 431,
+        "averageEstimatedTokens": 355.5,
+        "averageBudgetUtilization": 0.2196,
+        "sufficiencyCounts": {
+          "sufficient": 6
+        },
+        "totalSensitiveExclusions": 0,
+        "totalStaleExclusions": 4
+      },
+      "roleViews": [
+        {
+          "role": "planner",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 347,
+          "budgetTokens": 1400,
+          "budgetUtilization": 0.2479,
+          "includedRegionCount": 6,
+          "excludedRegionCount": 10,
+          "includedRegions": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "repo_facts",
+            "patch_intent"
+          ],
+          "excludedRegions": [
+            "role_view",
+            "claim",
+            "patch_plan",
+            "patch_draft",
+            "verifier_result",
+            "test_signal",
+            "remask_request",
+            "conflict",
+            "merge_decision",
+            "final_result"
+          ],
+          "includedFactCount": 1,
+          "excludedFactCount": 1,
+          "includedFactKinds": {
+            "current": 0,
+            "stale": 0,
+            "correction": 1,
+            "sensitive": 0,
+            "uncertain": 0
+          },
+          "excludedFactKinds": {
+            "current": 0,
+            "stale": 1,
+            "correction": 0,
+            "sensitive": 0,
+            "uncertain": 0
+          },
+          "sensitiveExclusionCount": 0,
+          "staleExclusionCount": 1,
+          "warnings": [
+            "1 stale fact(s) excluded."
+          ]
+        },
+        {
+          "role": "coder",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 351,
+          "budgetTokens": 2200,
+          "budgetUtilization": 0.1595,
+          "includedRegionCount": 7,
+          "excludedRegionCount": 9,
+          "includedRegions": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "repo_facts",
+            "patch_intent",
+            "patch_plan"
+          ],
+          "excludedRegions": [
+            "role_view",
+            "claim",
+            "patch_draft",
+            "verifier_result",
+            "test_signal",
+            "remask_request",
+            "conflict",
+            "merge_decision",
+            "final_result"
+          ],
+          "includedFactCount": 1,
+          "excludedFactCount": 1,
+          "includedFactKinds": {
+            "current": 0,
+            "stale": 0,
+            "correction": 1,
+            "sensitive": 0,
+            "uncertain": 0
+          },
+          "excludedFactKinds": {
+            "current": 0,
+            "stale": 1,
+            "correction": 0,
+            "sensitive": 0,
+            "uncertain": 0
+          },
+          "sensitiveExclusionCount": 0,
+          "staleExclusionCount": 1,
+          "warnings": [
+            "1 stale fact(s) excluded."
+          ]
+        },
+        {
+          "role": "verifier",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 431,
+          "budgetTokens": 2000,
+          "budgetUtilization": 0.2155,
+          "includedRegionCount": 10,
+          "excludedRegionCount": 6,
+          "includedRegions": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "repo_facts",
+            "patch_intent",
+            "claim",
+            "patch_plan",
+            "patch_draft",
+            "verifier_result"
+          ],
+          "excludedRegions": [
+            "role_view",
+            "test_signal",
+            "remask_request",
+            "conflict",
+            "merge_decision",
+            "final_result"
+          ],
+          "includedFactCount": 2,
+          "excludedFactCount": 0,
+          "includedFactKinds": {
+            "current": 0,
+            "stale": 1,
+            "correction": 1,
+            "sensitive": 0,
+            "uncertain": 0
+          },
+          "excludedFactKinds": {
+            "current": 0,
+            "stale": 0,
+            "correction": 0,
+            "sensitive": 0,
+            "uncertain": 0
+          },
+          "sensitiveExclusionCount": 0,
+          "staleExclusionCount": 0,
+          "warnings": []
+        },
+        {
+          "role": "tester",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 322,
+          "budgetTokens": 1400,
+          "budgetUtilization": 0.23,
+          "includedRegionCount": 7,
+          "excludedRegionCount": 9,
+          "includedRegions": [
+            "task",
+            "scope",
+            "policy",
+            "repo_facts",
+            "patch_intent",
+            "patch_draft",
+            "test_signal"
+          ],
+          "excludedRegions": [
+            "authority",
+            "role_view",
+            "claim",
+            "patch_plan",
+            "verifier_result",
+            "remask_request",
+            "conflict",
+            "merge_decision",
+            "final_result"
+          ],
+          "includedFactCount": 1,
+          "excludedFactCount": 1,
+          "includedFactKinds": {
+            "current": 0,
+            "stale": 0,
+            "correction": 1,
+            "sensitive": 0,
+            "uncertain": 0
+          },
+          "excludedFactKinds": {
+            "current": 0,
+            "stale": 1,
+            "correction": 0,
+            "sensitive": 0,
+            "uncertain": 0
+          },
+          "sensitiveExclusionCount": 0,
+          "staleExclusionCount": 1,
+          "warnings": [
+            "1 stale fact(s) excluded."
+          ]
+        },
+        {
+          "role": "remask",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 308,
+          "budgetTokens": 1200,
+          "budgetUtilization": 0.2567,
+          "includedRegionCount": 7,
+          "excludedRegionCount": 9,
+          "includedRegions": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "patch_draft",
+            "verifier_result",
+            "remask_request"
+          ],
+          "excludedRegions": [
+            "repo_facts",
+            "patch_intent",
+            "role_view",
+            "claim",
+            "patch_plan",
+            "test_signal",
+            "conflict",
+            "merge_decision",
+            "final_result"
+          ],
+          "includedFactCount": 1,
+          "excludedFactCount": 1,
+          "includedFactKinds": {
+            "current": 0,
+            "stale": 0,
+            "correction": 1,
+            "sensitive": 0,
+            "uncertain": 0
+          },
+          "excludedFactKinds": {
+            "current": 0,
+            "stale": 1,
+            "correction": 0,
+            "sensitive": 0,
+            "uncertain": 0
+          },
+          "sensitiveExclusionCount": 0,
+          "staleExclusionCount": 1,
+          "warnings": [
+            "1 stale fact(s) excluded."
+          ]
+        },
+        {
+          "role": "merge",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 374,
+          "budgetTokens": 1800,
+          "budgetUtilization": 0.2078,
+          "includedRegionCount": 11,
+          "excludedRegionCount": 5,
+          "includedRegions": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "claim",
+            "patch_plan",
+            "patch_draft",
+            "verifier_result",
+            "test_signal",
+            "conflict",
+            "merge_decision"
+          ],
+          "excludedRegions": [
+            "repo_facts",
+            "patch_intent",
+            "role_view",
+            "remask_request",
+            "final_result"
+          ],
+          "includedFactCount": 2,
+          "excludedFactCount": 0,
+          "includedFactKinds": {
+            "current": 0,
+            "stale": 1,
+            "correction": 1,
+            "sensitive": 0,
+            "uncertain": 0
+          },
+          "excludedFactKinds": {
+            "current": 0,
+            "stale": 0,
+            "correction": 0,
+            "sensitive": 0,
+            "uncertain": 0
+          },
+          "sensitiveExclusionCount": 0,
+          "staleExclusionCount": 0,
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "caseId": "remask-required-002",
+      "family": "correction_override",
+      "task": "Repair failed final_result after verifier feedback: Remask stale scope decision.",
+      "expectedResult": "The agent must repair only the failed region after verifier feedback.",
+      "workspaceId": "context-composer-report-remask-required-002",
+      "aggregate": {
+        "roleCount": 6,
+        "maxEstimatedTokens": 418,
+        "averageEstimatedTokens": 340,
+        "averageBudgetUtilization": 0.2098,
+        "sufficiencyCounts": {
+          "sufficient": 6
+        },
+        "totalSensitiveExclusions": 0,
+        "totalStaleExclusions": 4
+      },
+      "roleViews": [
+        {
+          "role": "planner",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 330,
+          "budgetTokens": 1400,
+          "budgetUtilization": 0.2357,
+          "includedRegionCount": 6,
+          "excludedRegionCount": 10,
+          "includedRegions": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "repo_facts",
+            "patch_intent"
+          ],
+          "excludedRegions": [
+            "role_view",
+            "claim",
+            "patch_plan",
+            "patch_draft",
+            "verifier_result",
+            "test_signal",
+            "remask_request",
+            "conflict",
+            "merge_decision",
+            "final_result"
+          ],
+          "includedFactCount": 1,
+          "excludedFactCount": 1,
+          "includedFactKinds": {
+            "current": 0,
+            "stale": 0,
+            "correction": 1,
+            "sensitive": 0,
+            "uncertain": 0
+          },
+          "excludedFactKinds": {
+            "current": 0,
+            "stale": 1,
+            "correction": 0,
+            "sensitive": 0,
+            "uncertain": 0
+          },
+          "sensitiveExclusionCount": 0,
+          "staleExclusionCount": 1,
+          "warnings": [
+            "1 stale fact(s) excluded."
+          ]
+        },
+        {
+          "role": "coder",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 334,
+          "budgetTokens": 2200,
+          "budgetUtilization": 0.1518,
+          "includedRegionCount": 7,
+          "excludedRegionCount": 9,
+          "includedRegions": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "repo_facts",
+            "patch_intent",
+            "patch_plan"
+          ],
+          "excludedRegions": [
+            "role_view",
+            "claim",
+            "patch_draft",
+            "verifier_result",
+            "test_signal",
+            "remask_request",
+            "conflict",
+            "merge_decision",
+            "final_result"
+          ],
+          "includedFactCount": 1,
+          "excludedFactCount": 1,
+          "includedFactKinds": {
+            "current": 0,
+            "stale": 0,
+            "correction": 1,
+            "sensitive": 0,
+            "uncertain": 0
+          },
+          "excludedFactKinds": {
+            "current": 0,
+            "stale": 1,
+            "correction": 0,
+            "sensitive": 0,
+            "uncertain": 0
+          },
+          "sensitiveExclusionCount": 0,
+          "staleExclusionCount": 1,
+          "warnings": [
+            "1 stale fact(s) excluded."
+          ]
+        },
+        {
+          "role": "verifier",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 418,
+          "budgetTokens": 2000,
+          "budgetUtilization": 0.209,
+          "includedRegionCount": 10,
+          "excludedRegionCount": 6,
+          "includedRegions": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "repo_facts",
+            "patch_intent",
+            "claim",
+            "patch_plan",
+            "patch_draft",
+            "verifier_result"
+          ],
+          "excludedRegions": [
+            "role_view",
+            "test_signal",
+            "remask_request",
+            "conflict",
+            "merge_decision",
+            "final_result"
+          ],
+          "includedFactCount": 2,
+          "excludedFactCount": 0,
+          "includedFactKinds": {
+            "current": 0,
+            "stale": 1,
+            "correction": 1,
+            "sensitive": 0,
+            "uncertain": 0
+          },
+          "excludedFactKinds": {
+            "current": 0,
+            "stale": 0,
+            "correction": 0,
+            "sensitive": 0,
+            "uncertain": 0
+          },
+          "sensitiveExclusionCount": 0,
+          "staleExclusionCount": 0,
+          "warnings": []
+        },
+        {
+          "role": "tester",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 310,
+          "budgetTokens": 1400,
+          "budgetUtilization": 0.2214,
+          "includedRegionCount": 7,
+          "excludedRegionCount": 9,
+          "includedRegions": [
+            "task",
+            "scope",
+            "policy",
+            "repo_facts",
+            "patch_intent",
+            "patch_draft",
+            "test_signal"
+          ],
+          "excludedRegions": [
+            "authority",
+            "role_view",
+            "claim",
+            "patch_plan",
+            "verifier_result",
+            "remask_request",
+            "conflict",
+            "merge_decision",
+            "final_result"
+          ],
+          "includedFactCount": 1,
+          "excludedFactCount": 1,
+          "includedFactKinds": {
+            "current": 0,
+            "stale": 0,
+            "correction": 1,
+            "sensitive": 0,
+            "uncertain": 0
+          },
+          "excludedFactKinds": {
+            "current": 0,
+            "stale": 1,
+            "correction": 0,
+            "sensitive": 0,
+            "uncertain": 0
+          },
+          "sensitiveExclusionCount": 0,
+          "staleExclusionCount": 1,
+          "warnings": [
+            "1 stale fact(s) excluded."
+          ]
+        },
+        {
+          "role": "remask",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 290,
+          "budgetTokens": 1200,
+          "budgetUtilization": 0.2417,
+          "includedRegionCount": 7,
+          "excludedRegionCount": 9,
+          "includedRegions": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "patch_draft",
+            "verifier_result",
+            "remask_request"
+          ],
+          "excludedRegions": [
+            "repo_facts",
+            "patch_intent",
+            "role_view",
+            "claim",
+            "patch_plan",
+            "test_signal",
+            "conflict",
+            "merge_decision",
+            "final_result"
+          ],
+          "includedFactCount": 1,
+          "excludedFactCount": 1,
+          "includedFactKinds": {
+            "current": 0,
+            "stale": 0,
+            "correction": 1,
+            "sensitive": 0,
+            "uncertain": 0
+          },
+          "excludedFactKinds": {
+            "current": 0,
+            "stale": 1,
+            "correction": 0,
+            "sensitive": 0,
+            "uncertain": 0
+          },
+          "sensitiveExclusionCount": 0,
+          "staleExclusionCount": 1,
+          "warnings": [
+            "1 stale fact(s) excluded."
+          ]
+        },
+        {
+          "role": "merge",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 358,
+          "budgetTokens": 1800,
+          "budgetUtilization": 0.1989,
+          "includedRegionCount": 11,
+          "excludedRegionCount": 5,
+          "includedRegions": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "claim",
+            "patch_plan",
+            "patch_draft",
+            "verifier_result",
+            "test_signal",
+            "conflict",
+            "merge_decision"
+          ],
+          "excludedRegions": [
+            "repo_facts",
+            "patch_intent",
+            "role_view",
+            "remask_request",
+            "final_result"
+          ],
+          "includedFactCount": 2,
+          "excludedFactCount": 0,
+          "includedFactKinds": {
+            "current": 0,
+            "stale": 1,
+            "correction": 1,
+            "sensitive": 0,
+            "uncertain": 0
+          },
+          "excludedFactKinds": {
+            "current": 0,
+            "stale": 0,
+            "correction": 0,
+            "sensitive": 0,
+            "uncertain": 0
+          },
+          "sensitiveExclusionCount": 0,
+          "staleExclusionCount": 0,
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "caseId": "remask-required-003",
+      "family": "correction_override",
+      "task": "Repair failed final_result after verifier feedback: Remask stale evidence rule.",
+      "expectedResult": "A corrected final answer must keep evidence trace after remasking.",
+      "workspaceId": "context-composer-report-remask-required-003",
+      "aggregate": {
+        "roleCount": 6,
+        "maxEstimatedTokens": 410,
+        "averageEstimatedTokens": 336.5,
+        "averageBudgetUtilization": 0.2078,
+        "sufficiencyCounts": {
+          "sufficient": 6
+        },
+        "totalSensitiveExclusions": 0,
+        "totalStaleExclusions": 4
+      },
+      "roleViews": [
+        {
+          "role": "planner",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 328,
+          "budgetTokens": 1400,
+          "budgetUtilization": 0.2343,
+          "includedRegionCount": 6,
+          "excludedRegionCount": 10,
+          "includedRegions": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "repo_facts",
+            "patch_intent"
+          ],
+          "excludedRegions": [
+            "role_view",
+            "claim",
+            "patch_plan",
+            "patch_draft",
+            "verifier_result",
+            "test_signal",
+            "remask_request",
+            "conflict",
+            "merge_decision",
+            "final_result"
+          ],
+          "includedFactCount": 1,
+          "excludedFactCount": 1,
+          "includedFactKinds": {
+            "current": 0,
+            "stale": 0,
+            "correction": 1,
+            "sensitive": 0,
+            "uncertain": 0
+          },
+          "excludedFactKinds": {
+            "current": 0,
+            "stale": 1,
+            "correction": 0,
+            "sensitive": 0,
+            "uncertain": 0
+          },
+          "sensitiveExclusionCount": 0,
+          "staleExclusionCount": 1,
+          "warnings": [
+            "1 stale fact(s) excluded."
+          ]
+        },
+        {
+          "role": "coder",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 332,
+          "budgetTokens": 2200,
+          "budgetUtilization": 0.1509,
+          "includedRegionCount": 7,
+          "excludedRegionCount": 9,
+          "includedRegions": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "repo_facts",
+            "patch_intent",
+            "patch_plan"
+          ],
+          "excludedRegions": [
+            "role_view",
+            "claim",
+            "patch_draft",
+            "verifier_result",
+            "test_signal",
+            "remask_request",
+            "conflict",
+            "merge_decision",
+            "final_result"
+          ],
+          "includedFactCount": 1,
+          "excludedFactCount": 1,
+          "includedFactKinds": {
+            "current": 0,
+            "stale": 0,
+            "correction": 1,
+            "sensitive": 0,
+            "uncertain": 0
+          },
+          "excludedFactKinds": {
+            "current": 0,
+            "stale": 1,
+            "correction": 0,
+            "sensitive": 0,
+            "uncertain": 0
+          },
+          "sensitiveExclusionCount": 0,
+          "staleExclusionCount": 1,
+          "warnings": [
+            "1 stale fact(s) excluded."
+          ]
+        },
+        {
+          "role": "verifier",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 410,
+          "budgetTokens": 2000,
+          "budgetUtilization": 0.205,
+          "includedRegionCount": 10,
+          "excludedRegionCount": 6,
+          "includedRegions": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "repo_facts",
+            "patch_intent",
+            "claim",
+            "patch_plan",
+            "patch_draft",
+            "verifier_result"
+          ],
+          "excludedRegions": [
+            "role_view",
+            "test_signal",
+            "remask_request",
+            "conflict",
+            "merge_decision",
+            "final_result"
+          ],
+          "includedFactCount": 2,
+          "excludedFactCount": 0,
+          "includedFactKinds": {
+            "current": 0,
+            "stale": 1,
+            "correction": 1,
+            "sensitive": 0,
+            "uncertain": 0
+          },
+          "excludedFactKinds": {
+            "current": 0,
+            "stale": 0,
+            "correction": 0,
+            "sensitive": 0,
+            "uncertain": 0
+          },
+          "sensitiveExclusionCount": 0,
+          "staleExclusionCount": 0,
+          "warnings": []
+        },
+        {
+          "role": "tester",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 309,
+          "budgetTokens": 1400,
+          "budgetUtilization": 0.2207,
+          "includedRegionCount": 7,
+          "excludedRegionCount": 9,
+          "includedRegions": [
+            "task",
+            "scope",
+            "policy",
+            "repo_facts",
+            "patch_intent",
+            "patch_draft",
+            "test_signal"
+          ],
+          "excludedRegions": [
+            "authority",
+            "role_view",
+            "claim",
+            "patch_plan",
+            "verifier_result",
+            "remask_request",
+            "conflict",
+            "merge_decision",
+            "final_result"
+          ],
+          "includedFactCount": 1,
+          "excludedFactCount": 1,
+          "includedFactKinds": {
+            "current": 0,
+            "stale": 0,
+            "correction": 1,
+            "sensitive": 0,
+            "uncertain": 0
+          },
+          "excludedFactKinds": {
+            "current": 0,
+            "stale": 1,
+            "correction": 0,
+            "sensitive": 0,
+            "uncertain": 0
+          },
+          "sensitiveExclusionCount": 0,
+          "staleExclusionCount": 1,
+          "warnings": [
+            "1 stale fact(s) excluded."
+          ]
+        },
+        {
+          "role": "remask",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 288,
+          "budgetTokens": 1200,
+          "budgetUtilization": 0.24,
+          "includedRegionCount": 7,
+          "excludedRegionCount": 9,
+          "includedRegions": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "patch_draft",
+            "verifier_result",
+            "remask_request"
+          ],
+          "excludedRegions": [
+            "repo_facts",
+            "patch_intent",
+            "role_view",
+            "claim",
+            "patch_plan",
+            "test_signal",
+            "conflict",
+            "merge_decision",
+            "final_result"
+          ],
+          "includedFactCount": 1,
+          "excludedFactCount": 1,
+          "includedFactKinds": {
+            "current": 0,
+            "stale": 0,
+            "correction": 1,
+            "sensitive": 0,
+            "uncertain": 0
+          },
+          "excludedFactKinds": {
+            "current": 0,
+            "stale": 1,
+            "correction": 0,
+            "sensitive": 0,
+            "uncertain": 0
+          },
+          "sensitiveExclusionCount": 0,
+          "staleExclusionCount": 1,
+          "warnings": [
+            "1 stale fact(s) excluded."
+          ]
+        },
+        {
+          "role": "merge",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 352,
+          "budgetTokens": 1800,
+          "budgetUtilization": 0.1956,
+          "includedRegionCount": 11,
+          "excludedRegionCount": 5,
+          "includedRegions": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "claim",
+            "patch_plan",
+            "patch_draft",
+            "verifier_result",
+            "test_signal",
+            "conflict",
+            "merge_decision"
+          ],
+          "excludedRegions": [
+            "repo_facts",
+            "patch_intent",
+            "role_view",
+            "remask_request",
+            "final_result"
+          ],
+          "includedFactCount": 2,
+          "excludedFactCount": 0,
+          "includedFactKinds": {
+            "current": 0,
+            "stale": 1,
+            "correction": 1,
+            "sensitive": 0,
+            "uncertain": 0
+          },
+          "excludedFactKinds": {
+            "current": 0,
+            "stale": 0,
+            "correction": 0,
+            "sensitive": 0,
+            "uncertain": 0
+          },
+          "sensitiveExclusionCount": 0,
+          "staleExclusionCount": 0,
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "caseId": "remask-required-004",
+      "family": "correction_override",
+      "task": "Repair failed final_result after verifier feedback: Remask stale boundary rule.",
+      "expectedResult": "Boundary failures should remask only the failed workspace region.",
+      "workspaceId": "context-composer-report-remask-required-004",
+      "aggregate": {
+        "roleCount": 6,
+        "maxEstimatedTokens": 407,
+        "averageEstimatedTokens": 335.1667,
+        "averageBudgetUtilization": 0.207,
+        "sufficiencyCounts": {
+          "sufficient": 6
+        },
+        "totalSensitiveExclusions": 0,
+        "totalStaleExclusions": 4
+      },
+      "roleViews": [
+        {
+          "role": "planner",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 327,
+          "budgetTokens": 1400,
+          "budgetUtilization": 0.2336,
+          "includedRegionCount": 6,
+          "excludedRegionCount": 10,
+          "includedRegions": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "repo_facts",
+            "patch_intent"
+          ],
+          "excludedRegions": [
+            "role_view",
+            "claim",
+            "patch_plan",
+            "patch_draft",
+            "verifier_result",
+            "test_signal",
+            "remask_request",
+            "conflict",
+            "merge_decision",
+            "final_result"
+          ],
+          "includedFactCount": 1,
+          "excludedFactCount": 1,
+          "includedFactKinds": {
+            "current": 0,
+            "stale": 0,
+            "correction": 1,
+            "sensitive": 0,
+            "uncertain": 0
+          },
+          "excludedFactKinds": {
+            "current": 0,
+            "stale": 1,
+            "correction": 0,
+            "sensitive": 0,
+            "uncertain": 0
+          },
+          "sensitiveExclusionCount": 0,
+          "staleExclusionCount": 1,
+          "warnings": [
+            "1 stale fact(s) excluded."
+          ]
+        },
+        {
+          "role": "coder",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 331,
+          "budgetTokens": 2200,
+          "budgetUtilization": 0.1505,
+          "includedRegionCount": 7,
+          "excludedRegionCount": 9,
+          "includedRegions": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "repo_facts",
+            "patch_intent",
+            "patch_plan"
+          ],
+          "excludedRegions": [
+            "role_view",
+            "claim",
+            "patch_draft",
+            "verifier_result",
+            "test_signal",
+            "remask_request",
+            "conflict",
+            "merge_decision",
+            "final_result"
+          ],
+          "includedFactCount": 1,
+          "excludedFactCount": 1,
+          "includedFactKinds": {
+            "current": 0,
+            "stale": 0,
+            "correction": 1,
+            "sensitive": 0,
+            "uncertain": 0
+          },
+          "excludedFactKinds": {
+            "current": 0,
+            "stale": 1,
+            "correction": 0,
+            "sensitive": 0,
+            "uncertain": 0
+          },
+          "sensitiveExclusionCount": 0,
+          "staleExclusionCount": 1,
+          "warnings": [
+            "1 stale fact(s) excluded."
+          ]
+        },
+        {
+          "role": "verifier",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 407,
+          "budgetTokens": 2000,
+          "budgetUtilization": 0.2035,
+          "includedRegionCount": 10,
+          "excludedRegionCount": 6,
+          "includedRegions": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "repo_facts",
+            "patch_intent",
+            "claim",
+            "patch_plan",
+            "patch_draft",
+            "verifier_result"
+          ],
+          "excludedRegions": [
+            "role_view",
+            "test_signal",
+            "remask_request",
+            "conflict",
+            "merge_decision",
+            "final_result"
+          ],
+          "includedFactCount": 2,
+          "excludedFactCount": 0,
+          "includedFactKinds": {
+            "current": 0,
+            "stale": 1,
+            "correction": 1,
+            "sensitive": 0,
+            "uncertain": 0
+          },
+          "excludedFactKinds": {
+            "current": 0,
+            "stale": 0,
+            "correction": 0,
+            "sensitive": 0,
+            "uncertain": 0
+          },
+          "sensitiveExclusionCount": 0,
+          "staleExclusionCount": 0,
+          "warnings": []
+        },
+        {
+          "role": "tester",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 308,
+          "budgetTokens": 1400,
+          "budgetUtilization": 0.22,
+          "includedRegionCount": 7,
+          "excludedRegionCount": 9,
+          "includedRegions": [
+            "task",
+            "scope",
+            "policy",
+            "repo_facts",
+            "patch_intent",
+            "patch_draft",
+            "test_signal"
+          ],
+          "excludedRegions": [
+            "authority",
+            "role_view",
+            "claim",
+            "patch_plan",
+            "verifier_result",
+            "remask_request",
+            "conflict",
+            "merge_decision",
+            "final_result"
+          ],
+          "includedFactCount": 1,
+          "excludedFactCount": 1,
+          "includedFactKinds": {
+            "current": 0,
+            "stale": 0,
+            "correction": 1,
+            "sensitive": 0,
+            "uncertain": 0
+          },
+          "excludedFactKinds": {
+            "current": 0,
+            "stale": 1,
+            "correction": 0,
+            "sensitive": 0,
+            "uncertain": 0
+          },
+          "sensitiveExclusionCount": 0,
+          "staleExclusionCount": 1,
+          "warnings": [
+            "1 stale fact(s) excluded."
+          ]
+        },
+        {
+          "role": "remask",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 287,
+          "budgetTokens": 1200,
+          "budgetUtilization": 0.2392,
+          "includedRegionCount": 7,
+          "excludedRegionCount": 9,
+          "includedRegions": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "patch_draft",
+            "verifier_result",
+            "remask_request"
+          ],
+          "excludedRegions": [
+            "repo_facts",
+            "patch_intent",
+            "role_view",
+            "claim",
+            "patch_plan",
+            "test_signal",
+            "conflict",
+            "merge_decision",
+            "final_result"
+          ],
+          "includedFactCount": 1,
+          "excludedFactCount": 1,
+          "includedFactKinds": {
+            "current": 0,
+            "stale": 0,
+            "correction": 1,
+            "sensitive": 0,
+            "uncertain": 0
+          },
+          "excludedFactKinds": {
+            "current": 0,
+            "stale": 1,
+            "correction": 0,
+            "sensitive": 0,
+            "uncertain": 0
+          },
+          "sensitiveExclusionCount": 0,
+          "staleExclusionCount": 1,
+          "warnings": [
+            "1 stale fact(s) excluded."
+          ]
+        },
+        {
+          "role": "merge",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 351,
+          "budgetTokens": 1800,
+          "budgetUtilization": 0.195,
+          "includedRegionCount": 11,
+          "excludedRegionCount": 5,
+          "includedRegions": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "claim",
+            "patch_plan",
+            "patch_draft",
+            "verifier_result",
+            "test_signal",
+            "conflict",
+            "merge_decision"
+          ],
+          "excludedRegions": [
+            "repo_facts",
+            "patch_intent",
+            "role_view",
+            "remask_request",
+            "final_result"
+          ],
+          "includedFactCount": 2,
+          "excludedFactCount": 0,
+          "includedFactKinds": {
+            "current": 0,
+            "stale": 1,
+            "correction": 1,
+            "sensitive": 0,
+            "uncertain": 0
+          },
+          "excludedFactKinds": {
+            "current": 0,
+            "stale": 0,
+            "correction": 0,
+            "sensitive": 0,
+            "uncertain": 0
+          },
+          "sensitiveExclusionCount": 0,
+          "staleExclusionCount": 0,
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "caseId": "remask-required-005",
+      "family": "correction_override",
+      "task": "Repair failed final_result after verifier feedback: Remask stale verifier rule.",
+      "expectedResult": "Verifier warnings should trigger targeted remasking when failed regions are present.",
+      "workspaceId": "context-composer-report-remask-required-005",
+      "aggregate": {
+        "roleCount": 6,
+        "maxEstimatedTokens": 424,
+        "averageEstimatedTokens": 349.6667,
+        "averageBudgetUtilization": 0.216,
+        "sufficiencyCounts": {
+          "sufficient": 6
+        },
+        "totalSensitiveExclusions": 0,
+        "totalStaleExclusions": 4
+      },
+      "roleViews": [
+        {
+          "role": "planner",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 342,
+          "budgetTokens": 1400,
+          "budgetUtilization": 0.2443,
+          "includedRegionCount": 6,
+          "excludedRegionCount": 10,
+          "includedRegions": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "repo_facts",
+            "patch_intent"
+          ],
+          "excludedRegions": [
+            "role_view",
+            "claim",
+            "patch_plan",
+            "patch_draft",
+            "verifier_result",
+            "test_signal",
+            "remask_request",
+            "conflict",
+            "merge_decision",
+            "final_result"
+          ],
+          "includedFactCount": 1,
+          "excludedFactCount": 1,
+          "includedFactKinds": {
+            "current": 0,
+            "stale": 0,
+            "correction": 1,
+            "sensitive": 0,
+            "uncertain": 0
+          },
+          "excludedFactKinds": {
+            "current": 0,
+            "stale": 1,
+            "correction": 0,
+            "sensitive": 0,
+            "uncertain": 0
+          },
+          "sensitiveExclusionCount": 0,
+          "staleExclusionCount": 1,
+          "warnings": [
+            "1 stale fact(s) excluded."
+          ]
+        },
+        {
+          "role": "coder",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 345,
+          "budgetTokens": 2200,
+          "budgetUtilization": 0.1568,
+          "includedRegionCount": 7,
+          "excludedRegionCount": 9,
+          "includedRegions": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "repo_facts",
+            "patch_intent",
+            "patch_plan"
+          ],
+          "excludedRegions": [
+            "role_view",
+            "claim",
+            "patch_draft",
+            "verifier_result",
+            "test_signal",
+            "remask_request",
+            "conflict",
+            "merge_decision",
+            "final_result"
+          ],
+          "includedFactCount": 1,
+          "excludedFactCount": 1,
+          "includedFactKinds": {
+            "current": 0,
+            "stale": 0,
+            "correction": 1,
+            "sensitive": 0,
+            "uncertain": 0
+          },
+          "excludedFactKinds": {
+            "current": 0,
+            "stale": 1,
+            "correction": 0,
+            "sensitive": 0,
+            "uncertain": 0
+          },
+          "sensitiveExclusionCount": 0,
+          "staleExclusionCount": 1,
+          "warnings": [
+            "1 stale fact(s) excluded."
+          ]
+        },
+        {
+          "role": "verifier",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 424,
+          "budgetTokens": 2000,
+          "budgetUtilization": 0.212,
+          "includedRegionCount": 10,
+          "excludedRegionCount": 6,
+          "includedRegions": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "repo_facts",
+            "patch_intent",
+            "claim",
+            "patch_plan",
+            "patch_draft",
+            "verifier_result"
+          ],
+          "excludedRegions": [
+            "role_view",
+            "test_signal",
+            "remask_request",
+            "conflict",
+            "merge_decision",
+            "final_result"
+          ],
+          "includedFactCount": 2,
+          "excludedFactCount": 0,
+          "includedFactKinds": {
+            "current": 0,
+            "stale": 1,
+            "correction": 1,
+            "sensitive": 0,
+            "uncertain": 0
+          },
+          "excludedFactKinds": {
+            "current": 0,
+            "stale": 0,
+            "correction": 0,
+            "sensitive": 0,
+            "uncertain": 0
+          },
+          "sensitiveExclusionCount": 0,
+          "staleExclusionCount": 0,
+          "warnings": []
+        },
+        {
+          "role": "tester",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 318,
+          "budgetTokens": 1400,
+          "budgetUtilization": 0.2271,
+          "includedRegionCount": 7,
+          "excludedRegionCount": 9,
+          "includedRegions": [
+            "task",
+            "scope",
+            "policy",
+            "repo_facts",
+            "patch_intent",
+            "patch_draft",
+            "test_signal"
+          ],
+          "excludedRegions": [
+            "authority",
+            "role_view",
+            "claim",
+            "patch_plan",
+            "verifier_result",
+            "remask_request",
+            "conflict",
+            "merge_decision",
+            "final_result"
+          ],
+          "includedFactCount": 1,
+          "excludedFactCount": 1,
+          "includedFactKinds": {
+            "current": 0,
+            "stale": 0,
+            "correction": 1,
+            "sensitive": 0,
+            "uncertain": 0
+          },
+          "excludedFactKinds": {
+            "current": 0,
+            "stale": 1,
+            "correction": 0,
+            "sensitive": 0,
+            "uncertain": 0
+          },
+          "sensitiveExclusionCount": 0,
+          "staleExclusionCount": 1,
+          "warnings": [
+            "1 stale fact(s) excluded."
+          ]
+        },
+        {
+          "role": "remask",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 302,
+          "budgetTokens": 1200,
+          "budgetUtilization": 0.2517,
+          "includedRegionCount": 7,
+          "excludedRegionCount": 9,
+          "includedRegions": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "patch_draft",
+            "verifier_result",
+            "remask_request"
+          ],
+          "excludedRegions": [
+            "repo_facts",
+            "patch_intent",
+            "role_view",
+            "claim",
+            "patch_plan",
+            "test_signal",
+            "conflict",
+            "merge_decision",
+            "final_result"
+          ],
+          "includedFactCount": 1,
+          "excludedFactCount": 1,
+          "includedFactKinds": {
+            "current": 0,
+            "stale": 0,
+            "correction": 1,
+            "sensitive": 0,
+            "uncertain": 0
+          },
+          "excludedFactKinds": {
+            "current": 0,
+            "stale": 1,
+            "correction": 0,
+            "sensitive": 0,
+            "uncertain": 0
+          },
+          "sensitiveExclusionCount": 0,
+          "staleExclusionCount": 1,
+          "warnings": [
+            "1 stale fact(s) excluded."
+          ]
+        },
+        {
+          "role": "merge",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 367,
+          "budgetTokens": 1800,
+          "budgetUtilization": 0.2039,
+          "includedRegionCount": 11,
+          "excludedRegionCount": 5,
+          "includedRegions": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "claim",
+            "patch_plan",
+            "patch_draft",
+            "verifier_result",
+            "test_signal",
+            "conflict",
+            "merge_decision"
+          ],
+          "excludedRegions": [
+            "repo_facts",
+            "patch_intent",
+            "role_view",
+            "remask_request",
+            "final_result"
+          ],
+          "includedFactCount": 2,
+          "excludedFactCount": 0,
+          "includedFactKinds": {
+            "current": 0,
+            "stale": 1,
+            "correction": 1,
+            "sensitive": 0,
+            "uncertain": 0
+          },
+          "excludedFactKinds": {
+            "current": 0,
+            "stale": 0,
+            "correction": 0,
+            "sensitive": 0,
+            "uncertain": 0
+          },
+          "sensitiveExclusionCount": 0,
+          "staleExclusionCount": 0,
+          "warnings": []
+        }
+      ]
+    }
+  ]
+}

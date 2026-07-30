@@ -135,6 +135,30 @@
     "report:live-mini-benchmark": "node scripts/live-mini-benchmark.cjs",
     "test:live-mini-benchmark-parser": "node scripts/live-mini-benchmark-parser-smoke.cjs",
     "test": "npm run test:smoke",
+    "test:governed-workspace": "npm run build && node scripts/governed-workspace-store-smoke.cjs && node scripts/run-bounded-task-smoke.cjs",
+    "test:runtime-events": "npm run build && node scripts/runtime-events-smoke.cjs && node scripts/run-bounded-task-smoke.cjs",
+    "test:run-controller": "npm run build && node scripts/run-controller-smoke.cjs && node scripts/run-bounded-task-smoke.cjs",
+    "test:execution-budgets": "npm run build && node scripts/execution-budget-smoke.cjs && node scripts/run-bounded-task-smoke.cjs",
+    "test:symbol-resolver": "npm run build && node scripts/symbol-resolver-smoke.cjs",
+    "test:e-lite-workspace-builder": "npm run build && node scripts/e-lite-workspace-builder-smoke.cjs",
+    "test:adaptive-one-hop-expansion": "npm run build && node scripts/adaptive-one-hop-expansion-smoke.cjs",
+    "test:benchmark-v2": "npm run build && node scripts/benchmark-v2-smoke.cjs",
+    "test:draft-pr-artifact": "npm run build && node scripts/draft-pr-artifact-smoke.cjs",
+    "test:github-publishing-adapter": "npm run build && node scripts/github-publishing-adapter-smoke.cjs",
+    "publish:draft-pr": "npm run build && node dist/apps/cli/src/publish-draft-pr.js",
+    "bounded-agent": "npm run build && node dist/apps/cli/src/bounded-agent.js",
+    "test:operator-workflow": "npm run build && node scripts/operator-workflow-smoke.cjs",
+    "test:production-executor": "npm run build && node scripts/production-executor-smoke.cjs && node scripts/production-executor-live-acceptance-smoke.cjs",
+    "test:production-executor-live": "npm run build && node scripts/production-executor-live.cjs",
+    "test:runpod-production-executor": "npm run build && node scripts/runpod-production-executor-smoke.cjs",
+    "test:runpod-executor-live": "npm run build && node scripts/runpod-executor-live.cjs",
+    "smoke:controlled-coding-pilot": "npm run build && node scripts/controlled-coding-pilot-smoke.cjs",
+    "run:controlled-coding-pilot-live": "npm run build && node scripts/controlled-coding-pilot.cjs",
+    "benchmark:v2": "npm run build && node dist/apps/cli/src/benchmark-v2.js",
+    "benchmark:real-repos:prepare": "npm run build && node dist/apps/cli/src/prepare-real-repositories.js",
+    "benchmark:real-repos": "npm run build && node dist/apps/cli/src/real-repository-benchmark.js",
+    "test:real-repository-benchmark": "npm run build && node scripts/real-repository-benchmark-smoke.cjs",
+    "test:real-repository-benchmark:acceptance": "npm run build && node scripts/real-repository-benchmark-acceptance.cjs",
     "report:compare-live-mini-benchmark": "node scripts/compare-live-mini-benchmarks.cjs",
     "test:live-mini-benchmark-comparison": "node scripts/compare-live-mini-benchmarks-smoke.cjs",
     "test:dream-openai-server-syntax": "python3 -m py_compile scripts/dream-openai-server.py",
@@ -273,5 +297,8 @@
   "devDependencies": {
     "@types/node": "^25.9.3",
     "typescript": "^5.6.3"
+  },
+  "dependencies": {
+    "openai": "^7.1.0"
   }
 }

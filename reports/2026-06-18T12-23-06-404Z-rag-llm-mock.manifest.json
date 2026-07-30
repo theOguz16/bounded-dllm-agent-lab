@@ -1,0 +1,32 @@
+{
+  "runId": "2026-06-18T12-23-06-404Z-rag-llm-mock",
+  "suiteName": "demo-bounded-context-v1",
+  "architectureName": "rag-llm-mock",
+  "engineName": "rag-llm-mock",
+  "modelName": "mock-dllm",
+  "modelVersion": "0.1.0",
+  "seed": 0,
+  "maxAttempts": 2,
+  "maskPolicyVersion": "role-mask-v1",
+  "gitCommit": "8c8bbe4101ea4b9d4c28cfce9260b9ae6efbfd0b",
+  "hardware": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "cpuCount": 10,
+    "totalMemoryMb": 16384
+  },
+  "createdAt": "2026-06-18T12:23:06.404Z",
+  "caseCount": 50,
+  "reportPaths": {
+    "jsonPath": "reports/2026-06-18T12-23-06-404Z-rag-llm-mock.json",
+    "markdownPath": "reports/2026-06-18T12-23-06-404Z-rag-llm-mock.md",
+    "manifestPath": "reports/2026-06-18T12-23-06-404Z-rag-llm-mock.manifest.json"
+  },
+  "summary": {
+    "taskSuccessRate": 1,
+    "scopeDriftRate": 0,
+    "sensitiveLeakageRate": 0,
+    "evidenceCoverage": 1,
+    "traceCompletenessRate": 1
+  }
+}

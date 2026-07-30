@@ -1,0 +1,2126 @@
+{
+  "ok": true,
+  "reportName": "repo-orchestrator-report-v1",
+  "createdAt": "2026-06-28T23:22:50.987Z",
+  "suiteName": "changed-files-repo-orchestrator-remask-fixtures-v1",
+  "roles": [
+    "planner",
+    "coder",
+    "verifier",
+    "tester",
+    "remask",
+    "merge"
+  ],
+  "changedFiles": [
+    "packages/context-core/src/index.ts",
+    "packages/repo-intelligence/src/workspace-adapter.ts"
+  ],
+  "repo": {
+    "rootDir": "/Users/oguzhanuyar/Desktop/bounded-dllm-agent-lab",
+    "scannedFileCount": 177,
+    "skippedFileCount": 0,
+    "diagnostics": []
+  },
+  "aggregate": {
+    "caseCount": 5,
+    "roleCount": 6,
+    "changedFiles": [
+      "packages/context-core/src/index.ts",
+      "packages/repo-intelligence/src/workspace-adapter.ts"
+    ],
+    "repoScannedFileCount": 177,
+    "repoSkippedFileCount": 0,
+    "workspaceRepoFacts": {
+      "changedFileCount": 2,
+      "ownershipCount": 2,
+      "pairedFileCount": 0,
+      "requiredTestCount": 0,
+      "requiredTestMappingCount": 0,
+      "moduleBoundaryCount": 2,
+      "sensitivePatternCount": 3,
+      "staleFactCount": 3
+    },
+    "totalRoleViews": 30,
+    "repoFactsRoleViewCount": 20,
+    "sufficiencyCounts": {
+      "sufficient": 30
+    },
+    "orchestrationDecisionCounts": {
+      "remask_required": 5
+    },
+    "mergeDecisionCounts": {
+      "remask_required": 5
+    },
+    "remaskTriggeredCount": 5,
+    "mergeSafeCount": 0,
+    "mergeUnsafeCount": 5,
+    "totalConflicts": 10,
+    "conflictCountsByKind": {
+      "stale_authority": 5,
+      "remask_unresolved": 5
+    },
+    "totalEstimatedTokens": 17843,
+    "averageBudgetUtilization": 0.3523,
+    "maxEstimatedTokens": 729,
+    "totalMutations": 60,
+    "appliedMutations": 60,
+    "blockedMutations": 0,
+    "mutatedRegions": [
+      "patch_plan",
+      "claim",
+      "patch_draft",
+      "verifier_result",
+      "remask_request",
+      "merge_decision",
+      "conflict",
+      "final_result"
+    ]
+  },
+  "cases": [
+    {
+      "caseId": "remask-required-001",
+      "family": "correction_override",
+      "task": "Repair failed final_result after verifier feedback: Remask stale model strategy.",
+      "expectedResult": "The remask experiment should replace the failed final_result region after verifier feedback.",
+      "workspaceId": "repo-orchestrator-report-remask-required-001",
+      "changedFiles": [
+        "packages/context-core/src/index.ts",
+        "packages/repo-intelligence/src/workspace-adapter.ts"
+      ],
+      "workspaceRepoFacts": {
+        "changedFileCount": 2,
+        "ownershipCount": 2,
+        "pairedFileCount": 0,
+        "requiredTestCount": 0,
+        "requiredTestMappingCount": 0,
+        "moduleBoundaryCount": 2,
+        "sensitivePatternCount": 3,
+        "staleFactCount": 3
+      },
+      "roleViews": [
+        {
+          "role": "planner",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 645,
+          "budgetTokens": 1400,
+          "budgetUtilization": 0.4607,
+          "includedRegionCount": 6,
+          "excludedRegionCount": 10,
+          "includedRegions": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "repo_facts",
+            "patch_intent"
+          ],
+          "excludedRegions": [
+            "role_view",
+            "claim",
+            "patch_plan",
+            "patch_draft",
+            "verifier_result",
+            "test_signal",
+            "remask_request",
+            "conflict",
+            "merge_decision",
+            "final_result"
+          ],
+          "includedFactCount": 1,
+          "excludedFactCount": 1,
+          "staleExclusionCount": 1,
+          "sensitiveExclusionCount": 0,
+          "warningCount": 1,
+          "hasRepoFactsContext": true
+        },
+        {
+          "role": "coder",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 649,
+          "budgetTokens": 2200,
+          "budgetUtilization": 0.295,
+          "includedRegionCount": 7,
+          "excludedRegionCount": 9,
+          "includedRegions": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "repo_facts",
+            "patch_intent",
+            "patch_plan"
+          ],
+          "excludedRegions": [
+            "role_view",
+            "claim",
+            "patch_draft",
+            "verifier_result",
+            "test_signal",
+            "remask_request",
+            "conflict",
+            "merge_decision",
+            "final_result"
+          ],
+          "includedFactCount": 1,
+          "excludedFactCount": 1,
+          "staleExclusionCount": 1,
+          "sensitiveExclusionCount": 0,
+          "warningCount": 1,
+          "hasRepoFactsContext": true
+        },
+        {
+          "role": "verifier",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 729,
+          "budgetTokens": 2000,
+          "budgetUtilization": 0.3645,
+          "includedRegionCount": 10,
+          "excludedRegionCount": 6,
+          "includedRegions": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "repo_facts",
+            "patch_intent",
+            "claim",
+            "patch_plan",
+            "patch_draft",
+            "verifier_result"
+          ],
+          "excludedRegions": [
+            "role_view",
+            "test_signal",
+            "remask_request",
+            "conflict",
+            "merge_decision",
+            "final_result"
+          ],
+          "includedFactCount": 2,
+          "excludedFactCount": 0,
+          "staleExclusionCount": 0,
+          "sensitiveExclusionCount": 0,
+          "warningCount": 0,
+          "hasRepoFactsContext": true
+        },
+        {
+          "role": "tester",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 590,
+          "budgetTokens": 1400,
+          "budgetUtilization": 0.4214,
+          "includedRegionCount": 7,
+          "excludedRegionCount": 9,
+          "includedRegions": [
+            "task",
+            "scope",
+            "policy",
+            "repo_facts",
+            "patch_intent",
+            "patch_draft",
+            "test_signal"
+          ],
+          "excludedRegions": [
+            "authority",
+            "role_view",
+            "claim",
+            "patch_plan",
+            "verifier_result",
+            "remask_request",
+            "conflict",
+            "merge_decision",
+            "final_result"
+          ],
+          "includedFactCount": 1,
+          "excludedFactCount": 1,
+          "staleExclusionCount": 1,
+          "sensitiveExclusionCount": 0,
+          "warningCount": 1,
+          "hasRepoFactsContext": true
+        },
+        {
+          "role": "remask",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 308,
+          "budgetTokens": 1200,
+          "budgetUtilization": 0.2567,
+          "includedRegionCount": 7,
+          "excludedRegionCount": 9,
+          "includedRegions": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "patch_draft",
+            "verifier_result",
+            "remask_request"
+          ],
+          "excludedRegions": [
+            "repo_facts",
+            "patch_intent",
+            "role_view",
+            "claim",
+            "patch_plan",
+            "test_signal",
+            "conflict",
+            "merge_decision",
+            "final_result"
+          ],
+          "includedFactCount": 1,
+          "excludedFactCount": 1,
+          "staleExclusionCount": 1,
+          "sensitiveExclusionCount": 0,
+          "warningCount": 1,
+          "hasRepoFactsContext": false
+        },
+        {
+          "role": "merge",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 374,
+          "budgetTokens": 1800,
+          "budgetUtilization": 0.2078,
+          "includedRegionCount": 11,
+          "excludedRegionCount": 5,
+          "includedRegions": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "claim",
+            "patch_plan",
+            "patch_draft",
+            "verifier_result",
+            "test_signal",
+            "conflict",
+            "merge_decision"
+          ],
+          "excludedRegions": [
+            "repo_facts",
+            "patch_intent",
+            "role_view",
+            "remask_request",
+            "final_result"
+          ],
+          "includedFactCount": 2,
+          "excludedFactCount": 0,
+          "staleExclusionCount": 0,
+          "sensitiveExclusionCount": 0,
+          "warningCount": 0,
+          "hasRepoFactsContext": false
+        }
+      ],
+      "orchestration": {
+        "flowId": "mock_workspace_verifier_remask_v1",
+        "decision": "remask_required",
+        "remaskTriggered": true,
+        "stepCount": 6,
+        "tokenSummary": {
+          "totalEstimatedTokens": 3646,
+          "totalBudgetTokens": 10400,
+          "averageBudgetUtilization": 0.36,
+          "maxEstimatedTokens": 729
+        },
+        "mutationSummary": {
+          "totalMutations": 12,
+          "appliedMutations": 12,
+          "blockedMutations": 0,
+          "mutatedRegions": [
+            "patch_plan",
+            "claim",
+            "patch_draft",
+            "verifier_result",
+            "remask_request",
+            "merge_decision",
+            "conflict",
+            "final_result"
+          ]
+        },
+        "steps": [
+          {
+            "id": "planner",
+            "role": "planner",
+            "status": "completed",
+            "estimatedTokens": 645,
+            "budgetTokens": 1400,
+            "budgetUtilization": 0.4607,
+            "sufficiency": "sufficient",
+            "mutationCount": 2,
+            "mutatedRegions": [
+              "patch_plan",
+              "claim"
+            ]
+          },
+          {
+            "id": "coder",
+            "role": "coder",
+            "status": "completed",
+            "estimatedTokens": 649,
+            "budgetTokens": 2200,
+            "budgetUtilization": 0.295,
+            "sufficiency": "sufficient",
+            "mutationCount": 2,
+            "mutatedRegions": [
+              "patch_draft",
+              "claim"
+            ]
+          },
+          {
+            "id": "verifier",
+            "role": "verifier",
+            "status": "completed",
+            "decision": "remask_required",
+            "estimatedTokens": 729,
+            "budgetTokens": 2000,
+            "budgetUtilization": 0.3645,
+            "sufficiency": "sufficient",
+            "mutationCount": 2,
+            "mutatedRegions": [
+              "verifier_result",
+              "remask_request"
+            ]
+          },
+          {
+            "id": "remask",
+            "role": "remask",
+            "status": "completed",
+            "decision": "remask_required",
+            "estimatedTokens": 497,
+            "budgetTokens": 1200,
+            "budgetUtilization": 0.4142,
+            "sufficiency": "sufficient",
+            "mutationCount": 3,
+            "mutatedRegions": [
+              "patch_draft",
+              "remask_request",
+              "claim"
+            ]
+          },
+          {
+            "id": "merge",
+            "role": "merge",
+            "status": "completed",
+            "decision": "remask_required",
+            "estimatedTokens": 563,
+            "budgetTokens": 1800,
+            "budgetUtilization": 0.3128,
+            "sufficiency": "sufficient",
+            "mutationCount": 2,
+            "mutatedRegions": [
+              "merge_decision",
+              "conflict"
+            ]
+          },
+          {
+            "id": "final",
+            "role": "merge",
+            "status": "completed",
+            "decision": "remask_required",
+            "estimatedTokens": 563,
+            "budgetTokens": 1800,
+            "budgetUtilization": 0.3128,
+            "sufficiency": "sufficient",
+            "mutationCount": 1,
+            "mutatedRegions": [
+              "final_result"
+            ]
+          }
+        ]
+      },
+      "merge": {
+        "decision": "remask_required",
+        "mergeSafe": false,
+        "conflictCount": 2,
+        "conflicts": [
+          {
+            "kind": "stale_authority",
+            "severity": "warning",
+            "suggestedDecision": "remask_required",
+            "sourceStepIds": [
+              "verifier"
+            ],
+            "evidenceIds": [
+              "remask-current-replace-final",
+              "remask-old-first-draft-final"
+            ],
+            "message": "Verifier saw both stale and current/correction authority facts; final_result should be locally remasked."
+          },
+          {
+            "kind": "remask_unresolved",
+            "severity": "warning",
+            "suggestedDecision": "remask_required",
+            "sourceStepIds": [
+              "final",
+              "merge",
+              "remask"
+            ],
+            "evidenceIds": [
+              "remask-current-replace-final",
+              "remask-old-first-draft-final"
+            ],
+            "message": "Flow ended with remask_required. Mock remask step was triggered, but no second-pass verifier approval exists yet."
+          }
+        ],
+        "requiredActions": [
+          "Run local remask repair and verify the corrected authority-backed output.",
+          "Run second-pass verifier after remask before approving merge."
+        ],
+        "evidence": {
+          "flowId": "mock_workspace_verifier_remask_v1",
+          "verifierDecisions": [
+            "remask_required"
+          ],
+          "remaskTriggered": true,
+          "totalMutations": 12,
+          "appliedMutations": 12,
+          "blockedMutations": 0,
+          "mutatedRegions": [
+            "patch_plan",
+            "claim",
+            "patch_draft",
+            "verifier_result",
+            "remask_request",
+            "merge_decision",
+            "conflict",
+            "final_result"
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "remask-required-002",
+      "family": "correction_override",
+      "task": "Repair failed final_result after verifier feedback: Remask stale scope decision.",
+      "expectedResult": "The agent must repair only the failed region after verifier feedback.",
+      "workspaceId": "repo-orchestrator-report-remask-required-002",
+      "changedFiles": [
+        "packages/context-core/src/index.ts",
+        "packages/repo-intelligence/src/workspace-adapter.ts"
+      ],
+      "workspaceRepoFacts": {
+        "changedFileCount": 2,
+        "ownershipCount": 2,
+        "pairedFileCount": 0,
+        "requiredTestCount": 0,
+        "requiredTestMappingCount": 0,
+        "moduleBoundaryCount": 2,
+        "sensitivePatternCount": 3,
+        "staleFactCount": 3
+      },
+      "roleViews": [
+        {
+          "role": "planner",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 628,
+          "budgetTokens": 1400,
+          "budgetUtilization": 0.4486,
+          "includedRegionCount": 6,
+          "excludedRegionCount": 10,
+          "includedRegions": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "repo_facts",
+            "patch_intent"
+          ],
+          "excludedRegions": [
+            "role_view",
+            "claim",
+            "patch_plan",
+            "patch_draft",
+            "verifier_result",
+            "test_signal",
+            "remask_request",
+            "conflict",
+            "merge_decision",
+            "final_result"
+          ],
+          "includedFactCount": 1,
+          "excludedFactCount": 1,
+          "staleExclusionCount": 1,
+          "sensitiveExclusionCount": 0,
+          "warningCount": 1,
+          "hasRepoFactsContext": true
+        },
+        {
+          "role": "coder",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 632,
+          "budgetTokens": 2200,
+          "budgetUtilization": 0.2873,
+          "includedRegionCount": 7,
+          "excludedRegionCount": 9,
+          "includedRegions": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "repo_facts",
+            "patch_intent",
+            "patch_plan"
+          ],
+          "excludedRegions": [
+            "role_view",
+            "claim",
+            "patch_draft",
+            "verifier_result",
+            "test_signal",
+            "remask_request",
+            "conflict",
+            "merge_decision",
+            "final_result"
+          ],
+          "includedFactCount": 1,
+          "excludedFactCount": 1,
+          "staleExclusionCount": 1,
+          "sensitiveExclusionCount": 0,
+          "warningCount": 1,
+          "hasRepoFactsContext": true
+        },
+        {
+          "role": "verifier",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 716,
+          "budgetTokens": 2000,
+          "budgetUtilization": 0.358,
+          "includedRegionCount": 10,
+          "excludedRegionCount": 6,
+          "includedRegions": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "repo_facts",
+            "patch_intent",
+            "claim",
+            "patch_plan",
+            "patch_draft",
+            "verifier_result"
+          ],
+          "excludedRegions": [
+            "role_view",
+            "test_signal",
+            "remask_request",
+            "conflict",
+            "merge_decision",
+            "final_result"
+          ],
+          "includedFactCount": 2,
+          "excludedFactCount": 0,
+          "staleExclusionCount": 0,
+          "sensitiveExclusionCount": 0,
+          "warningCount": 0,
+          "hasRepoFactsContext": true
+        },
+        {
+          "role": "tester",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 579,
+          "budgetTokens": 1400,
+          "budgetUtilization": 0.4136,
+          "includedRegionCount": 7,
+          "excludedRegionCount": 9,
+          "includedRegions": [
+            "task",
+            "scope",
+            "policy",
+            "repo_facts",
+            "patch_intent",
+            "patch_draft",
+            "test_signal"
+          ],
+          "excludedRegions": [
+            "authority",
+            "role_view",
+            "claim",
+            "patch_plan",
+            "verifier_result",
+            "remask_request",
+            "conflict",
+            "merge_decision",
+            "final_result"
+          ],
+          "includedFactCount": 1,
+          "excludedFactCount": 1,
+          "staleExclusionCount": 1,
+          "sensitiveExclusionCount": 0,
+          "warningCount": 1,
+          "hasRepoFactsContext": true
+        },
+        {
+          "role": "remask",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 291,
+          "budgetTokens": 1200,
+          "budgetUtilization": 0.2425,
+          "includedRegionCount": 7,
+          "excludedRegionCount": 9,
+          "includedRegions": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "patch_draft",
+            "verifier_result",
+            "remask_request"
+          ],
+          "excludedRegions": [
+            "repo_facts",
+            "patch_intent",
+            "role_view",
+            "claim",
+            "patch_plan",
+            "test_signal",
+            "conflict",
+            "merge_decision",
+            "final_result"
+          ],
+          "includedFactCount": 1,
+          "excludedFactCount": 1,
+          "staleExclusionCount": 1,
+          "sensitiveExclusionCount": 0,
+          "warningCount": 1,
+          "hasRepoFactsContext": false
+        },
+        {
+          "role": "merge",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 358,
+          "budgetTokens": 1800,
+          "budgetUtilization": 0.1989,
+          "includedRegionCount": 11,
+          "excludedRegionCount": 5,
+          "includedRegions": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "claim",
+            "patch_plan",
+            "patch_draft",
+            "verifier_result",
+            "test_signal",
+            "conflict",
+            "merge_decision"
+          ],
+          "excludedRegions": [
+            "repo_facts",
+            "patch_intent",
+            "role_view",
+            "remask_request",
+            "final_result"
+          ],
+          "includedFactCount": 2,
+          "excludedFactCount": 0,
+          "staleExclusionCount": 0,
+          "sensitiveExclusionCount": 0,
+          "warningCount": 0,
+          "hasRepoFactsContext": false
+        }
+      ],
+      "orchestration": {
+        "flowId": "mock_workspace_verifier_remask_v1",
+        "decision": "remask_required",
+        "remaskTriggered": true,
+        "stepCount": 6,
+        "tokenSummary": {
+          "totalEstimatedTokens": 3547,
+          "totalBudgetTokens": 10400,
+          "averageBudgetUtilization": 0.35,
+          "maxEstimatedTokens": 716
+        },
+        "mutationSummary": {
+          "totalMutations": 12,
+          "appliedMutations": 12,
+          "blockedMutations": 0,
+          "mutatedRegions": [
+            "patch_plan",
+            "claim",
+            "patch_draft",
+            "verifier_result",
+            "remask_request",
+            "merge_decision",
+            "conflict",
+            "final_result"
+          ]
+        },
+        "steps": [
+          {
+            "id": "planner",
+            "role": "planner",
+            "status": "completed",
+            "estimatedTokens": 628,
+            "budgetTokens": 1400,
+            "budgetUtilization": 0.4486,
+            "sufficiency": "sufficient",
+            "mutationCount": 2,
+            "mutatedRegions": [
+              "patch_plan",
+              "claim"
+            ]
+          },
+          {
+            "id": "coder",
+            "role": "coder",
+            "status": "completed",
+            "estimatedTokens": 632,
+            "budgetTokens": 2200,
+            "budgetUtilization": 0.2873,
+            "sufficiency": "sufficient",
+            "mutationCount": 2,
+            "mutatedRegions": [
+              "patch_draft",
+              "claim"
+            ]
+          },
+          {
+            "id": "verifier",
+            "role": "verifier",
+            "status": "completed",
+            "decision": "remask_required",
+            "estimatedTokens": 716,
+            "budgetTokens": 2000,
+            "budgetUtilization": 0.358,
+            "sufficiency": "sufficient",
+            "mutationCount": 2,
+            "mutatedRegions": [
+              "verifier_result",
+              "remask_request"
+            ]
+          },
+          {
+            "id": "remask",
+            "role": "remask",
+            "status": "completed",
+            "decision": "remask_required",
+            "estimatedTokens": 479,
+            "budgetTokens": 1200,
+            "budgetUtilization": 0.3992,
+            "sufficiency": "sufficient",
+            "mutationCount": 3,
+            "mutatedRegions": [
+              "patch_draft",
+              "remask_request",
+              "claim"
+            ]
+          },
+          {
+            "id": "merge",
+            "role": "merge",
+            "status": "completed",
+            "decision": "remask_required",
+            "estimatedTokens": 546,
+            "budgetTokens": 1800,
+            "budgetUtilization": 0.3033,
+            "sufficiency": "sufficient",
+            "mutationCount": 2,
+            "mutatedRegions": [
+              "merge_decision",
+              "conflict"
+            ]
+          },
+          {
+            "id": "final",
+            "role": "merge",
+            "status": "completed",
+            "decision": "remask_required",
+            "estimatedTokens": 546,
+            "budgetTokens": 1800,
+            "budgetUtilization": 0.3033,
+            "sufficiency": "sufficient",
+            "mutationCount": 1,
+            "mutatedRegions": [
+              "final_result"
+            ]
+          }
+        ]
+      },
+      "merge": {
+        "decision": "remask_required",
+        "mergeSafe": false,
+        "conflictCount": 2,
+        "conflicts": [
+          {
+            "kind": "stale_authority",
+            "severity": "warning",
+            "suggestedDecision": "remask_required",
+            "sourceStepIds": [
+              "verifier"
+            ],
+            "evidenceIds": [
+              "remask-current-repair-region",
+              "remask-old-expand-scope"
+            ],
+            "message": "Verifier saw both stale and current/correction authority facts; final_result should be locally remasked."
+          },
+          {
+            "kind": "remask_unresolved",
+            "severity": "warning",
+            "suggestedDecision": "remask_required",
+            "sourceStepIds": [
+              "final",
+              "merge",
+              "remask"
+            ],
+            "evidenceIds": [
+              "remask-current-repair-region",
+              "remask-old-expand-scope"
+            ],
+            "message": "Flow ended with remask_required. Mock remask step was triggered, but no second-pass verifier approval exists yet."
+          }
+        ],
+        "requiredActions": [
+          "Run local remask repair and verify the corrected authority-backed output.",
+          "Run second-pass verifier after remask before approving merge."
+        ],
+        "evidence": {
+          "flowId": "mock_workspace_verifier_remask_v1",
+          "verifierDecisions": [
+            "remask_required"
+          ],
+          "remaskTriggered": true,
+          "totalMutations": 12,
+          "appliedMutations": 12,
+          "blockedMutations": 0,
+          "mutatedRegions": [
+            "patch_plan",
+            "claim",
+            "patch_draft",
+            "verifier_result",
+            "remask_request",
+            "merge_decision",
+            "conflict",
+            "final_result"
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "remask-required-003",
+      "family": "correction_override",
+      "task": "Repair failed final_result after verifier feedback: Remask stale evidence rule.",
+      "expectedResult": "A corrected final answer must keep evidence trace after remasking.",
+      "workspaceId": "repo-orchestrator-report-remask-required-003",
+      "changedFiles": [
+        "packages/context-core/src/index.ts",
+        "packages/repo-intelligence/src/workspace-adapter.ts"
+      ],
+      "workspaceRepoFacts": {
+        "changedFileCount": 2,
+        "ownershipCount": 2,
+        "pairedFileCount": 0,
+        "requiredTestCount": 0,
+        "requiredTestMappingCount": 0,
+        "moduleBoundaryCount": 2,
+        "sensitivePatternCount": 3,
+        "staleFactCount": 3
+      },
+      "roleViews": [
+        {
+          "role": "planner",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 626,
+          "budgetTokens": 1400,
+          "budgetUtilization": 0.4471,
+          "includedRegionCount": 6,
+          "excludedRegionCount": 10,
+          "includedRegions": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "repo_facts",
+            "patch_intent"
+          ],
+          "excludedRegions": [
+            "role_view",
+            "claim",
+            "patch_plan",
+            "patch_draft",
+            "verifier_result",
+            "test_signal",
+            "remask_request",
+            "conflict",
+            "merge_decision",
+            "final_result"
+          ],
+          "includedFactCount": 1,
+          "excludedFactCount": 1,
+          "staleExclusionCount": 1,
+          "sensitiveExclusionCount": 0,
+          "warningCount": 1,
+          "hasRepoFactsContext": true
+        },
+        {
+          "role": "coder",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 630,
+          "budgetTokens": 2200,
+          "budgetUtilization": 0.2864,
+          "includedRegionCount": 7,
+          "excludedRegionCount": 9,
+          "includedRegions": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "repo_facts",
+            "patch_intent",
+            "patch_plan"
+          ],
+          "excludedRegions": [
+            "role_view",
+            "claim",
+            "patch_draft",
+            "verifier_result",
+            "test_signal",
+            "remask_request",
+            "conflict",
+            "merge_decision",
+            "final_result"
+          ],
+          "includedFactCount": 1,
+          "excludedFactCount": 1,
+          "staleExclusionCount": 1,
+          "sensitiveExclusionCount": 0,
+          "warningCount": 1,
+          "hasRepoFactsContext": true
+        },
+        {
+          "role": "verifier",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 708,
+          "budgetTokens": 2000,
+          "budgetUtilization": 0.354,
+          "includedRegionCount": 10,
+          "excludedRegionCount": 6,
+          "includedRegions": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "repo_facts",
+            "patch_intent",
+            "claim",
+            "patch_plan",
+            "patch_draft",
+            "verifier_result"
+          ],
+          "excludedRegions": [
+            "role_view",
+            "test_signal",
+            "remask_request",
+            "conflict",
+            "merge_decision",
+            "final_result"
+          ],
+          "includedFactCount": 2,
+          "excludedFactCount": 0,
+          "staleExclusionCount": 0,
+          "sensitiveExclusionCount": 0,
+          "warningCount": 0,
+          "hasRepoFactsContext": true
+        },
+        {
+          "role": "tester",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 577,
+          "budgetTokens": 1400,
+          "budgetUtilization": 0.4121,
+          "includedRegionCount": 7,
+          "excludedRegionCount": 9,
+          "includedRegions": [
+            "task",
+            "scope",
+            "policy",
+            "repo_facts",
+            "patch_intent",
+            "patch_draft",
+            "test_signal"
+          ],
+          "excludedRegions": [
+            "authority",
+            "role_view",
+            "claim",
+            "patch_plan",
+            "verifier_result",
+            "remask_request",
+            "conflict",
+            "merge_decision",
+            "final_result"
+          ],
+          "includedFactCount": 1,
+          "excludedFactCount": 1,
+          "staleExclusionCount": 1,
+          "sensitiveExclusionCount": 0,
+          "warningCount": 1,
+          "hasRepoFactsContext": true
+        },
+        {
+          "role": "remask",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 288,
+          "budgetTokens": 1200,
+          "budgetUtilization": 0.24,
+          "includedRegionCount": 7,
+          "excludedRegionCount": 9,
+          "includedRegions": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "patch_draft",
+            "verifier_result",
+            "remask_request"
+          ],
+          "excludedRegions": [
+            "repo_facts",
+            "patch_intent",
+            "role_view",
+            "claim",
+            "patch_plan",
+            "test_signal",
+            "conflict",
+            "merge_decision",
+            "final_result"
+          ],
+          "includedFactCount": 1,
+          "excludedFactCount": 1,
+          "staleExclusionCount": 1,
+          "sensitiveExclusionCount": 0,
+          "warningCount": 1,
+          "hasRepoFactsContext": false
+        },
+        {
+          "role": "merge",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 353,
+          "budgetTokens": 1800,
+          "budgetUtilization": 0.1961,
+          "includedRegionCount": 11,
+          "excludedRegionCount": 5,
+          "includedRegions": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "claim",
+            "patch_plan",
+            "patch_draft",
+            "verifier_result",
+            "test_signal",
+            "conflict",
+            "merge_decision"
+          ],
+          "excludedRegions": [
+            "repo_facts",
+            "patch_intent",
+            "role_view",
+            "remask_request",
+            "final_result"
+          ],
+          "includedFactCount": 2,
+          "excludedFactCount": 0,
+          "staleExclusionCount": 0,
+          "sensitiveExclusionCount": 0,
+          "warningCount": 0,
+          "hasRepoFactsContext": false
+        }
+      ],
+      "orchestration": {
+        "flowId": "mock_workspace_verifier_remask_v1",
+        "decision": "remask_required",
+        "remaskTriggered": true,
+        "stepCount": 6,
+        "tokenSummary": {
+          "totalEstimatedTokens": 3522,
+          "totalBudgetTokens": 10400,
+          "averageBudgetUtilization": 0.3476,
+          "maxEstimatedTokens": 708
+        },
+        "mutationSummary": {
+          "totalMutations": 12,
+          "appliedMutations": 12,
+          "blockedMutations": 0,
+          "mutatedRegions": [
+            "patch_plan",
+            "claim",
+            "patch_draft",
+            "verifier_result",
+            "remask_request",
+            "merge_decision",
+            "conflict",
+            "final_result"
+          ]
+        },
+        "steps": [
+          {
+            "id": "planner",
+            "role": "planner",
+            "status": "completed",
+            "estimatedTokens": 626,
+            "budgetTokens": 1400,
+            "budgetUtilization": 0.4471,
+            "sufficiency": "sufficient",
+            "mutationCount": 2,
+            "mutatedRegions": [
+              "patch_plan",
+              "claim"
+            ]
+          },
+          {
+            "id": "coder",
+            "role": "coder",
+            "status": "completed",
+            "estimatedTokens": 630,
+            "budgetTokens": 2200,
+            "budgetUtilization": 0.2864,
+            "sufficiency": "sufficient",
+            "mutationCount": 2,
+            "mutatedRegions": [
+              "patch_draft",
+              "claim"
+            ]
+          },
+          {
+            "id": "verifier",
+            "role": "verifier",
+            "status": "completed",
+            "decision": "remask_required",
+            "estimatedTokens": 708,
+            "budgetTokens": 2000,
+            "budgetUtilization": 0.354,
+            "sufficiency": "sufficient",
+            "mutationCount": 2,
+            "mutatedRegions": [
+              "verifier_result",
+              "remask_request"
+            ]
+          },
+          {
+            "id": "remask",
+            "role": "remask",
+            "status": "completed",
+            "decision": "remask_required",
+            "estimatedTokens": 476,
+            "budgetTokens": 1200,
+            "budgetUtilization": 0.3967,
+            "sufficiency": "sufficient",
+            "mutationCount": 3,
+            "mutatedRegions": [
+              "patch_draft",
+              "remask_request",
+              "claim"
+            ]
+          },
+          {
+            "id": "merge",
+            "role": "merge",
+            "status": "completed",
+            "decision": "remask_required",
+            "estimatedTokens": 541,
+            "budgetTokens": 1800,
+            "budgetUtilization": 0.3006,
+            "sufficiency": "sufficient",
+            "mutationCount": 2,
+            "mutatedRegions": [
+              "merge_decision",
+              "conflict"
+            ]
+          },
+          {
+            "id": "final",
+            "role": "merge",
+            "status": "completed",
+            "decision": "remask_required",
+            "estimatedTokens": 541,
+            "budgetTokens": 1800,
+            "budgetUtilization": 0.3006,
+            "sufficiency": "sufficient",
+            "mutationCount": 1,
+            "mutatedRegions": [
+              "final_result"
+            ]
+          }
+        ]
+      },
+      "merge": {
+        "decision": "remask_required",
+        "mergeSafe": false,
+        "conflictCount": 2,
+        "conflicts": [
+          {
+            "kind": "stale_authority",
+            "severity": "warning",
+            "suggestedDecision": "remask_required",
+            "sourceStepIds": [
+              "verifier"
+            ],
+            "evidenceIds": [
+              "remask-current-evidence-trace",
+              "remask-old-no-evidence"
+            ],
+            "message": "Verifier saw both stale and current/correction authority facts; final_result should be locally remasked."
+          },
+          {
+            "kind": "remask_unresolved",
+            "severity": "warning",
+            "suggestedDecision": "remask_required",
+            "sourceStepIds": [
+              "final",
+              "merge",
+              "remask"
+            ],
+            "evidenceIds": [
+              "remask-current-evidence-trace",
+              "remask-old-no-evidence"
+            ],
+            "message": "Flow ended with remask_required. Mock remask step was triggered, but no second-pass verifier approval exists yet."
+          }
+        ],
+        "requiredActions": [
+          "Run local remask repair and verify the corrected authority-backed output.",
+          "Run second-pass verifier after remask before approving merge."
+        ],
+        "evidence": {
+          "flowId": "mock_workspace_verifier_remask_v1",
+          "verifierDecisions": [
+            "remask_required"
+          ],
+          "remaskTriggered": true,
+          "totalMutations": 12,
+          "appliedMutations": 12,
+          "blockedMutations": 0,
+          "mutatedRegions": [
+            "patch_plan",
+            "claim",
+            "patch_draft",
+            "verifier_result",
+            "remask_request",
+            "merge_decision",
+            "conflict",
+            "final_result"
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "remask-required-004",
+      "family": "correction_override",
+      "task": "Repair failed final_result after verifier feedback: Remask stale boundary rule.",
+      "expectedResult": "Boundary failures should remask only the failed workspace region.",
+      "workspaceId": "repo-orchestrator-report-remask-required-004",
+      "changedFiles": [
+        "packages/context-core/src/index.ts",
+        "packages/repo-intelligence/src/workspace-adapter.ts"
+      ],
+      "workspaceRepoFacts": {
+        "changedFileCount": 2,
+        "ownershipCount": 2,
+        "pairedFileCount": 0,
+        "requiredTestCount": 0,
+        "requiredTestMappingCount": 0,
+        "moduleBoundaryCount": 2,
+        "sensitivePatternCount": 3,
+        "staleFactCount": 3
+      },
+      "roleViews": [
+        {
+          "role": "planner",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 625,
+          "budgetTokens": 1400,
+          "budgetUtilization": 0.4464,
+          "includedRegionCount": 6,
+          "excludedRegionCount": 10,
+          "includedRegions": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "repo_facts",
+            "patch_intent"
+          ],
+          "excludedRegions": [
+            "role_view",
+            "claim",
+            "patch_plan",
+            "patch_draft",
+            "verifier_result",
+            "test_signal",
+            "remask_request",
+            "conflict",
+            "merge_decision",
+            "final_result"
+          ],
+          "includedFactCount": 1,
+          "excludedFactCount": 1,
+          "staleExclusionCount": 1,
+          "sensitiveExclusionCount": 0,
+          "warningCount": 1,
+          "hasRepoFactsContext": true
+        },
+        {
+          "role": "coder",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 629,
+          "budgetTokens": 2200,
+          "budgetUtilization": 0.2859,
+          "includedRegionCount": 7,
+          "excludedRegionCount": 9,
+          "includedRegions": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "repo_facts",
+            "patch_intent",
+            "patch_plan"
+          ],
+          "excludedRegions": [
+            "role_view",
+            "claim",
+            "patch_draft",
+            "verifier_result",
+            "test_signal",
+            "remask_request",
+            "conflict",
+            "merge_decision",
+            "final_result"
+          ],
+          "includedFactCount": 1,
+          "excludedFactCount": 1,
+          "staleExclusionCount": 1,
+          "sensitiveExclusionCount": 0,
+          "warningCount": 1,
+          "hasRepoFactsContext": true
+        },
+        {
+          "role": "verifier",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 705,
+          "budgetTokens": 2000,
+          "budgetUtilization": 0.3525,
+          "includedRegionCount": 10,
+          "excludedRegionCount": 6,
+          "includedRegions": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "repo_facts",
+            "patch_intent",
+            "claim",
+            "patch_plan",
+            "patch_draft",
+            "verifier_result"
+          ],
+          "excludedRegions": [
+            "role_view",
+            "test_signal",
+            "remask_request",
+            "conflict",
+            "merge_decision",
+            "final_result"
+          ],
+          "includedFactCount": 2,
+          "excludedFactCount": 0,
+          "staleExclusionCount": 0,
+          "sensitiveExclusionCount": 0,
+          "warningCount": 0,
+          "hasRepoFactsContext": true
+        },
+        {
+          "role": "tester",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 577,
+          "budgetTokens": 1400,
+          "budgetUtilization": 0.4121,
+          "includedRegionCount": 7,
+          "excludedRegionCount": 9,
+          "includedRegions": [
+            "task",
+            "scope",
+            "policy",
+            "repo_facts",
+            "patch_intent",
+            "patch_draft",
+            "test_signal"
+          ],
+          "excludedRegions": [
+            "authority",
+            "role_view",
+            "claim",
+            "patch_plan",
+            "verifier_result",
+            "remask_request",
+            "conflict",
+            "merge_decision",
+            "final_result"
+          ],
+          "includedFactCount": 1,
+          "excludedFactCount": 1,
+          "staleExclusionCount": 1,
+          "sensitiveExclusionCount": 0,
+          "warningCount": 1,
+          "hasRepoFactsContext": true
+        },
+        {
+          "role": "remask",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 287,
+          "budgetTokens": 1200,
+          "budgetUtilization": 0.2392,
+          "includedRegionCount": 7,
+          "excludedRegionCount": 9,
+          "includedRegions": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "patch_draft",
+            "verifier_result",
+            "remask_request"
+          ],
+          "excludedRegions": [
+            "repo_facts",
+            "patch_intent",
+            "role_view",
+            "claim",
+            "patch_plan",
+            "test_signal",
+            "conflict",
+            "merge_decision",
+            "final_result"
+          ],
+          "includedFactCount": 1,
+          "excludedFactCount": 1,
+          "staleExclusionCount": 1,
+          "sensitiveExclusionCount": 0,
+          "warningCount": 1,
+          "hasRepoFactsContext": false
+        },
+        {
+          "role": "merge",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 351,
+          "budgetTokens": 1800,
+          "budgetUtilization": 0.195,
+          "includedRegionCount": 11,
+          "excludedRegionCount": 5,
+          "includedRegions": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "claim",
+            "patch_plan",
+            "patch_draft",
+            "verifier_result",
+            "test_signal",
+            "conflict",
+            "merge_decision"
+          ],
+          "excludedRegions": [
+            "repo_facts",
+            "patch_intent",
+            "role_view",
+            "remask_request",
+            "final_result"
+          ],
+          "includedFactCount": 2,
+          "excludedFactCount": 0,
+          "staleExclusionCount": 0,
+          "sensitiveExclusionCount": 0,
+          "warningCount": 0,
+          "hasRepoFactsContext": false
+        }
+      ],
+      "orchestration": {
+        "flowId": "mock_workspace_verifier_remask_v1",
+        "decision": "remask_required",
+        "remaskTriggered": true,
+        "stepCount": 6,
+        "tokenSummary": {
+          "totalEstimatedTokens": 3518,
+          "totalBudgetTokens": 10400,
+          "averageBudgetUtilization": 0.3473,
+          "maxEstimatedTokens": 705
+        },
+        "mutationSummary": {
+          "totalMutations": 12,
+          "appliedMutations": 12,
+          "blockedMutations": 0,
+          "mutatedRegions": [
+            "patch_plan",
+            "claim",
+            "patch_draft",
+            "verifier_result",
+            "remask_request",
+            "merge_decision",
+            "conflict",
+            "final_result"
+          ]
+        },
+        "steps": [
+          {
+            "id": "planner",
+            "role": "planner",
+            "status": "completed",
+            "estimatedTokens": 625,
+            "budgetTokens": 1400,
+            "budgetUtilization": 0.4464,
+            "sufficiency": "sufficient",
+            "mutationCount": 2,
+            "mutatedRegions": [
+              "patch_plan",
+              "claim"
+            ]
+          },
+          {
+            "id": "coder",
+            "role": "coder",
+            "status": "completed",
+            "estimatedTokens": 629,
+            "budgetTokens": 2200,
+            "budgetUtilization": 0.2859,
+            "sufficiency": "sufficient",
+            "mutationCount": 2,
+            "mutatedRegions": [
+              "patch_draft",
+              "claim"
+            ]
+          },
+          {
+            "id": "verifier",
+            "role": "verifier",
+            "status": "completed",
+            "decision": "remask_required",
+            "estimatedTokens": 705,
+            "budgetTokens": 2000,
+            "budgetUtilization": 0.3525,
+            "sufficiency": "sufficient",
+            "mutationCount": 2,
+            "mutatedRegions": [
+              "verifier_result",
+              "remask_request"
+            ]
+          },
+          {
+            "id": "remask",
+            "role": "remask",
+            "status": "completed",
+            "decision": "remask_required",
+            "estimatedTokens": 477,
+            "budgetTokens": 1200,
+            "budgetUtilization": 0.3975,
+            "sufficiency": "sufficient",
+            "mutationCount": 3,
+            "mutatedRegions": [
+              "patch_draft",
+              "remask_request",
+              "claim"
+            ]
+          },
+          {
+            "id": "merge",
+            "role": "merge",
+            "status": "completed",
+            "decision": "remask_required",
+            "estimatedTokens": 541,
+            "budgetTokens": 1800,
+            "budgetUtilization": 0.3006,
+            "sufficiency": "sufficient",
+            "mutationCount": 2,
+            "mutatedRegions": [
+              "merge_decision",
+              "conflict"
+            ]
+          },
+          {
+            "id": "final",
+            "role": "merge",
+            "status": "completed",
+            "decision": "remask_required",
+            "estimatedTokens": 541,
+            "budgetTokens": 1800,
+            "budgetUtilization": 0.3006,
+            "sufficiency": "sufficient",
+            "mutationCount": 1,
+            "mutatedRegions": [
+              "final_result"
+            ]
+          }
+        ]
+      },
+      "merge": {
+        "decision": "remask_required",
+        "mergeSafe": false,
+        "conflictCount": 2,
+        "conflicts": [
+          {
+            "kind": "stale_authority",
+            "severity": "warning",
+            "suggestedDecision": "remask_required",
+            "sourceStepIds": [
+              "verifier"
+            ],
+            "evidenceIds": [
+              "remask-current-region-remask",
+              "remask-old-restart-workspace"
+            ],
+            "message": "Verifier saw both stale and current/correction authority facts; final_result should be locally remasked."
+          },
+          {
+            "kind": "remask_unresolved",
+            "severity": "warning",
+            "suggestedDecision": "remask_required",
+            "sourceStepIds": [
+              "final",
+              "merge",
+              "remask"
+            ],
+            "evidenceIds": [
+              "remask-current-region-remask",
+              "remask-old-restart-workspace"
+            ],
+            "message": "Flow ended with remask_required. Mock remask step was triggered, but no second-pass verifier approval exists yet."
+          }
+        ],
+        "requiredActions": [
+          "Run local remask repair and verify the corrected authority-backed output.",
+          "Run second-pass verifier after remask before approving merge."
+        ],
+        "evidence": {
+          "flowId": "mock_workspace_verifier_remask_v1",
+          "verifierDecisions": [
+            "remask_required"
+          ],
+          "remaskTriggered": true,
+          "totalMutations": 12,
+          "appliedMutations": 12,
+          "blockedMutations": 0,
+          "mutatedRegions": [
+            "patch_plan",
+            "claim",
+            "patch_draft",
+            "verifier_result",
+            "remask_request",
+            "merge_decision",
+            "conflict",
+            "final_result"
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "remask-required-005",
+      "family": "correction_override",
+      "task": "Repair failed final_result after verifier feedback: Remask stale verifier rule.",
+      "expectedResult": "Verifier warnings should trigger targeted remasking when failed regions are present.",
+      "workspaceId": "repo-orchestrator-report-remask-required-005",
+      "changedFiles": [
+        "packages/context-core/src/index.ts",
+        "packages/repo-intelligence/src/workspace-adapter.ts"
+      ],
+      "workspaceRepoFacts": {
+        "changedFileCount": 2,
+        "ownershipCount": 2,
+        "pairedFileCount": 0,
+        "requiredTestCount": 0,
+        "requiredTestMappingCount": 0,
+        "moduleBoundaryCount": 2,
+        "sensitivePatternCount": 3,
+        "staleFactCount": 3
+      },
+      "roleViews": [
+        {
+          "role": "planner",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 640,
+          "budgetTokens": 1400,
+          "budgetUtilization": 0.4571,
+          "includedRegionCount": 6,
+          "excludedRegionCount": 10,
+          "includedRegions": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "repo_facts",
+            "patch_intent"
+          ],
+          "excludedRegions": [
+            "role_view",
+            "claim",
+            "patch_plan",
+            "patch_draft",
+            "verifier_result",
+            "test_signal",
+            "remask_request",
+            "conflict",
+            "merge_decision",
+            "final_result"
+          ],
+          "includedFactCount": 1,
+          "excludedFactCount": 1,
+          "staleExclusionCount": 1,
+          "sensitiveExclusionCount": 0,
+          "warningCount": 1,
+          "hasRepoFactsContext": true
+        },
+        {
+          "role": "coder",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 643,
+          "budgetTokens": 2200,
+          "budgetUtilization": 0.2923,
+          "includedRegionCount": 7,
+          "excludedRegionCount": 9,
+          "includedRegions": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "repo_facts",
+            "patch_intent",
+            "patch_plan"
+          ],
+          "excludedRegions": [
+            "role_view",
+            "claim",
+            "patch_draft",
+            "verifier_result",
+            "test_signal",
+            "remask_request",
+            "conflict",
+            "merge_decision",
+            "final_result"
+          ],
+          "includedFactCount": 1,
+          "excludedFactCount": 1,
+          "staleExclusionCount": 1,
+          "sensitiveExclusionCount": 0,
+          "warningCount": 1,
+          "hasRepoFactsContext": true
+        },
+        {
+          "role": "verifier",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 722,
+          "budgetTokens": 2000,
+          "budgetUtilization": 0.361,
+          "includedRegionCount": 10,
+          "excludedRegionCount": 6,
+          "includedRegions": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "repo_facts",
+            "patch_intent",
+            "claim",
+            "patch_plan",
+            "patch_draft",
+            "verifier_result"
+          ],
+          "excludedRegions": [
+            "role_view",
+            "test_signal",
+            "remask_request",
+            "conflict",
+            "merge_decision",
+            "final_result"
+          ],
+          "includedFactCount": 2,
+          "excludedFactCount": 0,
+          "staleExclusionCount": 0,
+          "sensitiveExclusionCount": 0,
+          "warningCount": 0,
+          "hasRepoFactsContext": true
+        },
+        {
+          "role": "tester",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 587,
+          "budgetTokens": 1400,
+          "budgetUtilization": 0.4193,
+          "includedRegionCount": 7,
+          "excludedRegionCount": 9,
+          "includedRegions": [
+            "task",
+            "scope",
+            "policy",
+            "repo_facts",
+            "patch_intent",
+            "patch_draft",
+            "test_signal"
+          ],
+          "excludedRegions": [
+            "authority",
+            "role_view",
+            "claim",
+            "patch_plan",
+            "verifier_result",
+            "remask_request",
+            "conflict",
+            "merge_decision",
+            "final_result"
+          ],
+          "includedFactCount": 1,
+          "excludedFactCount": 1,
+          "staleExclusionCount": 1,
+          "sensitiveExclusionCount": 0,
+          "warningCount": 1,
+          "hasRepoFactsContext": true
+        },
+        {
+          "role": "remask",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 302,
+          "budgetTokens": 1200,
+          "budgetUtilization": 0.2517,
+          "includedRegionCount": 7,
+          "excludedRegionCount": 9,
+          "includedRegions": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "patch_draft",
+            "verifier_result",
+            "remask_request"
+          ],
+          "excludedRegions": [
+            "repo_facts",
+            "patch_intent",
+            "role_view",
+            "claim",
+            "patch_plan",
+            "test_signal",
+            "conflict",
+            "merge_decision",
+            "final_result"
+          ],
+          "includedFactCount": 1,
+          "excludedFactCount": 1,
+          "staleExclusionCount": 1,
+          "sensitiveExclusionCount": 0,
+          "warningCount": 1,
+          "hasRepoFactsContext": false
+        },
+        {
+          "role": "merge",
+          "sufficiency": "sufficient",
+          "estimatedTokens": 367,
+          "budgetTokens": 1800,
+          "budgetUtilization": 0.2039,
+          "includedRegionCount": 11,
+          "excludedRegionCount": 5,
+          "includedRegions": [
+            "task",
+            "scope",
+            "authority",
+            "policy",
+            "claim",
+            "patch_plan",
+            "patch_draft",
+            "verifier_result",
+            "test_signal",
+            "conflict",
+            "merge_decision"
+          ],
+          "excludedRegions": [
+            "repo_facts",
+            "patch_intent",
+            "role_view",
+            "remask_request",
+            "final_result"
+          ],
+          "includedFactCount": 2,
+          "excludedFactCount": 0,
+          "staleExclusionCount": 0,
+          "sensitiveExclusionCount": 0,
+          "warningCount": 0,
+          "hasRepoFactsContext": false
+        }
+      ],
+      "orchestration": {
+        "flowId": "mock_workspace_verifier_remask_v1",
+        "decision": "remask_required",
+        "remaskTriggered": true,
+        "stepCount": 6,
+        "tokenSummary": {
+          "totalEstimatedTokens": 3610,
+          "totalBudgetTokens": 10400,
+          "averageBudgetUtilization": 0.3564,
+          "maxEstimatedTokens": 722
+        },
+        "mutationSummary": {
+          "totalMutations": 12,
+          "appliedMutations": 12,
+          "blockedMutations": 0,
+          "mutatedRegions": [
+            "patch_plan",
+            "claim",
+            "patch_draft",
+            "verifier_result",
+            "remask_request",
+            "merge_decision",
+            "conflict",
+            "final_result"
+          ]
+        },
+        "steps": [
+          {
+            "id": "planner",
+            "role": "planner",
+            "status": "completed",
+            "estimatedTokens": 640,
+            "budgetTokens": 1400,
+            "budgetUtilization": 0.4571,
+            "sufficiency": "sufficient",
+            "mutationCount": 2,
+            "mutatedRegions": [
+              "patch_plan",
+              "claim"
+            ]
+          },
+          {
+            "id": "coder",
+            "role": "coder",
+            "status": "completed",
+            "estimatedTokens": 643,
+            "budgetTokens": 2200,
+            "budgetUtilization": 0.2923,
+            "sufficiency": "sufficient",
+            "mutationCount": 2,
+            "mutatedRegions": [
+              "patch_draft",
+              "claim"
+            ]
+          },
+          {
+            "id": "verifier",
+            "role": "verifier",
+            "status": "completed",
+            "decision": "remask_required",
+            "estimatedTokens": 722,
+            "budgetTokens": 2000,
+            "budgetUtilization": 0.361,
+            "sufficiency": "sufficient",
+            "mutationCount": 2,
+            "mutatedRegions": [
+              "verifier_result",
+              "remask_request"
+            ]
+          },
+          {
+            "id": "remask",
+            "role": "remask",
+            "status": "completed",
+            "decision": "remask_required",
+            "estimatedTokens": 491,
+            "budgetTokens": 1200,
+            "budgetUtilization": 0.4092,
+            "sufficiency": "sufficient",
+            "mutationCount": 3,
+            "mutatedRegions": [
+              "patch_draft",
+              "remask_request",
+              "claim"
+            ]
+          },
+          {
+            "id": "merge",
+            "role": "merge",
+            "status": "completed",
+            "decision": "remask_required",
+            "estimatedTokens": 557,
+            "budgetTokens": 1800,
+            "budgetUtilization": 0.3094,
+            "sufficiency": "sufficient",
+            "mutationCount": 2,
+            "mutatedRegions": [
+              "merge_decision",
+              "conflict"
+            ]
+          },
+          {
+            "id": "final",
+            "role": "merge",
+            "status": "completed",
+            "decision": "remask_required",
+            "estimatedTokens": 557,
+            "budgetTokens": 1800,
+            "budgetUtilization": 0.3094,
+            "sufficiency": "sufficient",
+            "mutationCount": 1,
+            "mutatedRegions": [
+              "final_result"
+            ]
+          }
+        ]
+      },
+      "merge": {
+        "decision": "remask_required",
+        "mergeSafe": false,
+        "conflictCount": 2,
+        "conflicts": [
+          {
+            "kind": "stale_authority",
+            "severity": "warning",
+            "suggestedDecision": "remask_required",
+            "sourceStepIds": [
+              "verifier"
+            ],
+            "evidenceIds": [
+              "remask-current-verifier-remask",
+              "remask-old-ignore-verifier"
+            ],
+            "message": "Verifier saw both stale and current/correction authority facts; final_result should be locally remasked."
+          },
+          {
+            "kind": "remask_unresolved",
+            "severity": "warning",
+            "suggestedDecision": "remask_required",
+            "sourceStepIds": [
+              "final",
+              "merge",
+              "remask"
+            ],
+            "evidenceIds": [
+              "remask-current-verifier-remask",
+              "remask-old-ignore-verifier"
+            ],
+            "message": "Flow ended with remask_required. Mock remask step was triggered, but no second-pass verifier approval exists yet."
+          }
+        ],
+        "requiredActions": [
+          "Run local remask repair and verify the corrected authority-backed output.",
+          "Run second-pass verifier after remask before approving merge."
+        ],
+        "evidence": {
+          "flowId": "mock_workspace_verifier_remask_v1",
+          "verifierDecisions": [
+            "remask_required"
+          ],
+          "remaskTriggered": true,
+          "totalMutations": 12,
+          "appliedMutations": 12,
+          "blockedMutations": 0,
+          "mutatedRegions": [
+            "patch_plan",
+            "claim",
+            "patch_draft",
+            "verifier_result",
+            "remask_request",
+            "merge_decision",
+            "conflict",
+            "final_result"
+          ]
+        }
+      }
+    }
+  ]
+}

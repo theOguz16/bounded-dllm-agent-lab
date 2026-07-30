@@ -1,0 +1,72 @@
+{
+  "ok": true,
+  "status": "skipped",
+  "suiteName": "phase-r-remask-suite-report",
+  "required": false,
+  "forceRemask": false,
+  "configured": false,
+  "startedAt": "2026-07-09T16:23:00.406Z",
+  "finishedAt": "2026-07-09T16:23:00.708Z",
+  "durationMs": 302,
+  "children": {
+    "remaskRequestBuilder": {
+      "command": "npm run test:remask-request-builder",
+      "exitCode": 0,
+      "ok": true
+    },
+    "remaskWorker": {
+      "command": "npm run worker:remask-smoke",
+      "exitCode": 0,
+      "reportPath": "/Users/oguzhanuyar/Desktop/bounded-dllm-agent-lab/reports/worker-backed-remask-smoke/2026-07-09T16-23-00-600Z-worker-backed-remask-smoke.json",
+      "status": "skipped",
+      "ok": true,
+      "configured": false,
+      "validationOk": false,
+      "blocked": true,
+      "repairDraftChecksOk": false,
+      "issueCount": 1,
+      "latencyMs": null
+    },
+    "orchestrator": {
+      "command": "npm run worker:orchestrator-smoke",
+      "exitCode": 0,
+      "reportPath": "/Users/oguzhanuyar/Desktop/bounded-dllm-agent-lab/reports/worker-backed-orchestrator-smoke/2026-07-09T16-23-00-699Z-worker-backed-orchestrator-smoke.json",
+      "status": "skipped",
+      "ok": true,
+      "configured": false,
+      "forceRemask": false,
+      "forcedRemask": false,
+      "finalDecision": "skipped",
+      "plannerValidationOk": false,
+      "coderValidationOk": false,
+      "verifierCalled": false,
+      "verifierDecision": null,
+      "verifierIssueCount": 0,
+      "remaskRequested": false,
+      "remaskRepairability": null,
+      "remaskValidationOk": null,
+      "repairDraftChecksOk": null
+    }
+  },
+  "summary": {
+    "forceRemask": false,
+    "remaskRequestBuilderPassed": true,
+    "remaskWorkerCommandExitedZero": true,
+    "remaskWorkerConfigured": false,
+    "remaskWorkerValidationPassed": false,
+    "remaskWorkerRepairDraftChecksPassed": false,
+    "orchestratorCommandExitedZero": true,
+    "orchestratorConfigured": false,
+    "plannerValidationPassed": false,
+    "coderValidationPassed": false,
+    "verifierCalled": false,
+    "remaskSupported": false,
+    "remaskRequested": false,
+    "repairDraftReady": false,
+    "remaskRepairFailed": false,
+    "anySkipped": true,
+    "readyForRunPodLiveValidation": false
+  },
+  "jsonPath": "/Users/oguzhanuyar/Desktop/bounded-dllm-agent-lab/reports/phase-r-remask-suite/2026-07-09T16-23-00-709Z-phase-r-remask-suite-report.json",
+  "markdownPath": "/Users/oguzhanuyar/Desktop/bounded-dllm-agent-lab/reports/phase-r-remask-suite/2026-07-09T16-23-00-709Z-phase-r-remask-suite-report.md"
+}

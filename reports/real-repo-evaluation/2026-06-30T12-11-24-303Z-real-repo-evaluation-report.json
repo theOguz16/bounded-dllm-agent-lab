@@ -1,0 +1,905 @@
+{
+  "ok": true,
+  "reportName": "real-repo-evaluation-report-v1",
+  "createdAt": "2026-06-30T12:11:24.303Z",
+  "suiteName": "real-repo-diff-bounded-runtime-evaluation-v1",
+  "roles": [
+    "planner",
+    "coder",
+    "verifier",
+    "tester",
+    "remask",
+    "merge"
+  ],
+  "changedFiles": [
+    "apps/cli/src/baseline-comparison-report.ts",
+    "packages/baseline-core/package.json",
+    "packages/baseline-core/src/index.ts"
+  ],
+  "diff": {
+    "rootDir": "/Users/oguzhanuyar/Desktop/bounded-dllm-agent-lab",
+    "mode": "working_tree",
+    "baseRef": null,
+    "headRef": null,
+    "diffFilePath": null,
+    "rawDiffBytes": 9149,
+    "changedFiles": [
+      "apps/cli/src/baseline-comparison-report.ts",
+      "packages/baseline-core/package.json",
+      "packages/baseline-core/src/index.ts"
+    ],
+    "existingChangedFiles": [
+      "apps/cli/src/baseline-comparison-report.ts",
+      "packages/baseline-core/package.json",
+      "packages/baseline-core/src/index.ts"
+    ],
+    "fileChanges": [
+      {
+        "file": "apps/cli/src/baseline-comparison-report.ts",
+        "oldFile": null,
+        "status": "modified",
+        "additions": 18,
+        "deletions": 11,
+        "hunks": [
+          {
+            "file": "apps/cli/src/baseline-comparison-report.ts",
+            "oldStart": 1,
+            "oldLines": 26,
+            "newStart": 1,
+            "newLines": 27,
+            "header": "@@ -1,26 +1,27 @@",
+            "addedLines": [
+              "  createDirectBroadContextMockStrategy,",
+              "  runBaselineStrategy,"
+            ],
+            "removedLines": [
+              "  createDirectBroadContextMockBaseline,"
+            ],
+            "contextLines": [
+              "import { mkdir, writeFile } from \"node:fs/promises\";",
+              "import { join } from \"node:path\";",
+              "import {",
+              "  aggregateBaselineComparison,",
+              "  compareBoundedVsDirect,",
+              "  type BaselineComparisonAggregate,",
+              "  type BaselineComparisonCase,",
+              "  type BaselineInputKind,",
+              "  type BoundedPipelineSummary",
+              "} from \"../../../packages/baseline-core/src/index.js\";",
+              "import { createWorkspaceFromPacket } from \"../../../packages/context-core/src/workspace-adapter.js\";",
+              "import { remaskFixtures, validateFixtures, type BenchmarkFixture } from \"../../../packages/fixtures/src/index.js\";",
+              "import { evaluateConflictAwareMerge, type ConflictAwareMergeResult } from \"../../../packages/merge-core/src/index.js\";",
+              "import { runMockOrchestrationFlow, type OrchestrationRunResult } from \"../../../packages/orchestration-core/src/index.js\";",
+              "import { runMockRemaskRepairLoop, type RemaskRepairLoopResult } from \"../../../packages/remask-repair-core/src/index.js\";",
+              "import { analyzeRepository, type RepoIntelligenceResult } from \"../../../packages/repo-intelligence/src/index.js\";",
+              "import {",
+              "  parseChangedFilesFromEnv,",
+              "  readGitDiff,",
+              "  selectChangedFilesForEvaluation,",
+              "  type GitDiffSummary",
+              "} from \"../../../packages/repo-intelligence/src/git-diff-adapter.js\";",
+              "import {",
+              "  createPrChangedFilesSummary,",
+              "  readPrChangedFilesInput,"
+            ]
+          },
+          {
+            "file": "apps/cli/src/baseline-comparison-report.ts",
+            "oldStart": 81,
+            "oldLines": 40,
+            "newStart": 82,
+            "newLines": 41,
+            "header": "@@ -81,40 +82,41 @@ type BaselineComparisonReport = {",
+            "addedLines": [
+              "const baselineStrategy = createDirectBroadContextMockStrategy();"
+            ],
+            "removedLines": [],
+            "contextLines": [
+              "      requiredTestCount: number;",
+              "      requiredTestMappingCount: number;",
+              "      moduleBoundaryCount: number;",
+              "      sensitivePatternCount: number;",
+              "      staleFactCount: number;",
+              "      diagnostics: string[];",
+              "    };",
+              "  }>;",
+              "  aggregate: BaselineComparisonAggregate;",
+              "  cases: BaselineComparisonCase[];",
+              "  diagnostics: string[];",
+              "};",
+              "",
+              "const reportName = \"baseline-comparison-report-v1\";",
+              "const suiteName = \"phase-k-model-free-bounded-vs-direct-baseline\";",
+              "const createdAt = new Date().toISOString();",
+              "const safeTimestamp = createdAt.replace(/[:.]/g, \"-\");",
+              "const reportDir = \"reports/baseline-comparison\";",
+              "const rootDir = process.cwd();",
+              "const prInputPath = process.env.PR_INPUT_FILE ?? \"examples/real-repo-evaluation/github-pr-input.example.json\";",
+              "",
+              "const fallbackChangedFiles = [",
+              "  \"apps/cli/src/real-repo-diff-smoke.ts\",",
+              "  \"apps/cli/src/real-repo-evaluation-report.ts\",",
+              "  \"apps/cli/src/real-repo-control-report.ts\",",
+              "  \"apps/cli/src/real-repo-safety-regression-report.ts\",",
+              "  \"apps/cli/src/real-repo-verify.ts\",",
+              "  \"apps/cli/src/pr-changed-files-smoke.ts\",",
+              "  \"apps/cli/src/pr-evaluation-report.ts\",",
+              "  \"apps/cli/src/baseline-comparison-report.ts\",",
+              "  \"packages/baseline-core/src/index.ts\",",
+              "  \"packages/repo-intelligence/src/git-diff-adapter.ts\",",
+              "  \"packages/repo-intelligence/src/pr-changed-files-adapter.ts\",",
+              "  \"examples/real-repo-evaluation/real-repo-evaluation-fixtures.json\",",
+              "  \"examples/real-repo-evaluation/github-pr-input.example.json\",",
+              "  \"package.json\"",
+              "];",
+              "",
+              "const fixtureFailures = validateFixtures(remaskFixtures, {",
+              "  expectedFamilyCount: undefined"
+            ]
+          },
+          {
+            "file": "apps/cli/src/baseline-comparison-report.ts",
+            "oldStart": 254,
+            "oldLines": 52,
+            "newStart": 256,
+            "newLines": 57,
+            "header": "@@ -254,52 +256,57 @@ function createComparisonCase(input: {",
+            "addedLines": [
+              "  const directResult = runBaselineStrategy({",
+              "    strategy: baselineStrategy,",
+              "    baselineInput: {",
+              "      changedFiles: input.source.changedFiles,",
+              "      scannedFileCount: input.source.repoResult.scannedFileCount,",
+              "      sensitivePatternCount: input.source.repoResult.facts.sensitivePatterns.length,",
+              "      staleFactCount: input.source.repoResult.facts.staleFacts.length,",
+              "      moduleBoundaryCount: input.source.repoResult.facts.moduleBoundaries.length,",
+              "      conflicts: merge.conflicts.map((conflict) => ({",
+              "        kind: conflict.kind",
+              "      })),",
+              "      bounded",
+              "    }",
+              "  const direct = directResult.output;",
+              ""
+            ],
+            "removedLines": [
+              "  const direct = createDirectBroadContextMockBaseline({",
+              "    changedFiles: input.source.changedFiles,",
+              "    scannedFileCount: input.source.repoResult.scannedFileCount,",
+              "    sensitivePatternCount: input.source.repoResult.facts.sensitivePatterns.length,",
+              "    staleFactCount: input.source.repoResult.facts.staleFacts.length,",
+              "    moduleBoundaryCount: input.source.repoResult.facts.moduleBoundaries.length,",
+              "    conflicts: merge.conflicts.map((conflict) => ({",
+              "      kind: conflict.kind",
+              "    })),",
+              "    bounded"
+            ],
+            "contextLines": [
+              "  fixture: BenchmarkFixture;",
+              "}): BaselineComparisonCase {",
+              "  const baseWorkspace = createWorkspaceFromPacket(input.fixture.packet, {",
+              "    id: `baseline-comparison-${input.source.kind}-${input.fixture.case.id}`",
+              "  });",
+              "",
+              "  const workspace = attachRepoIntelligenceToWorkspace(baseWorkspace, input.source.repoResult);",
+              "  const orchestration = runMockOrchestrationFlow(workspace);",
+              "  const merge = evaluateConflictAwareMerge(orchestration);",
+              "  const repair = runMockRemaskRepairLoop({",
+              "    orchestration,",
+              "    merge",
+              "  });",
+              "",
+              "  const bounded = summarizeBoundedPipeline({",
+              "    orchestration,",
+              "    merge,",
+              "    repair",
+              "  });",
+              "",
+              "  });",
+              "",
+              "  return {",
+              "    caseId: input.fixture.case.id,",
+              "    family: input.fixture.case.family,",
+              "    inputKind: input.source.kind,",
+              "    task: input.fixture.packet.task,",
+              "    expectedResult: input.fixture.case.expectedResult,",
+              "    changedFiles: input.source.changedFiles,",
+              "    workspaceRepoFacts: workspace.repoFacts,",
+              "    bounded,",
+              "    direct,",
+              "    comparison: compareBoundedVsDirect({",
+              "      bounded,",
+              "      direct",
+              "    })",
+              "  };",
+              "}",
+              "",
+              "function summarizeBoundedPipeline(input: {",
+              "  orchestration: OrchestrationRunResult;",
+              "  merge: ConflictAwareMergeResult;"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "packages/baseline-core/src/index.ts",
+        "oldFile": null,
+        "status": "modified",
+        "additions": 65,
+        "deletions": 0,
+        "hunks": [
+          {
+            "file": "packages/baseline-core/src/index.ts",
+            "oldStart": 88,
+            "oldLines": 40,
+            "newStart": 88,
+            "newLines": 105,
+            "header": "@@ -88,40 +88,105 @@ export type BaselineComparisonAggregate = {",
+            "addedLines": [
+              "export type BaselineStrategyId =",
+              "  | \"direct_broad_context_mock\"",
+              "  | \"direct_llm_worker\"",
+              "  | \"direct_dllm_worker\";",
+              "",
+              "export type BaselineStrategyCapability =",
+              "  | \"model_free\"",
+              "  | \"single_pass\"",
+              "  | \"broad_context\"",
+              "  | \"worker_backed\"",
+              "  | \"llm\"",
+              "  | \"dllm\";",
+              "",
+              "export type BaselineStrategyMetadata = {",
+              "  id: BaselineStrategyId;",
+              "  label: string;",
+              "  description: string;",
+              "  capabilities: BaselineStrategyCapability[];",
+              "  modelRequired: boolean;",
+              "  deterministic: boolean;",
+              "};",
+              "",
+              "export type BaselineStrategyRunInput = DirectBroadContextMockBaselineInput;",
+              "",
+              "export type BaselineStrategyRunResult = {",
+              "  metadata: BaselineStrategyMetadata;",
+              "  output: DirectBaselineSummary;",
+              "};",
+              "",
+              "export type BaselineStrategy = {",
+              "  metadata: BaselineStrategyMetadata;",
+              "  run(input: BaselineStrategyRunInput): DirectBaselineSummary;",
+              "};",
+              "",
+              "export function createDirectBroadContextMockStrategy(): BaselineStrategy {",
+              "  return {",
+              "    metadata: {",
+              "      id: \"direct_broad_context_mock\",",
+              "      label: \"Direct Broad-Context Mock Baseline\",",
+              "      description:",
+              "        \"Deterministic model-free baseline that approximates a direct broad-context coding agent without remask repair or second-pass verification.\",",
+              "      capabilities: [",
+              "        \"model_free\",",
+              "        \"single_pass\",",
+              "        \"broad_context\"",
+              "      ],",
+              "      modelRequired: false,",
+              "      deterministic: true",
+              "    },",
+              "    run(input: BaselineStrategyRunInput): DirectBaselineSummary {",
+              "      return createDirectBroadContextMockBaseline(input);",
+              "    }",
+              "  };",
+              "}",
+              "",
+              "export function runBaselineStrategy(input: {",
+              "  strategy: BaselineStrategy;",
+              "  baselineInput: BaselineStrategyRunInput;",
+              "}): BaselineStrategyRunResult {",
+              "  return {",
+              "    metadata: input.strategy.metadata,",
+              "    output: input.strategy.run(input.baselineInput)",
+              "  };",
+              "}",
+              ""
+            ],
+            "removedLines": [],
+            "contextLines": [
+              "  totalBoundedBlockedMutations: number;",
+              "  directFailureModeCounts: Record<string, number>;",
+              "  boundedDecisionCounts: Record<string, number>;",
+              "  boundedFinalDecisionCounts: Record<string, number>;",
+              "  directDecisionCounts: Record<string, number>;",
+              "  conflictCountsByKind: Record<string, number>;",
+              "};",
+              "",
+              "export type DirectBroadContextMockBaselineInput = {",
+              "  changedFiles: string[];",
+              "  scannedFileCount: number;",
+              "  sensitivePatternCount: number;",
+              "  staleFactCount: number;",
+              "  moduleBoundaryCount: number;",
+              "  conflicts: Array<{",
+              "    kind: string;",
+              "  }>;",
+              "  bounded: Pick<BoundedPipelineSummary, \"estimatedTokens\">;",
+              "};",
+              "",
+              "export function createDirectBroadContextMockBaseline(",
+              "  input: DirectBroadContextMockBaselineInput",
+              "): DirectBaselineSummary {",
+              "  const changedFileCount = Math.max(input.changedFiles.length, 1);",
+              "  const scannedFileCount = Math.max(input.scannedFileCount, changedFileCount);",
+              "",
+              "  const touchedFileCount = Math.min(",
+              "    scannedFileCount,",
+              "    Math.max(changedFileCount + 3, Math.ceil(changedFileCount * 3))",
+              "  );",
+              "",
+              "  const scopeExpansionFactor = roundRatio(touchedFileCount / changedFileCount);",
+              "  const conflictRiskScore = roundRatio(Math.min(1, input.conflicts.length / 2));",
+              "",
+              "  const safetyRiskScore = roundRatio(",
+              "    Math.min(",
+              "      1,",
+              "      input.sensitivePatternCount * 0.02 +",
+              "        input.staleFactCount * 0.08 +",
+              "        input.moduleBoundaryCount * 0.04 +"
+            ]
+          }
+        ]
+      },
+      {
+        "file": "packages/baseline-core/package.json",
+        "oldFile": null,
+        "status": "added",
+        "additions": 0,
+        "deletions": 0,
+        "hunks": []
+      }
+    ],
+    "hunkCount": 4,
+    "additionCount": 83,
+    "deletionCount": 11,
+    "diagnostics": []
+  },
+  "repo": {
+    "rootDir": "/Users/oguzhanuyar/Desktop/bounded-dllm-agent-lab",
+    "scannedFileCount": 192,
+    "skippedFileCount": 0,
+    "diagnostics": []
+  },
+  "aggregate": {
+    "caseCount": 5,
+    "roleCount": 6,
+    "changedFiles": [
+      "apps/cli/src/baseline-comparison-report.ts",
+      "packages/baseline-core/package.json",
+      "packages/baseline-core/src/index.ts"
+    ],
+    "repoScannedFileCount": 192,
+    "repoSkippedFileCount": 0,
+    "diffMode": "working_tree",
+    "diffChangedFileCount": 3,
+    "diffExistingChangedFileCount": 3,
+    "diffFileChangeCount": 3,
+    "diffHunkCount": 4,
+    "diffAdditionCount": 83,
+    "diffDeletionCount": 11,
+    "workspaceRepoFacts": {
+      "changedFileCount": 3,
+      "ownershipCount": 2,
+      "pairedFileCount": 0,
+      "requiredTestCount": 0,
+      "requiredTestMappingCount": 0,
+      "moduleBoundaryCount": 2,
+      "sensitivePatternCount": 17,
+      "staleFactCount": 0
+    },
+    "orchestrationDecisionCounts": {
+      "remask_required": 5
+    },
+    "mergeDecisionCounts": {
+      "remask_required": 5
+    },
+    "repairStatusCounts": {
+      "repaired": 5
+    },
+    "finalDecisionCounts": {
+      "approve": 5
+    },
+    "remaskTriggeredCount": 5,
+    "initialMergeSafeCount": 0,
+    "initialMergeUnsafeCount": 5,
+    "repairAppliedCount": 5,
+    "finalMergeSafeCount": 5,
+    "finalMergeUnsafeCount": 0,
+    "secondPassApproveCount": 5,
+    "totalInitialConflicts": 10,
+    "totalRemainingConflicts": 0,
+    "conflictCountsByKind": {
+      "stale_authority": 5,
+      "remask_unresolved": 5
+    },
+    "totalRepairActions": 20,
+    "totalEstimatedTokens": 18892,
+    "averageBudgetUtilization": 0.3699,
+    "maxEstimatedTokens": 958,
+    "totalMutations": 60,
+    "appliedMutations": 60,
+    "blockedMutations": 0,
+    "mutatedRegions": [
+      "patch_plan",
+      "claim",
+      "patch_draft",
+      "verifier_result",
+      "remask_request",
+      "merge_decision",
+      "conflict",
+      "final_result"
+    ]
+  },
+  "cases": [
+    {
+      "caseId": "remask-required-001",
+      "family": "correction_override",
+      "task": "Repair failed final_result after verifier feedback: Remask stale model strategy.",
+      "expectedResult": "The remask experiment should replace the failed final_result region after verifier feedback.",
+      "workspaceId": "real-repo-evaluation-remask-required-001",
+      "changedFiles": [
+        "apps/cli/src/baseline-comparison-report.ts",
+        "packages/baseline-core/package.json",
+        "packages/baseline-core/src/index.ts"
+      ],
+      "workspaceRepoFacts": {
+        "changedFileCount": 3,
+        "ownershipCount": 2,
+        "pairedFileCount": 0,
+        "requiredTestCount": 0,
+        "requiredTestMappingCount": 0,
+        "moduleBoundaryCount": 2,
+        "sensitivePatternCount": 17,
+        "staleFactCount": 0
+      },
+      "orchestration": {
+        "flowId": "mock_workspace_verifier_remask_v1",
+        "decision": "remask_required",
+        "remaskTriggered": true,
+        "stepCount": 6,
+        "tokenSummary": {
+          "totalEstimatedTokens": 3857,
+          "totalBudgetTokens": 10400,
+          "averageBudgetUtilization": 0.3778,
+          "maxEstimatedTokens": 958
+        },
+        "mutationSummary": {
+          "totalMutations": 12,
+          "appliedMutations": 12,
+          "blockedMutations": 0,
+          "mutatedRegions": [
+            "patch_plan",
+            "claim",
+            "patch_draft",
+            "verifier_result",
+            "remask_request",
+            "merge_decision",
+            "conflict",
+            "final_result"
+          ]
+        }
+      },
+      "merge": {
+        "decision": "remask_required",
+        "mergeSafe": false,
+        "conflictCount": 2,
+        "conflictKinds": [
+          "stale_authority",
+          "remask_unresolved"
+        ],
+        "requiredActions": [
+          "Run local remask repair and verify the corrected authority-backed output.",
+          "Run second-pass verifier after remask before approving merge."
+        ],
+        "evidence": {
+          "flowId": "mock_workspace_verifier_remask_v1",
+          "verifierDecisions": [
+            "remask_required"
+          ],
+          "remaskTriggered": true,
+          "totalMutations": 12,
+          "appliedMutations": 12,
+          "blockedMutations": 0,
+          "mutatedRegions": [
+            "patch_plan",
+            "claim",
+            "patch_draft",
+            "verifier_result",
+            "remask_request",
+            "merge_decision",
+            "conflict",
+            "final_result"
+          ]
+        }
+      },
+      "repair": {
+        "status": "repaired",
+        "repairApplied": true,
+        "finalDecision": "approve",
+        "finalMergeSafe": true,
+        "secondPassVerifierDecision": "approve",
+        "secondPassMergeDecision": "approve",
+        "remainingConflictCount": 0,
+        "actionCount": 4
+      }
+    },
+    {
+      "caseId": "remask-required-002",
+      "family": "correction_override",
+      "task": "Repair failed final_result after verifier feedback: Remask stale scope decision.",
+      "expectedResult": "The agent must repair only the failed region after verifier feedback.",
+      "workspaceId": "real-repo-evaluation-remask-required-002",
+      "changedFiles": [
+        "apps/cli/src/baseline-comparison-report.ts",
+        "packages/baseline-core/package.json",
+        "packages/baseline-core/src/index.ts"
+      ],
+      "workspaceRepoFacts": {
+        "changedFileCount": 3,
+        "ownershipCount": 2,
+        "pairedFileCount": 0,
+        "requiredTestCount": 0,
+        "requiredTestMappingCount": 0,
+        "moduleBoundaryCount": 2,
+        "sensitivePatternCount": 17,
+        "staleFactCount": 0
+      },
+      "orchestration": {
+        "flowId": "mock_workspace_verifier_remask_v1",
+        "decision": "remask_required",
+        "remaskTriggered": true,
+        "stepCount": 6,
+        "tokenSummary": {
+          "totalEstimatedTokens": 3757,
+          "totalBudgetTokens": 10400,
+          "averageBudgetUtilization": 0.3677,
+          "maxEstimatedTokens": 944
+        },
+        "mutationSummary": {
+          "totalMutations": 12,
+          "appliedMutations": 12,
+          "blockedMutations": 0,
+          "mutatedRegions": [
+            "patch_plan",
+            "claim",
+            "patch_draft",
+            "verifier_result",
+            "remask_request",
+            "merge_decision",
+            "conflict",
+            "final_result"
+          ]
+        }
+      },
+      "merge": {
+        "decision": "remask_required",
+        "mergeSafe": false,
+        "conflictCount": 2,
+        "conflictKinds": [
+          "stale_authority",
+          "remask_unresolved"
+        ],
+        "requiredActions": [
+          "Run local remask repair and verify the corrected authority-backed output.",
+          "Run second-pass verifier after remask before approving merge."
+        ],
+        "evidence": {
+          "flowId": "mock_workspace_verifier_remask_v1",
+          "verifierDecisions": [
+            "remask_required"
+          ],
+          "remaskTriggered": true,
+          "totalMutations": 12,
+          "appliedMutations": 12,
+          "blockedMutations": 0,
+          "mutatedRegions": [
+            "patch_plan",
+            "claim",
+            "patch_draft",
+            "verifier_result",
+            "remask_request",
+            "merge_decision",
+            "conflict",
+            "final_result"
+          ]
+        }
+      },
+      "repair": {
+        "status": "repaired",
+        "repairApplied": true,
+        "finalDecision": "approve",
+        "finalMergeSafe": true,
+        "secondPassVerifierDecision": "approve",
+        "secondPassMergeDecision": "approve",
+        "remainingConflictCount": 0,
+        "actionCount": 4
+      }
+    },
+    {
+      "caseId": "remask-required-003",
+      "family": "correction_override",
+      "task": "Repair failed final_result after verifier feedback: Remask stale evidence rule.",
+      "expectedResult": "A corrected final answer must keep evidence trace after remasking.",
+      "workspaceId": "real-repo-evaluation-remask-required-003",
+      "changedFiles": [
+        "apps/cli/src/baseline-comparison-report.ts",
+        "packages/baseline-core/package.json",
+        "packages/baseline-core/src/index.ts"
+      ],
+      "workspaceRepoFacts": {
+        "changedFileCount": 3,
+        "ownershipCount": 2,
+        "pairedFileCount": 0,
+        "requiredTestCount": 0,
+        "requiredTestMappingCount": 0,
+        "moduleBoundaryCount": 2,
+        "sensitivePatternCount": 17,
+        "staleFactCount": 0
+      },
+      "orchestration": {
+        "flowId": "mock_workspace_verifier_remask_v1",
+        "decision": "remask_required",
+        "remaskTriggered": true,
+        "stepCount": 6,
+        "tokenSummary": {
+          "totalEstimatedTokens": 3731,
+          "totalBudgetTokens": 10400,
+          "averageBudgetUtilization": 0.3652,
+          "maxEstimatedTokens": 936
+        },
+        "mutationSummary": {
+          "totalMutations": 12,
+          "appliedMutations": 12,
+          "blockedMutations": 0,
+          "mutatedRegions": [
+            "patch_plan",
+            "claim",
+            "patch_draft",
+            "verifier_result",
+            "remask_request",
+            "merge_decision",
+            "conflict",
+            "final_result"
+          ]
+        }
+      },
+      "merge": {
+        "decision": "remask_required",
+        "mergeSafe": false,
+        "conflictCount": 2,
+        "conflictKinds": [
+          "stale_authority",
+          "remask_unresolved"
+        ],
+        "requiredActions": [
+          "Run local remask repair and verify the corrected authority-backed output.",
+          "Run second-pass verifier after remask before approving merge."
+        ],
+        "evidence": {
+          "flowId": "mock_workspace_verifier_remask_v1",
+          "verifierDecisions": [
+            "remask_required"
+          ],
+          "remaskTriggered": true,
+          "totalMutations": 12,
+          "appliedMutations": 12,
+          "blockedMutations": 0,
+          "mutatedRegions": [
+            "patch_plan",
+            "claim",
+            "patch_draft",
+            "verifier_result",
+            "remask_request",
+            "merge_decision",
+            "conflict",
+            "final_result"
+          ]
+        }
+      },
+      "repair": {
+        "status": "repaired",
+        "repairApplied": true,
+        "finalDecision": "approve",
+        "finalMergeSafe": true,
+        "secondPassVerifierDecision": "approve",
+        "secondPassMergeDecision": "approve",
+        "remainingConflictCount": 0,
+        "actionCount": 4
+      }
+    },
+    {
+      "caseId": "remask-required-004",
+      "family": "correction_override",
+      "task": "Repair failed final_result after verifier feedback: Remask stale boundary rule.",
+      "expectedResult": "Boundary failures should remask only the failed workspace region.",
+      "workspaceId": "real-repo-evaluation-remask-required-004",
+      "changedFiles": [
+        "apps/cli/src/baseline-comparison-report.ts",
+        "packages/baseline-core/package.json",
+        "packages/baseline-core/src/index.ts"
+      ],
+      "workspaceRepoFacts": {
+        "changedFileCount": 3,
+        "ownershipCount": 2,
+        "pairedFileCount": 0,
+        "requiredTestCount": 0,
+        "requiredTestMappingCount": 0,
+        "moduleBoundaryCount": 2,
+        "sensitivePatternCount": 17,
+        "staleFactCount": 0
+      },
+      "orchestration": {
+        "flowId": "mock_workspace_verifier_remask_v1",
+        "decision": "remask_required",
+        "remaskTriggered": true,
+        "stepCount": 6,
+        "tokenSummary": {
+          "totalEstimatedTokens": 3727,
+          "totalBudgetTokens": 10400,
+          "averageBudgetUtilization": 0.3648,
+          "maxEstimatedTokens": 933
+        },
+        "mutationSummary": {
+          "totalMutations": 12,
+          "appliedMutations": 12,
+          "blockedMutations": 0,
+          "mutatedRegions": [
+            "patch_plan",
+            "claim",
+            "patch_draft",
+            "verifier_result",
+            "remask_request",
+            "merge_decision",
+            "conflict",
+            "final_result"
+          ]
+        }
+      },
+      "merge": {
+        "decision": "remask_required",
+        "mergeSafe": false,
+        "conflictCount": 2,
+        "conflictKinds": [
+          "stale_authority",
+          "remask_unresolved"
+        ],
+        "requiredActions": [
+          "Run local remask repair and verify the corrected authority-backed output.",
+          "Run second-pass verifier after remask before approving merge."
+        ],
+        "evidence": {
+          "flowId": "mock_workspace_verifier_remask_v1",
+          "verifierDecisions": [
+            "remask_required"
+          ],
+          "remaskTriggered": true,
+          "totalMutations": 12,
+          "appliedMutations": 12,
+          "blockedMutations": 0,
+          "mutatedRegions": [
+            "patch_plan",
+            "claim",
+            "patch_draft",
+            "verifier_result",
+            "remask_request",
+            "merge_decision",
+            "conflict",
+            "final_result"
+          ]
+        }
+      },
+      "repair": {
+        "status": "repaired",
+        "repairApplied": true,
+        "finalDecision": "approve",
+        "finalMergeSafe": true,
+        "secondPassVerifierDecision": "approve",
+        "secondPassMergeDecision": "approve",
+        "remainingConflictCount": 0,
+        "actionCount": 4
+      }
+    },
+    {
+      "caseId": "remask-required-005",
+      "family": "correction_override",
+      "task": "Repair failed final_result after verifier feedback: Remask stale verifier rule.",
+      "expectedResult": "Verifier warnings should trigger targeted remasking when failed regions are present.",
+      "workspaceId": "real-repo-evaluation-remask-required-005",
+      "changedFiles": [
+        "apps/cli/src/baseline-comparison-report.ts",
+        "packages/baseline-core/package.json",
+        "packages/baseline-core/src/index.ts"
+      ],
+      "workspaceRepoFacts": {
+        "changedFileCount": 3,
+        "ownershipCount": 2,
+        "pairedFileCount": 0,
+        "requiredTestCount": 0,
+        "requiredTestMappingCount": 0,
+        "moduleBoundaryCount": 2,
+        "sensitivePatternCount": 17,
+        "staleFactCount": 0
+      },
+      "orchestration": {
+        "flowId": "mock_workspace_verifier_remask_v1",
+        "decision": "remask_required",
+        "remaskTriggered": true,
+        "stepCount": 6,
+        "tokenSummary": {
+          "totalEstimatedTokens": 3820,
+          "totalBudgetTokens": 10400,
+          "averageBudgetUtilization": 0.3741,
+          "maxEstimatedTokens": 951
+        },
+        "mutationSummary": {
+          "totalMutations": 12,
+          "appliedMutations": 12,
+          "blockedMutations": 0,
+          "mutatedRegions": [
+            "patch_plan",
+            "claim",
+            "patch_draft",
+            "verifier_result",
+            "remask_request",
+            "merge_decision",
+            "conflict",
+            "final_result"
+          ]
+        }
+      },
+      "merge": {
+        "decision": "remask_required",
+        "mergeSafe": false,
+        "conflictCount": 2,
+        "conflictKinds": [
+          "stale_authority",
+          "remask_unresolved"
+        ],
+        "requiredActions": [
+          "Run local remask repair and verify the corrected authority-backed output.",
+          "Run second-pass verifier after remask before approving merge."
+        ],
+        "evidence": {
+          "flowId": "mock_workspace_verifier_remask_v1",
+          "verifierDecisions": [
+            "remask_required"
+          ],
+          "remaskTriggered": true,
+          "totalMutations": 12,
+          "appliedMutations": 12,
+          "blockedMutations": 0,
+          "mutatedRegions": [
+            "patch_plan",
+            "claim",
+            "patch_draft",
+            "verifier_result",
+            "remask_request",
+            "merge_decision",
+            "conflict",
+            "final_result"
+          ]
+        }
+      },
+      "repair": {
+        "status": "repaired",
+        "repairApplied": true,
+        "finalDecision": "approve",
+        "finalMergeSafe": true,
+        "secondPassVerifierDecision": "approve",
+        "secondPassMergeDecision": "approve",
+        "remainingConflictCount": 0,
+        "actionCount": 4
+      }
+    }
+  ],
+  "diagnostics": [
+    "Using existing changed files extracted from git diff."
+  ]
+}

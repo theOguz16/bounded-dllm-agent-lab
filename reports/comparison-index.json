@@ -1,0 +1,48 @@
+{
+  "createdAt": "2026-06-18T13:19:29.528Z",
+  "runCount": 3,
+  "rows": [
+    {
+      "runId": "2026-06-18T13-10-57-558Z-bounded-dllm-refinement-loop",
+      "architectureName": "bounded-dllm-refinement-loop",
+      "modelName": "mock-dllm",
+      "modelVersion": "0.1.0",
+      "suiteName": "demo-bounded-context-v1",
+      "caseCount": 50,
+      "taskSuccessRate": 1,
+      "scopeDriftRate": 0,
+      "sensitiveLeakageRate": 0,
+      "evidenceCoverage": 1,
+      "traceCompletenessRate": 1,
+      "reportPath": "reports/2026-06-18T13-10-57-558Z-bounded-dllm-refinement-loop.md"
+    },
+    {
+      "runId": "2026-06-18T13-18-35-387Z-bounded-dllm-refinement-loop",
+      "architectureName": "bounded-dllm-refinement-loop",
+      "modelName": "mock-dllm",
+      "modelVersion": "0.1.0",
+      "suiteName": "demo-bounded-context-v1",
+      "caseCount": 50,
+      "taskSuccessRate": 1,
+      "scopeDriftRate": 0,
+      "sensitiveLeakageRate": 0,
+      "evidenceCoverage": 1,
+      "traceCompletenessRate": 1,
+      "reportPath": "reports/2026-06-18T13-18-35-387Z-bounded-dllm-refinement-loop.md"
+    },
+    {
+      "runId": "2026-06-18T13-16-45-109Z-worker-dry-run",
+      "architectureName": "external-dllm-worker-dry-run",
+      "modelName": "external-worker",
+      "modelVersion": "dry-run",
+      "suiteName": "worker-dry-run-v1",
+      "caseCount": 2,
+      "taskSuccessRate": 0,
+      "scopeDriftRate": 0,
+      "sensitiveLeakageRate": 0,
+      "evidenceCoverage": 0,
+      "traceCompletenessRate": 0,
+      "reportPath": "reports/2026-06-18T13-16-45-109Z-worker-dry-run.md"
+    }
+  ]
+}
