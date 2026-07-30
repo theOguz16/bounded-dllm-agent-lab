@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "bounded.controlled-coding-pilot/v1",
+  "pilotId": "controlled-real-coding-v1.runpod-live-help",
+  "taskTitle": "Add early help handling to the Runpod live smoke command",
+  "taskPrompt": "Add proper --help and -h handling to apps/cli/src/model-worker-runpod-live-smoke.ts. Print concise usage to stdout and exit 0 before environment validation, report creation, proxy startup, port binding, or upstream calls. Mention the command name, both help flags, LLM_UPSTREAM_URL, DLLM_UPSTREAM_URL, LLM_MODEL_ID, DLLM_MODEL_ID, RUNPOD_LIVE_REQUIRED, and default proxy 127.0.0.1:8790. Preserve normal execution and do not refactor unrelated code.",
+  "sourceRevisionPolicy": "current-head",
+  "allowedMutationPaths": [
+    "apps/cli/src/model-worker-runpod-live-smoke.ts"
+  ],
+  "allowedReadRoots": [
+    "apps/cli/src",
+    "package.json",
+    "tsconfig.json"
+  ],
+  "forbiddenPaths": [
+    "package-lock.json",
+    "node_modules",
+    "dist",
+    "reports",
+    ".github",
+    "docs",
+    "packages/core",
+    ".env",
+    ".git"
+  ],
+  "maxChangedFiles": 2,
+  "maxPatchLines": 120,
+  "providerCallBudget": 1,
+  "retryBudget": 1,
+  "acceptanceCommands": [
+    "npm run build",
+    "node dist/apps/cli/src/model-worker-runpod-live-smoke.js --help",
+    "node dist/apps/cli/src/model-worker-runpod-live-smoke.js -h",
+    "npm run smoke:model-worker:runpod-proxy"
+  ],
+  "requiredAssertions": [
+    "help exits zero and writes usage to stdout",
+    "help mentions required flags, environment variables, host, and port",
+    "help creates no reports",
+    "help makes no upstream request",
+    "help leaves no proxy process or bound port",
+    "normal missing-environment policy remains unchanged",
+    "source worktree and GitHub remain immutable"
+  ]
+}

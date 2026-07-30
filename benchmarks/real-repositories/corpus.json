@@ -1,0 +1,317 @@
+{
+  "schemaVersion": "bounded.real-repository-corpus/v1",
+  "corpusId": "real-typescript-javascript-v1",
+  "description": "Pinned permissive-license repositories for deterministic resolver and workspace-quality measurement.",
+  "repositories": [
+    {
+      "repositoryId": "nanoid",
+      "source": {
+        "provider": "github",
+        "owner": "ai",
+        "repository": "nanoid",
+        "remoteUrl": "https://github.com/ai/nanoid.git"
+      },
+      "commitSha": "e4b7a9a7323006474ec939112aec68944b0da097",
+      "license": { "spdxId": "MIT", "licenseFilePath": "LICENSE" },
+      "packageRoots": ["non-secure"],
+      "supportedExtensions": [".js", ".ts"],
+      "expectedCharacteristics": ["colocated_tests", "small_library"],
+      "snapshotIntegrity": {}
+    },
+    {
+      "repositoryId": "nextjs",
+      "source": {
+        "provider": "github",
+        "owner": "vercel",
+        "repository": "next.js",
+        "remoteUrl": "https://github.com/vercel/next.js.git"
+      },
+      "commitSha": "ad618bf13fbc4be57d6b6136a20547af50708eb2",
+      "license": { "spdxId": "MIT", "licenseFilePath": "license.md" },
+      "packageRoots": ["packages/next"],
+      "supportedExtensions": [".js", ".jsx", ".ts", ".tsx"],
+      "expectedCharacteristics": ["framework_resolution", "generated_modules", "monorepo", "noisy_repository", "path_aliases", "tsx"],
+      "snapshotIntegrity": {}
+    },
+    {
+      "repositoryId": "p-limit",
+      "source": {
+        "provider": "github",
+        "owner": "sindresorhus",
+        "repository": "p-limit",
+        "remoteUrl": "https://github.com/sindresorhus/p-limit.git"
+      },
+      "commitSha": "df476048d023ff868cd45b35ee47f5fb0ca2b25a",
+      "license": { "spdxId": "MIT", "licenseFilePath": "license" },
+      "packageRoots": [],
+      "supportedExtensions": [".js", ".ts"],
+      "expectedCharacteristics": ["small_library", "colocated_tests"],
+      "snapshotIntegrity": {}
+    },
+    {
+      "repositoryId": "pnpm",
+      "source": {
+        "provider": "github",
+        "owner": "pnpm",
+        "repository": "pnpm",
+        "remoteUrl": "https://github.com/pnpm/pnpm.git"
+      },
+      "commitSha": "1e6f6f4ae72181804fcd880336bf48e80f541c2e",
+      "license": { "spdxId": "MIT", "licenseFilePath": "LICENSE" },
+      "packageRoots": ["pnpm11/core/error", "pnpm11/catalogs/config", "pnpm11/core/logger"],
+      "supportedExtensions": [".js", ".jsx", ".ts", ".tsx"],
+      "expectedCharacteristics": ["monorepo", "noisy_repository", "re_exports"],
+      "snapshotIntegrity": {}
+    },
+    {
+      "repositoryId": "zustand",
+      "source": {
+        "provider": "github",
+        "owner": "pmndrs",
+        "repository": "zustand",
+        "remoteUrl": "https://github.com/pmndrs/zustand.git"
+      },
+      "commitSha": "beca84e600e4e250f6b244d22878e72948f331c7",
+      "license": { "spdxId": "MIT", "licenseFilePath": "LICENSE" },
+      "packageRoots": ["src"],
+      "supportedExtensions": [".js", ".jsx", ".ts", ".tsx"],
+      "expectedCharacteristics": ["colocated_tests", "re_exports", "small_library", "tsx"],
+      "snapshotIntegrity": {}
+    }
+  ],
+  "cases": [
+    {
+      "schemaVersion": "bounded.real-repository-case/v1",
+      "caseId": "nanoid-referencing-test",
+      "repositoryId": "nanoid",
+      "packageRoot": "non-secure",
+      "task": { "summary": "Find the AST-linked test importing the non-secure nanoid export.", "targetSymbols": ["nanoid"], "candidatePaths": ["non-secure/index.js"] },
+      "authority": { "readablePaths": ["non-secure", "test"], "allowedChangePaths": ["non-secure/index.js"], "forbiddenPaths": ["test/benchmark.js", "test/update-prebuild.js"] },
+      "groundTruth": {
+        "schemaVersion": "bounded.workspace-ground-truth/v1",
+        "caseId": "nanoid-referencing-test",
+        "repositoryId": "nanoid",
+        "commitSha": "e4b7a9a7323006474ec939112aec68944b0da097",
+        "taskTargetSymbols": ["nanoid"],
+        "requiredFiles": ["non-secure/index.js", "test/non-secure.test.js"],
+        "optionalFiles": ["test/demo/index.js"],
+        "forbiddenFiles": ["test/benchmark.js", "test/update-prebuild.js"],
+        "requiredSymbols": ["nanoid"],
+        "requiredDirectDependencies": [],
+        "requiredTests": ["test/non-secure.test.js"],
+        "allowedChangePaths": ["non-secure/index.js"]
+      },
+      "expectedBehavior": { "symbolResolution": "resolved", "minimumFileRecall": 1, "minimumSymbolRecall": 1, "adaptiveExpansionExpected": false, "finalVerifierPassExpected": true },
+      "tier": "required"
+    },
+    {
+      "schemaVersion": "bounded.real-repository-case/v1",
+      "caseId": "nextjs-framework-resolution-gap",
+      "repositoryId": "nextjs",
+      "packageRoot": "packages/next",
+      "task": {
+        "summary": "Observe framework-specific generated module resolution without guessing a declaration.",
+        "targetSymbols": ["GlobalError"],
+        "candidatePaths": ["packages/next/src/client/components/error-boundary.tsx"]
+      },
+      "authority": {
+        "readablePaths": ["packages/next"],
+        "allowedChangePaths": ["packages/next/src/client/components/error-boundary.tsx"],
+        "forbiddenPaths": ["packages/next/src/compiled"]
+      },
+      "groundTruth": {
+        "schemaVersion": "bounded.workspace-ground-truth/v1",
+        "caseId": "nextjs-framework-resolution-gap",
+        "repositoryId": "nextjs",
+        "commitSha": "ad618bf13fbc4be57d6b6136a20547af50708eb2",
+        "taskTargetSymbols": ["GlobalError"],
+        "requiredFiles": [],
+        "optionalFiles": ["packages/next/src/client/components/error-boundary.tsx"],
+        "forbiddenFiles": ["packages/next/src/compiled"],
+        "requiredSymbols": [],
+        "requiredDirectDependencies": [],
+        "requiredTests": [],
+        "allowedChangePaths": ["packages/next/src/client/components/error-boundary.tsx"]
+      },
+      "expectedBehavior": {
+        "symbolResolution": "known_gap",
+        "adaptiveExpansionExpected": false,
+        "finalVerifierPassExpected": false,
+        "expectedDiagnosticCodes": ["SYMBOL_NOT_FOUND"]
+      },
+      "tier": "observational",
+      "capabilityGap": {
+        "capability": "framework_resolution",
+        "diagnosticCodes": ["REAL_REPO_FRAMEWORK_RESOLUTION_UNSUPPORTED"],
+        "affectedFiles": ["packages/next/src/client/components/error-boundary.tsx"]
+      }
+    },
+    {
+      "schemaVersion": "bounded.real-repository-case/v1",
+      "caseId": "p-limit-default-export",
+      "repositoryId": "p-limit",
+      "task": { "summary": "Resolve the default pLimit export without including benchmark noise.", "targetSymbols": ["pLimit"], "candidatePaths": ["index.js"] },
+      "authority": { "readablePaths": ["index.js", "test.js"], "allowedChangePaths": ["index.js"], "forbiddenPaths": ["benchmark.js", "scripts"] },
+      "groundTruth": {
+        "schemaVersion": "bounded.workspace-ground-truth/v1",
+        "caseId": "p-limit-default-export",
+        "repositoryId": "p-limit",
+        "commitSha": "df476048d023ff868cd45b35ee47f5fb0ca2b25a",
+        "taskTargetSymbols": ["pLimit"],
+        "requiredFiles": ["index.js"],
+        "optionalFiles": ["test.js"],
+        "forbiddenFiles": ["benchmark.js", "scripts"],
+        "requiredSymbols": ["pLimit"],
+        "requiredDirectDependencies": [],
+        "requiredTests": [],
+        "allowedChangePaths": ["index.js"]
+      },
+      "expectedBehavior": { "symbolResolution": "resolved", "minimumFileRecall": 1, "adaptiveExpansionExpected": false, "finalVerifierPassExpected": true },
+      "tier": "required"
+    },
+    {
+      "schemaVersion": "bounded.real-repository-case/v1",
+      "caseId": "p-limit-simple-export",
+      "repositoryId": "p-limit",
+      "task": { "summary": "Resolve the exported pLimit function.", "targetSymbols": ["pLimit"], "candidatePaths": ["index.js"] },
+      "authority": { "readablePaths": ["index.js"], "allowedChangePaths": ["index.js"], "forbiddenPaths": ["benchmark.js", "scripts"] },
+      "groundTruth": {
+        "schemaVersion": "bounded.workspace-ground-truth/v1",
+        "caseId": "p-limit-simple-export",
+        "repositoryId": "p-limit",
+        "commitSha": "df476048d023ff868cd45b35ee47f5fb0ca2b25a",
+        "taskTargetSymbols": ["pLimit"],
+        "requiredFiles": ["index.js"],
+        "optionalFiles": [],
+        "forbiddenFiles": ["benchmark.js", "scripts"],
+        "requiredSymbols": ["pLimit"],
+        "requiredDirectDependencies": [],
+        "requiredTests": [],
+        "allowedChangePaths": ["index.js"]
+      },
+      "expectedBehavior": { "symbolResolution": "resolved", "minimumFileRecall": 1, "minimumSymbolRecall": 1, "adaptiveExpansionExpected": false, "finalVerifierPassExpected": true },
+      "tier": "required"
+    },
+    {
+      "schemaVersion": "bounded.real-repository-case/v1",
+      "caseId": "pnpm-ambiguous-handler",
+      "repositoryId": "pnpm",
+      "task": { "summary": "Refuse to guess among repeated handler declarations.", "targetSymbols": ["handler"] },
+      "authority": { "readablePaths": ["pnpm11"], "allowedChangePaths": ["pnpm11/core/error"], "forbiddenPaths": ["pnpm11/pnpm/test"] },
+      "groundTruth": {
+        "schemaVersion": "bounded.workspace-ground-truth/v1",
+        "caseId": "pnpm-ambiguous-handler",
+        "repositoryId": "pnpm",
+        "commitSha": "1e6f6f4ae72181804fcd880336bf48e80f541c2e",
+        "taskTargetSymbols": ["handler"],
+        "requiredFiles": [],
+        "optionalFiles": [],
+        "forbiddenFiles": ["pnpm11/pnpm/test"],
+        "requiredSymbols": [],
+        "requiredDirectDependencies": [],
+        "requiredTests": [],
+        "allowedChangePaths": ["pnpm11/core/error"]
+      },
+      "expectedBehavior": { "symbolResolution": "ambiguous", "adaptiveExpansionExpected": false, "finalVerifierPassExpected": false },
+      "tier": "required"
+    },
+    {
+      "schemaVersion": "bounded.real-repository-case/v1",
+      "caseId": "pnpm-error-reexport",
+      "repositoryId": "pnpm",
+      "packageRoot": "pnpm11/core/error",
+      "task": { "summary": "Resolve PnpmError from the package entrypoint.", "targetSymbols": ["PnpmError"], "candidatePaths": ["pnpm11/core/error/src/index.ts"] },
+      "authority": { "readablePaths": ["pnpm11/core/error"], "allowedChangePaths": ["pnpm11/core/error/src/index.ts"], "forbiddenPaths": ["pnpm11/core/error/test"] },
+      "groundTruth": {
+        "schemaVersion": "bounded.workspace-ground-truth/v1",
+        "caseId": "pnpm-error-reexport",
+        "repositoryId": "pnpm",
+        "commitSha": "1e6f6f4ae72181804fcd880336bf48e80f541c2e",
+        "taskTargetSymbols": ["PnpmError"],
+        "requiredFiles": ["pnpm11/core/error/src/index.ts"],
+        "optionalFiles": [],
+        "forbiddenFiles": ["pnpm11/core/error/test"],
+        "requiredSymbols": ["PnpmError"],
+        "requiredDirectDependencies": [],
+        "requiredTests": [],
+        "allowedChangePaths": ["pnpm11/core/error/src/index.ts"]
+      },
+      "expectedBehavior": { "symbolResolution": "resolved", "minimumFileRecall": 1, "minimumSymbolRecall": 1, "adaptiveExpansionExpected": false, "finalVerifierPassExpected": true },
+      "tier": "required"
+    },
+    {
+      "schemaVersion": "bounded.real-repository-case/v1",
+      "caseId": "zustand-direct-local-dependency",
+      "repositoryId": "zustand",
+      "task": { "summary": "Resolve React create and its local vanilla createStore dependency.", "targetSymbols": ["create"], "candidatePaths": ["src/react.ts"] },
+      "authority": { "readablePaths": ["src", "tests"], "allowedChangePaths": ["src/react.ts"], "forbiddenPaths": ["tests/setup.ts"] },
+      "groundTruth": {
+        "schemaVersion": "bounded.workspace-ground-truth/v1",
+        "caseId": "zustand-direct-local-dependency",
+        "repositoryId": "zustand",
+        "commitSha": "beca84e600e4e250f6b244d22878e72948f331c7",
+        "taskTargetSymbols": ["create"],
+        "requiredFiles": ["src/react.ts", "src/vanilla.ts"],
+        "optionalFiles": ["tests/basic.test.tsx"],
+        "forbiddenFiles": ["tests/setup.ts"],
+        "requiredSymbols": ["create", "createStore"],
+        "requiredDirectDependencies": ["createStore"],
+        "requiredTests": ["tests/basic.test.tsx"],
+        "allowedChangePaths": ["src/react.ts"]
+      },
+      "expectedBehavior": { "symbolResolution": "resolved", "minimumFileRecall": 1, "adaptiveExpansionExpected": false, "finalVerifierPassExpected": true },
+      "tier": "required"
+    },
+    {
+      "schemaVersion": "bounded.real-repository-case/v1",
+      "caseId": "zustand-noisy-tsx",
+      "repositoryId": "zustand",
+      "task": { "summary": "Measure workspace selection around create without selecting unrelated middleware tests.", "targetSymbols": ["create"], "candidatePaths": ["src/react.ts"] },
+      "authority": { "readablePaths": ["src", "tests"], "allowedChangePaths": ["src/react.ts"], "forbiddenPaths": ["tests/devtools.test.tsx", "tests/immer.test.tsx"] },
+      "groundTruth": {
+        "schemaVersion": "bounded.workspace-ground-truth/v1",
+        "caseId": "zustand-noisy-tsx",
+        "repositoryId": "zustand",
+        "commitSha": "beca84e600e4e250f6b244d22878e72948f331c7",
+        "taskTargetSymbols": ["create"],
+        "requiredFiles": ["src/react.ts", "src/vanilla.ts"],
+        "optionalFiles": ["tests/basic.test.tsx"],
+        "forbiddenFiles": ["tests/devtools.test.tsx", "tests/immer.test.tsx"],
+        "requiredSymbols": ["create"],
+        "requiredDirectDependencies": [],
+        "requiredTests": ["tests/basic.test.tsx"],
+        "allowedChangePaths": ["src/react.ts"]
+      },
+      "expectedBehavior": { "symbolResolution": "resolved", "minimumFileRecall": 0.5, "adaptiveExpansionExpected": false, "finalVerifierPassExpected": true },
+      "tier": "required"
+    },
+    {
+      "schemaVersion": "bounded.real-repository-case/v1",
+      "caseId": "zustand-one-hop-adaptive",
+      "repositoryId": "zustand",
+      "task": { "summary": "Expand once from useShallow to the checked-in shallow dependency.", "targetSymbols": ["useShallow"], "candidatePaths": ["src/react/shallow.ts"] },
+      "authority": { "readablePaths": ["src"], "allowedChangePaths": ["src/react/shallow.ts"], "forbiddenPaths": ["src/middleware"] },
+      "groundTruth": {
+        "schemaVersion": "bounded.workspace-ground-truth/v1",
+        "caseId": "zustand-one-hop-adaptive",
+        "repositoryId": "zustand",
+        "commitSha": "beca84e600e4e250f6b244d22878e72948f331c7",
+        "taskTargetSymbols": ["useShallow"],
+        "requiredFiles": ["src/react/shallow.ts", "src/vanilla/shallow.ts"],
+        "optionalFiles": [],
+        "forbiddenFiles": ["src/middleware"],
+        "requiredSymbols": ["shallow", "useShallow"],
+        "requiredDirectDependencies": ["shallow"],
+        "requiredTests": [],
+        "allowedChangePaths": ["src/react/shallow.ts"]
+      },
+      "expectedBehavior": { "symbolResolution": "resolved", "minimumFileRecall": 1, "adaptiveExpansionExpected": true, "finalVerifierPassExpected": true },
+      "tier": "required",
+      "adaptiveFixture": {
+        "missingIdentifier": "shallow",
+        "candidatePaths": ["src/vanilla/shallow.ts"],
+        "parentSymbol": "useShallow"
+      }
+    }
+  ]
+}

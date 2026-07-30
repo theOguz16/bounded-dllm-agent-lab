@@ -68,6 +68,8 @@ The clean-clone command creates a local clone, runs `npm ci`, typechecks, builds
 
 The single current-state source is [`docs/CURRENT_STATE.md`](docs/CURRENT_STATE.md). The canonical evidence vocabulary is in [`docs/EVIDENCE_CLAIMS.md`](docs/EVIDENCE_CLAIMS.md).
 
+The bounded operator CLI and its optional, explicitly confirmed production coding executor are documented in [`docs/OPERATOR_WORKFLOW.md`](docs/OPERATOR_WORKFLOW.md). Normal production-executor acceptance uses fake provider clients; live provider execution is a separate opt-in smoke command.
+
 ## Security and non-goals
 
 Read [`docs/THREAT_MODEL.md`](docs/THREAT_MODEL.md) before connecting the runtime to repositories or privileged apply adapters.
