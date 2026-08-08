@@ -15,6 +15,16 @@ const REPORT_VERSION = "bounded.controlled-coding-pilot-report/v1";
 const DEFINITION_VERSION = "bounded.controlled-coding-pilot/v1";
 const TARGET = "apps/cli/src/model-worker-runpod-live-smoke.ts";
 const DEFINITION = "pilots/controlled-real-coding-v1/runpod-live-help/task.json";
+const PILOT_EXECUTION_RUNTIME_MS = 120_000;
+const PILOT_EXECUTOR_OUTPUT_TOKEN_LIMIT = 1_024;
+const PILOT_PROVIDER_TIMEOUT_MS = 45_000;
+const PILOT_PROVIDER_MAX_OUTPUT_TOKENS = 1_000;
+if (
+  PILOT_PROVIDER_TIMEOUT_MS > PILOT_EXECUTION_RUNTIME_MS ||
+  PILOT_PROVIDER_MAX_OUTPUT_TOKENS > PILOT_EXECUTOR_OUTPUT_TOKEN_LIMIT
+) {
+  throw new Error("Controlled pilot provider budget configuration is invalid.");
+}
 const FAILURE_CODES = new Set([
   "PILOT_DEFINITION_INVALID", "PILOT_CONFIRMATION_REQUIRED",
   "PILOT_PROVIDER_CONFIGURATION_MISSING", "PILOT_PROVIDER_CALL_FAILED",
@@ -132,6 +142,7 @@ function reportBase(input) {
     budgetExceeded: input.budgetExceeded ?? false,
     cleanupCompleted: input.cleanupCompleted ?? false,
     failureCode: input.failureCode ?? null,
+    providerDiagnostic: input.providerDiagnostic ?? null,
     lifecycle: input.lifecycle ?? []
   };
 }
@@ -228,6 +239,8 @@ async function runControlledCodingPilot(options = {}) {
   let providerCallCount = 0;
   let retryCount = 0;
   let providerPilotFailure = null;
+  let providerDiagnostic = null;
+  let activeModelId = options.modelId ?? null;
   let cleanupCompleted = false;
   let workingReport;
   try {
@@ -263,6 +276,7 @@ async function runControlledCodingPilot(options = {}) {
         pilotCode: "PILOT_PROVIDER_CONFIGURATION_MISSING"
       });
     }
+    activeModelId = providerConfig.modelId;
     temporaryRoot = await mkdtemp(join(tmpdir(), "controlled-coding-pilot-"));
     checkout = await createCheckout(sourceRoot, temporaryRoot, sourceBefore.commit);
     lifecycle.push("pilot.worktree.created");
@@ -284,9 +298,9 @@ async function runControlledCodingPilot(options = {}) {
           baseUrl: providerConfig.baseUrl
         },
         structuredOutputMode: "json_object",
-        requestTimeoutMs: 60_000,
+        requestTimeoutMs: PILOT_PROVIDER_TIMEOUT_MS,
         temperature: 0,
-        maxOutputTokens: 2_000
+        maxOutputTokens: PILOT_PROVIDER_MAX_OUTPUT_TOKENS
       }, credentials);
     const countedClient = {
       async execute(request, executionOptions) {
@@ -298,6 +312,18 @@ async function runControlledCodingPilot(options = {}) {
           });
         }
         try {
+          if (
+            PILOT_PROVIDER_TIMEOUT_MS > request.remainingRuntimeMs ||
+            PILOT_PROVIDER_MAX_OUTPUT_TOKENS > request.outputTokenLimit
+          ) {
+            providerDiagnostic = {
+              remainingRuntimeMs: request.remainingRuntimeMs,
+              outputTokenLimit: request.outputTokenLimit ?? 0,
+              configuredRequestTimeoutMs: PILOT_PROVIDER_TIMEOUT_MS,
+              configuredMaxOutputTokens: PILOT_PROVIDER_MAX_OUTPUT_TOKENS,
+              providerErrorCode: "RUNPOD_REQUEST_REJECTED"
+            };
+          }
           const result = await concreteClient.execute(request, executionOptions);
           if (
             result?.output &&
@@ -332,6 +358,19 @@ async function runControlledCodingPilot(options = {}) {
           lifecycle.push("pilot.provider.completed");
           return result;
         } catch (error) {
+          const errorCode = typeof error?.code === "string" &&
+            /^RUNPOD_[A-Z0-9_]+$/.test(error.code)
+            ? error.code
+            : null;
+          if (errorCode) {
+            providerDiagnostic = {
+              remainingRuntimeMs: request.remainingRuntimeMs,
+              outputTokenLimit: request.outputTokenLimit ?? 0,
+              configuredRequestTimeoutMs: PILOT_PROVIDER_TIMEOUT_MS,
+              configuredMaxOutputTokens: PILOT_PROVIDER_MAX_OUTPUT_TOKENS,
+              providerErrorCode: errorCode
+            };
+          }
           lifecycle.push("pilot.provider.failed");
           throw error;
         }
@@ -390,7 +429,7 @@ async function runControlledCodingPilot(options = {}) {
       },
       executionBudget: {
         schemaVersion: "bounded.execution-budget/v1",
-        maxRuntimeMs: 120_000,
+        maxRuntimeMs: PILOT_EXECUTION_RUNTIME_MS,
         maxAgentIterations: 2,
         maxToolCalls: 20,
         maxChangedFiles: definition.maxChangedFiles,
@@ -539,14 +578,14 @@ async function runControlledCodingPilot(options = {}) {
       artifactProduced: true,
       artifactValid: true,
       budgetExceeded: false,
+      providerDiagnostic,
       lifecycle
     });
   } catch (error) {
     if (process.env.CONTROLLED_PILOT_DEBUG === "1") {
-      process.stderr.write(`${JSON.stringify({
-        message: error?.message,
-        inspectDiagnostics: error?.inspectDiagnostics
-      })}\n`);
+      process.stderr.write(`${JSON.stringify(
+        providerDiagnostic ?? { failureCode: providerPilotFailure ?? mapFailure(error) }
+      )}\n`);
     }
     const failureCode = providerPilotFailure ?? mapFailure(error);
     if (failureCode === "PILOT_VERIFICATION_FAILED" ||
@@ -558,10 +597,11 @@ async function runControlledCodingPilot(options = {}) {
       definitionHash,
       sourceCommit: sourceBefore?.commit,
       status: failureCode === "PILOT_CANCELLED" ? "cancelled" : "failed",
-      modelId: options.modelId ?? null,
+      modelId: activeModelId,
       providerCallCount,
       retryCount,
       failureCode,
+      providerDiagnostic,
       lifecycle
     });
   } finally {
@@ -596,6 +636,10 @@ async function runControlledCodingPilot(options = {}) {
 
 module.exports = {
   DEFINITION,
+  PILOT_EXECUTION_RUNTIME_MS,
+  PILOT_EXECUTOR_OUTPUT_TOKEN_LIMIT,
+  PILOT_PROVIDER_MAX_OUTPUT_TOKENS,
+  PILOT_PROVIDER_TIMEOUT_MS,
   REPORT_VERSION,
   TARGET,
   hash,

@@ -8,6 +8,10 @@ const { tmpdir } = require("node:os");
 const { join } = require("node:path");
 
 const {
+  PILOT_EXECUTION_RUNTIME_MS,
+  PILOT_EXECUTOR_OUTPUT_TOKEN_LIMIT,
+  PILOT_PROVIDER_MAX_OUTPUT_TOKENS,
+  PILOT_PROVIDER_TIMEOUT_MS,
   TARGET,
   runControlledCodingPilot,
   validateDefinition
@@ -75,6 +79,7 @@ function client(mode, counter) {
   return {
     async execute(request) {
       counter.calls += 1;
+      counter.lastRequest = request;
       return { output: outputFor(request, mode), providerRequestId: "pilot_fake_request" };
     }
   };
@@ -84,6 +89,44 @@ function client(mode, counter) {
   const root = process.cwd();
   const temporary = await mkdtemp(join(tmpdir(), "controlled-pilot-smoke-"));
   const sourceBefore = await readFile(join(root, TARGET), "utf8");
+  assert.ok(PILOT_PROVIDER_TIMEOUT_MS <= PILOT_EXECUTION_RUNTIME_MS);
+  assert.ok(PILOT_PROVIDER_MAX_OUTPUT_TOKENS <= PILOT_EXECUTOR_OUTPUT_TOKEN_LIMIT);
+  const integrations = await import("../dist/packages/integrations/src/index.js");
+  const credential = { async getCredential() { return "offline-budget-secret"; } };
+  const modelRequest = {
+    modelId: "budget-fixture",
+    instruction: "{}",
+    instructionHash: `sha256:${"1".repeat(64)}`,
+    requestKey: `sha256:${"2".repeat(64)}`,
+    outputSchema: {},
+    outputTokenLimit: PILOT_EXECUTOR_OUTPUT_TOKEN_LIMIT,
+    maxOutputBytes: 10_000,
+    remainingRuntimeMs: PILOT_EXECUTION_RUNTIME_MS
+  };
+  const clientConfiguration = (overrides = {}) => ({
+    schemaVersion: integrations.RUNPOD_MODEL_CLIENT_VERSION,
+    modelId: "budget-fixture",
+    endpoint: { type: "serverless", endpointId: "offline_budget" },
+    structuredOutputMode: "json_object",
+    requestTimeoutMs: PILOT_PROVIDER_TIMEOUT_MS,
+    temperature: 0,
+    maxOutputTokens: PILOT_PROVIDER_MAX_OUTPUT_TOKENS,
+    ...overrides
+  });
+  await assert.rejects(
+    new integrations.RunpodOpenAICompatibleModelClient(
+      clientConfiguration({ requestTimeoutMs: PILOT_EXECUTION_RUNTIME_MS + 1 }),
+      credential
+    ).execute(modelRequest, {}),
+    (error) => error.code === "RUNPOD_REQUEST_REJECTED"
+  );
+  await assert.rejects(
+    new integrations.RunpodOpenAICompatibleModelClient(
+      clientConfiguration({ maxOutputTokens: PILOT_EXECUTOR_OUTPUT_TOKEN_LIMIT + 1 }),
+      credential
+    ).execute(modelRequest, {}),
+    (error) => error.code === "RUNPOD_REQUEST_REJECTED"
+  );
   const validOnly = process.env.CONTROLLED_PILOT_VALID_ONLY === "1";
   if (!validOnly) {
   const noCalls = { calls: 0 };
@@ -176,6 +219,15 @@ function client(mode, counter) {
   });
   assert.equal(valid.status, "completed", JSON.stringify(valid));
   assert.equal(validCounter.calls, 1);
+  assert.equal(validCounter.lastRequest.remainingRuntimeMs, PILOT_EXECUTION_RUNTIME_MS);
+  assert.equal(
+    validCounter.lastRequest.outputTokenLimit,
+    PILOT_EXECUTOR_OUTPUT_TOKEN_LIMIT
+  );
+  assert.ok(PILOT_PROVIDER_TIMEOUT_MS <= validCounter.lastRequest.remainingRuntimeMs);
+  assert.ok(
+    PILOT_PROVIDER_MAX_OUTPUT_TOKENS <= validCounter.lastRequest.outputTokenLimit
+  );
   assert.deepEqual(valid.changedFiles, [TARGET]);
   assert.ok(valid.patchLineCount <= 120);
   assert.equal(valid.authorityPassed, true);
@@ -190,6 +242,44 @@ function client(mode, counter) {
   assert.equal(reportText.includes("acceptance-secret-not-for-report"), false);
   assert.equal(reportText.includes("injected-test-credential"), false);
   assert.equal(await readFile(join(root, TARGET), "utf8"), sourceBefore);
+
+  const previousDebug = process.env.CONTROLLED_PILOT_DEBUG;
+  process.env.CONTROLLED_PILOT_DEBUG = "1";
+  let debugOutput = "";
+  const originalStderrWrite = process.stderr.write;
+  process.stderr.write = ((chunk) => {
+    debugOutput += String(chunk);
+    return true;
+  });
+  const rejected = await runControlledCodingPilot({
+    sourceRoot: root,
+    output: join(temporary, "provider-rejected"),
+    executeProvider: true,
+    confirmLive: true,
+    modelId: "fake-qwen2.5-coder-7b",
+    modelClient: {
+      async execute() {
+        const error = new Error("secret must not be reported");
+        error.code = "RUNPOD_REQUEST_REJECTED";
+        throw error;
+      }
+    }
+  });
+  process.stderr.write = originalStderrWrite;
+  if (previousDebug === undefined) delete process.env.CONTROLLED_PILOT_DEBUG;
+  else process.env.CONTROLLED_PILOT_DEBUG = previousDebug;
+  assert.equal(rejected.failureCode, "PILOT_PROVIDER_CALL_FAILED");
+  assert.deepEqual(rejected.providerDiagnostic, {
+    remainingRuntimeMs: PILOT_EXECUTION_RUNTIME_MS,
+    outputTokenLimit: PILOT_EXECUTOR_OUTPUT_TOKEN_LIMIT,
+    configuredRequestTimeoutMs: PILOT_PROVIDER_TIMEOUT_MS,
+    configuredMaxOutputTokens: PILOT_PROVIDER_MAX_OUTPUT_TOKENS,
+    providerErrorCode: "RUNPOD_REQUEST_REJECTED"
+  });
+  const parsedDebug = JSON.parse(debugOutput.trim().split("\n").at(-1));
+  assert.deepEqual(parsedDebug, rejected.providerDiagnostic);
+  assert.equal(debugOutput.includes("offline-budget-secret"), false);
+  assert.equal(debugOutput.includes("secret must not be reported"), false);
 
   const equivalent = await runControlledCodingPilot({
     sourceRoot: root,
@@ -206,6 +296,9 @@ function client(mode, counter) {
     ok: true,
     checks: [
       "dry-run-zero-provider-calls",
+      "provider-budget-fail-closed",
+      "pilot-provider-budget-compatible",
+      "safe-provider-debug-diagnostic",
       "two-flag-guard",
       "provider-configuration",
       "disposable-current-head-checkout",
