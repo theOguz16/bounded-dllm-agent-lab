@@ -225,6 +225,20 @@ function patchLines(patch) {
   ).length;
 }
 
+function pathMatchesScope(filePath, scope) {
+  return filePath === scope || filePath.startsWith(`${scope.replace(/\/+$/, "")}/`);
+}
+
+function deriveExecutorMutationLineBudget(input) {
+  const totalAuthorizedSourceLines = input.sourceFiles
+    .filter((file) =>
+      input.allowedMutationPaths.some((scope) => pathMatchesScope(file.path, scope)) &&
+      !input.forbiddenPaths.some((scope) => pathMatchesScope(file.path, scope))
+    )
+    .reduce((total, file) => total + file.content.split(/\r?\n/).length, 0);
+  return 2 * totalAuthorizedSourceLines + input.maxPatchLines;
+}
+
 function mapFailure(error) {
   if (FAILURE_CODES.has(error?.pilotCode)) return error.pilotCode;
   const code = error?.code ?? error?.message ?? "";
@@ -295,6 +309,22 @@ async function runControlledCodingPilot(options = {}) {
     temporaryRoot = await mkdtemp(join(tmpdir(), "controlled-coding-pilot-"));
     checkout = await createCheckout(sourceRoot, temporaryRoot, sourceBefore.commit);
     lifecycle.push("pilot.worktree.created");
+    const mutationBudgetSourceFiles = await Promise.all(
+      definition.allowedMutationPaths
+        .filter((filePath) => !definition.forbiddenPaths.some(
+          (scope) => pathMatchesScope(filePath, scope)
+        ))
+        .map(async (filePath) => ({
+          path: filePath,
+          content: await readFile(join(checkout, ...filePath.split("/")), "utf8")
+        }))
+    );
+    const executorMutationLineBudget = deriveExecutorMutationLineBudget({
+      sourceFiles: mutationBudgetSourceFiles,
+      allowedMutationPaths: definition.allowedMutationPaths,
+      forbiddenPaths: definition.forbiddenPaths,
+      maxPatchLines: definition.maxPatchLines
+    });
 
     const integrations = await import("../dist/packages/integrations/src/index.js");
     const operator = await import("../dist/packages/operator-workflow/src/index.js");
@@ -331,6 +361,7 @@ async function runControlledCodingPilot(options = {}) {
               outputTokenLimit: request.outputTokenLimit ?? 0,
               configuredRequestTimeoutMs: PILOT_PROVIDER_TIMEOUT_MS,
               configuredMaxOutputTokens: PILOT_PROVIDER_MAX_OUTPUT_TOKENS,
+              executorMutationLineBudget,
               providerErrorCode: "RUNPOD_REQUEST_REJECTED"
             };
           }
@@ -359,11 +390,21 @@ async function runControlledCodingPilot(options = {}) {
               result.output.mutations.length > definition.maxChangedFiles ||
               proposedPatchLines > definition.maxPatchLines
             ) {
+              providerDiagnostic = {
+                proposedPatchLines,
+                maxPatchLines: definition.maxPatchLines,
+                executorMutationLineBudget
+              };
               providerPilotFailure = "PILOT_PATCH_LIMIT_EXCEEDED";
               throw Object.assign(new Error("PILOT_PATCH_LIMIT_EXCEEDED"), {
                 pilotCode: "PILOT_PATCH_LIMIT_EXCEEDED"
               });
             }
+            providerDiagnostic = {
+              proposedPatchLines,
+              maxPatchLines: definition.maxPatchLines,
+              executorMutationLineBudget
+            };
           }
           lifecycle.push("pilot.provider.completed");
           return result;
@@ -378,6 +419,7 @@ async function runControlledCodingPilot(options = {}) {
               outputTokenLimit: request.outputTokenLimit ?? 0,
               configuredRequestTimeoutMs: PILOT_PROVIDER_TIMEOUT_MS,
               configuredMaxOutputTokens: PILOT_PROVIDER_MAX_OUTPUT_TOKENS,
+              executorMutationLineBudget,
               providerErrorCode: errorCode
             };
           }
@@ -444,7 +486,7 @@ async function runControlledCodingPilot(options = {}) {
         maxAgentIterations: 2,
         maxToolCalls: 20,
         maxChangedFiles: definition.maxChangedFiles,
-        maxChangedLines: 1_000,
+        maxChangedLines: executorMutationLineBudget,
         maxRemaskRounds: 0,
         maxContextExpansionRounds: 0
       },
@@ -477,6 +519,13 @@ async function runControlledCodingPilot(options = {}) {
     });
     if (!["completed", "needs_human_review"].includes(execution.status)) {
       const code = execution.diagnostics[0]?.code ?? "PILOT_PROVIDER_CALL_FAILED";
+      if (!providerPilotFailure) {
+        providerDiagnostic = {
+          ...(providerDiagnostic ?? {}),
+          executorMutationLineBudget,
+          executorDiagnosticCode: code
+        };
+      }
       throw Object.assign(new Error(code), { code });
     }
     const mutationSet = JSON.parse(
@@ -655,6 +704,7 @@ module.exports = {
   TARGET,
   hash,
   patchLines,
+  deriveExecutorMutationLineBudget,
   pilotProviderClientConfiguration,
   runControlledCodingPilot,
   validateDefinition

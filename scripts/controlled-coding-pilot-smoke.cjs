@@ -13,6 +13,7 @@ const {
   PILOT_PROVIDER_MAX_OUTPUT_TOKENS,
   PILOT_PROVIDER_TIMEOUT_MS,
   TARGET,
+  deriveExecutorMutationLineBudget,
   pilotProviderClientConfiguration,
   runControlledCodingPilot,
   validateDefinition
@@ -40,12 +41,20 @@ function outputFor(request, mode = "valid") {
     "}",
     ""
   ].join("\n");
+  const semanticPadding = Array.from(
+    { length: 42 },
+    (_, index) => `// controlled semantic padding ${index + 1}`
+  ).join("\n") + "\n";
   let path = TARGET;
-  let content = `${help}${target.content}`;
+  let content = `${help}${semanticPadding}${target.content}`;
   if (mode === "unauthorized") path = "docs/unauthorized.md";
   if (mode === "dependency") path = "package-lock.json";
   if (mode === "patch-limit") {
-    content = `${help}${target.content}${"\n".repeat(121)}`;
+    const overLimitPadding = Array.from(
+      { length: 112 },
+      (_, index) => `// controlled over-limit padding ${index + 1}`
+    ).join("\n") + "\n";
+    content = `${help}${overLimitPadding}${target.content}`;
   }
   if (mode === "verifier-failure") {
     content = `const leaked = process.env.PILOT_SECRET;\n${help}${target.content}`;
@@ -94,6 +103,16 @@ function client(mode, counter) {
   assert.equal(PILOT_PROVIDER_MAX_OUTPUT_TOKENS, 4_000);
   assert.ok(PILOT_PROVIDER_TIMEOUT_MS <= PILOT_EXECUTION_RUNTIME_MS);
   assert.ok(PILOT_PROVIDER_MAX_OUTPUT_TOKENS <= PILOT_EXECUTOR_OUTPUT_TOKEN_LIMIT);
+  assert.equal(deriveExecutorMutationLineBudget({
+    sourceFiles: [
+      { path: TARGET, content: "one\ntwo\nthree" },
+      { path: "apps/cli/src/read-only.ts", content: "ignored\n".repeat(500) },
+      { path: "apps/cli/src/forbidden.ts", content: "ignored\n".repeat(500) }
+    ],
+    allowedMutationPaths: [TARGET, "apps/cli/src/forbidden.ts"],
+    forbiddenPaths: ["apps/cli/src/forbidden.ts"],
+    maxPatchLines: 120
+  }), 126);
   const integrations = await import("../dist/packages/integrations/src/index.js");
   const credential = { async getCredential() { return "offline-budget-secret"; } };
   const modelRequest = {
@@ -266,6 +285,13 @@ function client(mode, counter) {
     assert.equal(failed.artifactValid, false);
     assert.equal(failed.cleanupCompleted, true);
     assert.equal(failed.githubMutationObserved, false);
+    if (mode === "patch-limit") {
+      assert.deepEqual(failed.providerDiagnostic, {
+        proposedPatchLines: 121,
+        maxPatchLines: 120,
+        executorMutationLineBudget: 2 * sourceBefore.split(/\r?\n/).length + 120
+      });
+    }
   }
 
   const cancelledController = new AbortController();
@@ -315,7 +341,15 @@ function client(mode, counter) {
     PILOT_PROVIDER_MAX_OUTPUT_TOKENS <= validCounter.lastRequest.outputTokenLimit
   );
   assert.deepEqual(valid.changedFiles, [TARGET]);
-  assert.ok(valid.patchLineCount <= 120);
+  assert.equal(valid.patchLineCount, 51);
+  const targetSourceLines = sourceBefore.split(/\r?\n/).length;
+  const expectedMaterializationBudget = 2 * targetSourceLines + 120;
+  assert.ok(2 * targetSourceLines + 51 > 120);
+  assert.deepEqual(valid.providerDiagnostic, {
+    proposedPatchLines: 51,
+    maxPatchLines: 120,
+    executorMutationLineBudget: expectedMaterializationBudget
+  });
   assert.equal(valid.authorityPassed, true);
   assert.equal(valid.verifierPassed, true);
   assert.equal(valid.artifactProduced, true);
@@ -360,7 +394,9 @@ function client(mode, counter) {
     outputTokenLimit: PILOT_EXECUTOR_OUTPUT_TOKEN_LIMIT,
     configuredRequestTimeoutMs: PILOT_PROVIDER_TIMEOUT_MS,
     configuredMaxOutputTokens: PILOT_PROVIDER_MAX_OUTPUT_TOKENS,
-    providerErrorCode: "RUNPOD_REQUEST_REJECTED"
+    executorMutationLineBudget: 2 * sourceBefore.split(/\r?\n/).length + 120,
+    providerErrorCode: "RUNPOD_REQUEST_REJECTED",
+    executorDiagnosticCode: "EXECUTOR_PROVIDER_REJECTED"
   });
   const parsedDebug = JSON.parse(debugOutput.trim().split("\n").at(-1));
   assert.deepEqual(parsedDebug, rejected.providerDiagnostic);
@@ -388,6 +424,9 @@ function client(mode, counter) {
       "json-schema-unsupported-fail-closed",
       "explicit-json-object-supported",
       "pilot-provider-budget-compatible",
+      "derived-full-file-materialization-budget",
+      "read-only-forbidden-lines-excluded",
+      "semantic-51-line-replacement-accepted",
       "safe-provider-debug-diagnostic",
       "two-flag-guard",
       "provider-configuration",
