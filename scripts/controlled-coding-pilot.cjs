@@ -23,7 +23,7 @@ const PILOT_MODEL_CONTEXT_TOKEN_LIMIT = 16_384;
 const PILOT_EXECUTION_RUNTIME_MS = 120_000;
 const PILOT_EXECUTOR_OUTPUT_TOKEN_LIMIT = 6_144;
 const PILOT_PROVIDER_TIMEOUT_MS = 45_000;
-const PILOT_PROVIDER_MAX_OUTPUT_TOKENS = 6_000;
+const PILOT_PROVIDER_MAX_OUTPUT_TOKENS = 1_024;
 if (
   PILOT_PROVIDER_TIMEOUT_MS > PILOT_EXECUTION_RUNTIME_MS ||
   PILOT_PROVIDER_MAX_OUTPUT_TOKENS > PILOT_EXECUTOR_OUTPUT_TOKEN_LIMIT
@@ -146,62 +146,15 @@ function controlledInsertionOutputSchema() {
   return {
     type: "object",
     additionalProperties: false,
-    required: ["schemaVersion", "content", "summary", "assumptions", "unresolvedQuestions"],
+    required: ["schemaVersion", "content"],
     properties: {
       schemaVersion: { type: "string", const: INSERTION_OUTPUT_VERSION },
-      content: { type: "string" },
-      summary: { type: "string" },
-      assumptions: { type: "array", items: { type: "string" } },
-      unresolvedQuestions: { type: "array", items: { type: "string" } }
+      content: { type: "string" }
     }
   };
 }
 
-function controlledInsertionInstruction() {
-  return canonical({
-    role: "Return only the bounded insertion content requested by the control plane.",
-    insertionRequirements: [
-      "Handle --help and -h before normal execution.",
-      "Print concise usage to stdout and exit successfully.",
-      "Mention literal command name model-worker-runpod-live-smoke.",
-      "Mention --help, -h, LLM_UPSTREAM_URL, DLLM_UPSTREAM_URL, LLM_MODEL_ID, DLLM_MODEL_ID, RUNPOD_LIVE_REQUIRED, and 127.0.0.1:8790.",
-      "Create no reports, perform no environment validation, start no proxy, bind no port, and make no upstream request.",
-      "Return only code to insert; do not reproduce, replace, or delete existing source text."
-    ],
-    maxInsertionLines: PILOT_MAX_INSERTION_LINES
-  });
-}
-
-function requireStringArray(value) {
-  return Array.isArray(value) && value.every((item) => typeof item === "string");
-}
-
-function validateInsertionOutput(value) {
-  const keys = ["schemaVersion", "content", "summary", "assumptions", "unresolvedQuestions"];
-  if (
-    !value || typeof value !== "object" || Array.isArray(value) ||
-    canonical(Object.keys(value).sort()) !== canonical(keys.sort()) ||
-    value.schemaVersion !== INSERTION_OUTPUT_VERSION ||
-    typeof value.content !== "string" || value.content.trim().length === 0 ||
-    Buffer.byteLength(value.content) > PILOT_MAX_INSERTION_BYTES ||
-    value.content.split(/\r?\n/).length > PILOT_MAX_INSERTION_LINES ||
-    typeof value.summary !== "string" ||
-    !requireStringArray(value.assumptions) || !requireStringArray(value.unresolvedQuestions)
-  ) {
-    const lineExceeded = typeof value?.content === "string" &&
-      value.content.split(/\r?\n/).length > PILOT_MAX_INSERTION_LINES;
-    throw Object.assign(new Error(lineExceeded
-      ? "PILOT_PATCH_LIMIT_EXCEEDED"
-      : "CONTROLLED_INSERTION_OUTPUT_INVALID"), {
-      ...(lineExceeded ? { pilotCode: "PILOT_PATCH_LIMIT_EXCEEDED" } : {}),
-      code: lineExceeded ? "PILOT_PATCH_LIMIT_EXCEEDED" : "RUNPOD_RESPONSE_SCHEMA_INVALID"
-    });
-  }
-  return value;
-}
-
-function materializeControlledInsertion(request, providerOutput) {
-  const insertion = validateInsertionOutput(providerOutput);
+function resolveControlledInsertionAuthority(request) {
   const bounded = JSON.parse(request.instruction);
   const source = bounded.workspaceFiles?.find((file) => file.path === TARGET);
   const allowed = bounded.authorityRules?.allowedChangePaths?.some(
@@ -223,9 +176,79 @@ function materializeControlledInsertion(request, providerOutput) {
       pilotCode: "PILOT_AUTHORITY_VIOLATION"
     });
   }
+  const sourceLines = source.content.split(/\r?\n/);
+  const anchorLine = source.content.slice(0, firstAnchor).split(/\r?\n/).length - 1;
+  const excerptStartLine = Math.max(0, anchorLine - 8);
+  const excerptEndLine = Math.min(sourceLines.length, anchorLine + 5);
+  return {
+    bounded,
+    source,
+    anchorOffset: firstAnchor,
+    excerpt: sourceLines.slice(excerptStartLine, excerptEndLine).join("\n"),
+    excerptStartLine: excerptStartLine + 1,
+    excerptEndLine
+  };
+}
+
+function controlledInsertionInstruction(request) {
+  const authority = resolveControlledInsertionAuthority(request);
+  return canonical({
+    role: "Return only the bounded insertion content requested by the control plane.",
+    target: {
+      path: TARGET,
+      language: "TypeScript",
+      authorizedAnchor: INSERTION_ANCHOR,
+      insertionPosition: "immediately before the authorized anchor",
+      sourceExcerpt: {
+        startLine: authority.excerptStartLine,
+        endLine: authority.excerptEndLine,
+        content: authority.excerpt
+      }
+    },
+    insertionRequirements: [
+      "Handle --help and -h before normal execution.",
+      "Print concise usage to stdout and exit successfully.",
+      "Mention literal command name model-worker-runpod-live-smoke.",
+      "Mention --help, -h, LLM_UPSTREAM_URL, DLLM_UPSTREAM_URL, LLM_MODEL_ID, DLLM_MODEL_ID, RUNPOD_LIVE_REQUIRED, and 127.0.0.1:8790.",
+      "Run help handling before environment validation, report creation, proxy startup, port binding, or upstream requests; leave normal non-help behavior unchanged.",
+      "Return TypeScript source only in content; do not use markdown code fences or shell/bash syntax.",
+      "Do not output placeholder/example commands, unrelated explanatory comments, duplicate blocks, or repeated implementation.",
+      "Do not reproduce the anchor or existing source text.",
+      "Do not delete, replace, reorder, or rewrite existing declarations.",
+      "Produce the smallest additive implementation; content must contain only code intended for insertion immediately before the authorized anchor."
+    ],
+    maxInsertionLines: PILOT_MAX_INSERTION_LINES
+  });
+}
+
+function validateInsertionOutput(value) {
+  const keys = ["schemaVersion", "content"];
+  if (
+    !value || typeof value !== "object" || Array.isArray(value) ||
+    canonical(Object.keys(value).sort()) !== canonical(keys.sort()) ||
+    value.schemaVersion !== INSERTION_OUTPUT_VERSION ||
+    typeof value.content !== "string" || value.content.trim().length === 0 ||
+    Buffer.byteLength(value.content) > PILOT_MAX_INSERTION_BYTES ||
+    value.content.split(/\r?\n/).length > PILOT_MAX_INSERTION_LINES
+  ) {
+    const lineExceeded = typeof value?.content === "string" &&
+      value.content.split(/\r?\n/).length > PILOT_MAX_INSERTION_LINES;
+    throw Object.assign(new Error(lineExceeded
+      ? "PILOT_PATCH_LIMIT_EXCEEDED"
+      : "CONTROLLED_INSERTION_OUTPUT_INVALID"), {
+      ...(lineExceeded ? { pilotCode: "PILOT_PATCH_LIMIT_EXCEEDED" } : {}),
+      code: lineExceeded ? "PILOT_PATCH_LIMIT_EXCEEDED" : "RUNPOD_RESPONSE_SCHEMA_INVALID"
+    });
+  }
+  return value;
+}
+
+function materializeControlledInsertion(request, providerOutput) {
+  const insertion = validateInsertionOutput(providerOutput);
+  const { bounded, source, anchorOffset } = resolveControlledInsertionAuthority(request);
   const content = insertion.content.endsWith("\n") ? insertion.content : `${insertion.content}\n`;
-  const newContent = source.content.slice(0, firstAnchor) + content +
-    source.content.slice(firstAnchor);
+  const newContent = source.content.slice(0, anchorOffset) + content +
+    source.content.slice(anchorOffset);
   return {
     output: {
       schemaVersion: "bounded.executor-model-output/v1",
@@ -237,13 +260,13 @@ function materializeControlledInsertion(request, providerOutput) {
         relatedPlanStepIds: [bounded.existingPlan.steps[0].stepId],
         relatedSymbolIds: source.relatedSymbols
       }],
-      summary: insertion.summary,
-      assumptions: insertion.assumptions,
-      unresolvedQuestions: insertion.unresolvedQuestions
+      summary: "Added bounded early help handling.",
+      assumptions: [],
+      unresolvedQuestions: []
     },
     insertionContent: content,
     sourceContent: source.content,
-    anchorOffset: firstAnchor
+    anchorOffset
   };
 }
 
@@ -482,6 +505,7 @@ async function runControlledCodingPilot(options = {}) {
       );
     const countedClient = {
       async execute(request, executionOptions) {
+        const insertionInstruction = controlledInsertionInstruction(request);
         providerCallCount += 1;
         lifecycle.push("pilot.provider.started");
         if (providerCallCount > definition.providerCallBudget + definition.retryBudget) {
@@ -503,7 +527,6 @@ async function runControlledCodingPilot(options = {}) {
               providerErrorCode: "RUNPOD_REQUEST_REJECTED"
             };
           }
-          const insertionInstruction = controlledInsertionInstruction();
           const providerResult = await concreteClient.execute({
             ...request,
             instruction: insertionInstruction,
@@ -878,6 +901,7 @@ module.exports = {
   deriveExecutorMutationLineBudget,
   materializeControlledInsertion,
   pilotProviderClientConfiguration,
+  resolveControlledInsertionAuthority,
   runControlledCodingPilot,
   validateDefinition
 };

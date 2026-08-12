@@ -22,6 +22,7 @@ const {
   enforceSemanticPatchLimit,
   materializeControlledInsertion,
   pilotProviderClientConfiguration,
+  resolveControlledInsertionAuthority,
   runControlledCodingPilot,
   validateDefinition
 } = require("./controlled-coding-pilot.cjs");
@@ -55,10 +56,7 @@ function outputFor(request, mode = "valid") {
   }
   const output = {
     schemaVersion: "bounded.controlled-insertion-output/v1",
-    content,
-    summary: "Controlled fake-provider patch.",
-    assumptions: [],
-    unresolvedQuestions: []
+    content
   };
   if (mode === "path-selection") output.path = "docs/unauthorized.md";
   if (mode === "operation-selection") output.operation = "delete";
@@ -103,6 +101,9 @@ function client(mode, counter) {
   assert.equal(mutation.path, TARGET);
   assert.equal(mutation.operation, "replace");
   assert.equal(mutation.expectedContentHash, contentHash(sourceBefore));
+  assert.equal(materialized.output.summary, "Added bounded early help handling.");
+  assert.deepEqual(materialized.output.assumptions, []);
+  assert.deepEqual(materialized.output.unresolvedQuestions, []);
   assert.equal(materialized.sourceContent.slice(0, materialized.anchorOffset),
     sourceBefore.slice(0, sourceBefore.indexOf(anchor)));
   assert.equal(mutation.newContent.slice(0, materialized.anchorOffset),
@@ -133,6 +134,41 @@ function client(mode, counter) {
     (error) => error.pilotCode === "PILOT_AUTHORITY_VIOLATION"
   );
   assert.throws(
+    () => materializeControlledInsertion(canonicalRequest(sourceBefore, {
+      workspaceFiles: [{
+        path: TARGET,
+        content: sourceBefore,
+        contentHash: contentHash("different"),
+        authority: "change_allowed",
+        relatedSymbols: ["symbol:main"]
+      }]
+    }), validInsertion),
+    (error) => error.pilotCode === "PILOT_AUTHORITY_VIOLATION"
+  );
+  assert.throws(
+    () => controlledInsertionInstruction(canonicalRequest(sourceBefore, {
+      workspaceFiles: [{
+        path: "apps/cli/src/not-authorized.ts",
+        content: sourceBefore,
+        contentHash: contentHash(sourceBefore),
+        authority: "change_allowed",
+        relatedSymbols: []
+      }]
+    })),
+    (error) => error.pilotCode === "PILOT_AUTHORITY_VIOLATION"
+  );
+  for (const invalidInsertion of [
+    { content: "const value = true;" },
+    { schemaVersion: "bounded.controlled-insertion-output/v1" },
+    { schemaVersion: "bounded.controlled-insertion-output/v1", content: "" },
+    { ...validInsertion, extra: true }
+  ]) {
+    assert.throws(
+      () => materializeControlledInsertion(canonicalRequest(), invalidInsertion),
+      (error) => error.code === "RUNPOD_RESPONSE_SCHEMA_INVALID"
+    );
+  }
+  assert.throws(
     () => materializeControlledInsertion(canonicalRequest(), outputFor({},
       "over-insertion-limit")),
     (error) => error.pilotCode === "PILOT_PATCH_LIMIT_EXCEEDED"
@@ -150,14 +186,47 @@ function client(mode, counter) {
   const insertionSchema = controlledInsertionOutputSchema();
   assert.equal(insertionSchema.additionalProperties, false);
   assert.deepEqual(Object.keys(insertionSchema.properties).sort(), [
-    "assumptions", "content", "schemaVersion", "summary", "unresolvedQuestions"
+    "content", "schemaVersion"
   ]);
+  assert.deepEqual(insertionSchema.required, ["schemaVersion", "content"]);
   assert.equal("path" in insertionSchema.properties, false);
   assert.equal("operation" in insertionSchema.properties, false);
-  const insertionInstruction = controlledInsertionInstruction();
+  assert.equal("summary" in insertionSchema.properties, false);
+  assert.equal("assumptions" in insertionSchema.properties, false);
+  assert.equal("unresolvedQuestions" in insertionSchema.properties, false);
+  const authorityContext = resolveControlledInsertionAuthority(canonicalRequest());
+  const insertionInstruction = controlledInsertionInstruction(canonicalRequest());
+  const parsedInsertionInstruction = JSON.parse(insertionInstruction);
   assert.equal(insertionInstruction.includes(sourceBefore), false);
-  assert.equal(insertionInstruction.includes(TARGET), false);
+  assert.equal(parsedInsertionInstruction.target.path, TARGET);
+  assert.equal(parsedInsertionInstruction.target.language, "TypeScript");
+  assert.equal(parsedInsertionInstruction.target.authorizedAnchor, anchor);
+  assert.equal(parsedInsertionInstruction.target.insertionPosition,
+    "immediately before the authorized anchor");
+  assert.equal(parsedInsertionInstruction.target.sourceExcerpt.content,
+    authorityContext.excerpt);
+  const sourceLines = sourceBefore.split(/\r?\n/);
+  const anchorLine = sourceBefore.slice(0, sourceBefore.indexOf(anchor)).split(/\r?\n/).length - 1;
+  assert.equal(authorityContext.excerpt,
+    sourceLines.slice(Math.max(0, anchorLine - 8), anchorLine + 5).join("\n"));
+  assert.ok(authorityContext.excerpt.split(/\r?\n/).length <= 13);
+  assert.ok(authorityContext.excerpt.length < sourceBefore.length);
   assert.ok(insertionInstruction.includes("model-worker-runpod-live-smoke"));
+  for (const forbiddenField of [
+    "operation", "expectedContentHash", "relatedPlanStepIds", "relatedSymbolIds"
+  ]) {
+    assert.equal(forbiddenField in parsedInsertionInstruction.target, false);
+  }
+  const requirements = parsedInsertionInstruction.insertionRequirements.join(" ");
+  for (const phrase of [
+    "Return TypeScript source only", "do not use markdown code fences",
+    "shell/bash syntax", "placeholder/example commands", "unrelated explanatory comments",
+    "duplicate blocks", "Do not reproduce the anchor", "existing source text",
+    "Do not delete, replace, reorder, or rewrite existing declarations",
+    "smallest additive implementation"
+  ]) {
+    assert.ok(requirements.includes(phrase), phrase);
+  }
   const definition = validateDefinition(JSON.parse(await readFile(join(
     root, "pilots/controlled-real-coding-v1/runpod-live-help/task.json"
   ), "utf8")));
@@ -190,7 +259,7 @@ function client(mode, counter) {
   }
   assert.equal(PILOT_EXECUTOR_OUTPUT_TOKEN_LIMIT, 6_144);
   assert.equal(PILOT_MAX_INSERTION_LINES, 60);
-  assert.equal(PILOT_PROVIDER_MAX_OUTPUT_TOKENS, 6_000);
+  assert.equal(PILOT_PROVIDER_MAX_OUTPUT_TOKENS, 1_024);
   assert.equal(PILOT_MODEL_CONTEXT_TOKEN_LIMIT, 16_384);
   assert.ok(PILOT_PROVIDER_TIMEOUT_MS <= PILOT_EXECUTION_RUNTIME_MS);
   assert.ok(PILOT_PROVIDER_MAX_OUTPUT_TOKENS <= PILOT_EXECUTOR_OUTPUT_TOKEN_LIMIT);
@@ -288,7 +357,7 @@ function client(mode, counter) {
       ).execute(modelRequest, {}),
       (error) => error.code === "RUNPOD_RESPONSE_TRUNCATED"
     );
-    assert.equal(providerRequestBody.max_tokens, 6_000);
+    assert.equal(providerRequestBody.max_tokens, 1_024);
     assert.equal(providerRequestBody.response_format.type, "json_schema");
     assert.deepEqual(
       providerRequestBody.response_format.json_schema.schema,
@@ -443,14 +512,21 @@ function client(mode, counter) {
     PILOT_EXECUTOR_OUTPUT_TOKEN_LIMIT
   );
   assert.deepEqual(validCounter.lastRequest.outputSchema.required, [
-    "schemaVersion", "content", "summary", "assumptions", "unresolvedQuestions"
+    "schemaVersion", "content"
   ]);
   assert.equal(
     validCounter.lastRequest.outputSchema.properties.schemaVersion.const,
     "bounded.controlled-insertion-output/v1"
   );
   assert.equal("mutations" in validCounter.lastRequest.outputSchema.properties, false);
+  assert.deepEqual(Object.keys(validCounter.lastRequest.outputSchema.properties).sort(), [
+    "content", "schemaVersion"
+  ]);
   assert.equal(validCounter.lastRequest.instruction.includes(sourceBefore), false);
+  const liveInsertionInstruction = JSON.parse(validCounter.lastRequest.instruction);
+  assert.equal(liveInsertionInstruction.target.path, TARGET);
+  assert.equal(liveInsertionInstruction.target.language, "TypeScript");
+  assert.equal(liveInsertionInstruction.target.authorizedAnchor, anchor);
   assert.ok(PILOT_PROVIDER_TIMEOUT_MS <= validCounter.lastRequest.remainingRuntimeMs);
   assert.ok(
     PILOT_PROVIDER_MAX_OUTPUT_TOKENS <= validCounter.lastRequest.outputTokenLimit
