@@ -219,14 +219,23 @@ function client(mode, counter) {
   }
   const requirements = parsedInsertionInstruction.insertionRequirements.join(" ");
   for (const phrase of [
-    "Return TypeScript source only", "do not use markdown code fences",
-    "shell/bash syntax", "placeholder/example commands", "unrelated explanatory comments",
+    "Return syntactically valid TypeScript source only",
+    "raw multiline text inside single-quoted or double-quoted string literals",
+    "array of strings joined with \"\\n\"", "explicit escaped \"\\n\" sequences",
+    "shell/bash heredoc or string syntax", "do not use markdown code fences",
+    "help text printed to stdout must itself visibly include both literal flags --help and -h",
+    "process.argv includes checks do not satisfy this printed-help requirement",
+    "placeholder/example commands", "unrelated explanatory comments",
     "duplicate blocks", "Do not reproduce the anchor", "existing source text",
     "Do not delete, replace, reorder, or rewrite existing declarations",
     "smallest additive implementation"
   ]) {
     assert.ok(requirements.includes(phrase), phrase);
   }
+  assert.ok(parsedInsertionInstruction.preferredTypeScriptPattern.includes(
+    "].join(\"\\n\")"
+  ));
+  assert.ok(parsedInsertionInstruction.preferredTypeScriptPattern.includes("--help, -h"));
   const definition = validateDefinition(JSON.parse(await readFile(join(
     root, "pilots/controlled-real-coding-v1/runpod-live-help/task.json"
   ), "utf8")));

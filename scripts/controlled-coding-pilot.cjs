@@ -209,14 +209,19 @@ function controlledInsertionInstruction(request) {
       "Handle --help and -h before normal execution.",
       "Print concise usage to stdout and exit successfully.",
       "Mention literal command name model-worker-runpod-live-smoke.",
-      "Mention --help, -h, LLM_UPSTREAM_URL, DLLM_UPSTREAM_URL, LLM_MODEL_ID, DLLM_MODEL_ID, RUNPOD_LIVE_REQUIRED, and 127.0.0.1:8790.",
+      "The help text printed to stdout must itself visibly include both literal flags --help and -h; process.argv includes checks do not satisfy this printed-help requirement.",
+      "The printed help text must mention LLM_UPSTREAM_URL, DLLM_UPSTREAM_URL, LLM_MODEL_ID, DLLM_MODEL_ID, RUNPOD_LIVE_REQUIRED, and default proxy 127.0.0.1:8790.",
       "Run help handling before environment validation, report creation, proxy startup, port binding, or upstream requests; leave normal non-help behavior unchanged.",
-      "Return TypeScript source only in content; do not use markdown code fences or shell/bash syntax.",
+      "Return syntactically valid TypeScript source only in content.",
+      "Do not put raw multiline text inside single-quoted or double-quoted string literals.",
+      "Represent multiline help text using an array of strings joined with \"\\n\" (preferred) or explicit escaped \"\\n\" sequences.",
+      "Do not use shell/bash heredoc or string syntax, and do not use markdown code fences.",
       "Do not output placeholder/example commands, unrelated explanatory comments, duplicate blocks, or repeated implementation.",
       "Do not reproduce the anchor or existing source text.",
       "Do not delete, replace, reorder, or rewrite existing declarations.",
       "Produce the smallest additive implementation; content must contain only code intended for insertion immediately before the authorized anchor."
     ],
+    preferredTypeScriptPattern: "console.log([\"Usage: model-worker-runpod-live-smoke [options]\", \"\", \"Options:\", \"  --help, -h               Show this help message.\"].join(\"\\n\"));",
     maxInsertionLines: PILOT_MAX_INSERTION_LINES
   });
 }
