@@ -119,6 +119,21 @@ function liveProviderConfiguration(environment) {
   return { baseUrl: url.toString().replace(/\/+$/, ""), credential, modelId };
 }
 
+function pilotProviderClientConfiguration(schemaVersion, providerConfig) {
+  return {
+    schemaVersion,
+    modelId: providerConfig.modelId,
+    endpoint: {
+      type: "custom_openai_compatible",
+      baseUrl: providerConfig.baseUrl
+    },
+    structuredOutputMode: "json_schema",
+    requestTimeoutMs: PILOT_PROVIDER_TIMEOUT_MS,
+    temperature: 0,
+    maxOutputTokens: PILOT_PROVIDER_MAX_OUTPUT_TOKENS
+  };
+}
+
 function reportBase(input) {
   return {
     schemaVersion: REPORT_VERSION,
@@ -290,18 +305,13 @@ async function runControlledCodingPilot(options = {}) {
       }
     };
     const concreteClient = options.modelClient ??
-      new integrations.RunpodOpenAICompatibleModelClient({
-        schemaVersion: integrations.RUNPOD_MODEL_CLIENT_VERSION,
-        modelId: providerConfig.modelId,
-        endpoint: {
-          type: "custom_openai_compatible",
-          baseUrl: providerConfig.baseUrl
-        },
-        structuredOutputMode: "json_object",
-        requestTimeoutMs: PILOT_PROVIDER_TIMEOUT_MS,
-        temperature: 0,
-        maxOutputTokens: PILOT_PROVIDER_MAX_OUTPUT_TOKENS
-      }, credentials);
+      new integrations.RunpodOpenAICompatibleModelClient(
+        pilotProviderClientConfiguration(
+          integrations.RUNPOD_MODEL_CLIENT_VERSION,
+          providerConfig
+        ),
+        credentials
+      );
     const countedClient = {
       async execute(request, executionOptions) {
         providerCallCount += 1;
@@ -645,6 +655,7 @@ module.exports = {
   TARGET,
   hash,
   patchLines,
+  pilotProviderClientConfiguration,
   runControlledCodingPilot,
   validateDefinition
 };

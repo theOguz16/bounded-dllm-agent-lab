@@ -13,6 +13,7 @@ const {
   PILOT_PROVIDER_MAX_OUTPUT_TOKENS,
   PILOT_PROVIDER_TIMEOUT_MS,
   TARGET,
+  pilotProviderClientConfiguration,
   runControlledCodingPilot,
   validateDefinition
 } = require("./controlled-coding-pilot.cjs");
@@ -109,11 +110,29 @@ function client(mode, counter) {
     schemaVersion: integrations.RUNPOD_MODEL_CLIENT_VERSION,
     modelId: "budget-fixture",
     endpoint: { type: "serverless", endpointId: "offline_budget" },
-    structuredOutputMode: "json_object",
+    structuredOutputMode: "json_schema",
     requestTimeoutMs: PILOT_PROVIDER_TIMEOUT_MS,
     temperature: 0,
     maxOutputTokens: PILOT_PROVIDER_MAX_OUTPUT_TOKENS,
     ...overrides
+  });
+  assert.deepEqual(pilotProviderClientConfiguration(
+    integrations.RUNPOD_MODEL_CLIENT_VERSION,
+    {
+      modelId: "budget-fixture",
+      baseUrl: "https://fixture.invalid/v1"
+    }
+  ), {
+    schemaVersion: integrations.RUNPOD_MODEL_CLIENT_VERSION,
+    modelId: "budget-fixture",
+    endpoint: {
+      type: "custom_openai_compatible",
+      baseUrl: "https://fixture.invalid/v1"
+    },
+    structuredOutputMode: "json_schema",
+    requestTimeoutMs: PILOT_PROVIDER_TIMEOUT_MS,
+    temperature: 0,
+    maxOutputTokens: PILOT_PROVIDER_MAX_OUTPUT_TOKENS
   });
   await assert.rejects(
     new integrations.RunpodOpenAICompatibleModelClient(
@@ -160,6 +179,30 @@ function client(mode, counter) {
       (error) => error.code === "RUNPOD_RESPONSE_TRUNCATED"
     );
     assert.equal(providerRequestBody.max_tokens, 4_000);
+    assert.equal(providerRequestBody.response_format.type, "json_schema");
+    assert.deepEqual(
+      providerRequestBody.response_format.json_schema.schema,
+      modelRequest.outputSchema
+    );
+    await assert.rejects(
+      new integrations.RunpodOpenAICompatibleModelClient(
+        clientConfiguration({ structuredOutputMode: "json_object" }), credential
+      ).execute(modelRequest, {}),
+      (error) => error.code === "RUNPOD_RESPONSE_TRUNCATED"
+    );
+    assert.deepEqual(providerRequestBody.response_format, { type: "json_object" });
+    globalThis.fetch = async () => new Response(JSON.stringify({
+      error: { message: "schema unsupported" }
+    }), {
+      status: 400,
+      headers: { "content-type": "application/json" }
+    });
+    await assert.rejects(
+      new integrations.RunpodOpenAICompatibleModelClient(
+        clientConfiguration(), credential
+      ).execute(modelRequest, {}),
+      (error) => error.code === "RUNPOD_JSON_SCHEMA_UNSUPPORTED"
+    );
   } finally {
     globalThis.fetch = originalFetch;
   }
@@ -260,6 +303,13 @@ function client(mode, counter) {
     validCounter.lastRequest.outputTokenLimit,
     PILOT_EXECUTOR_OUTPUT_TOKEN_LIMIT
   );
+  assert.deepEqual(validCounter.lastRequest.outputSchema.required, [
+    "schemaVersion", "mutations", "summary", "assumptions", "unresolvedQuestions"
+  ]);
+  assert.equal(
+    validCounter.lastRequest.outputSchema.properties.schemaVersion.const,
+    integrations.CODING_EXECUTOR_MODEL_OUTPUT_VERSION
+  );
   assert.ok(PILOT_PROVIDER_TIMEOUT_MS <= validCounter.lastRequest.remainingRuntimeMs);
   assert.ok(
     PILOT_PROVIDER_MAX_OUTPUT_TOKENS <= validCounter.lastRequest.outputTokenLimit
@@ -334,6 +384,9 @@ function client(mode, counter) {
       "dry-run-zero-provider-calls",
       "provider-budget-fail-closed",
       "truncated-provider-response-rejected",
+      "canonical-json-schema-forwarded",
+      "json-schema-unsupported-fail-closed",
+      "explicit-json-object-supported",
       "pilot-provider-budget-compatible",
       "safe-provider-debug-diagnostic",
       "two-flag-guard",
