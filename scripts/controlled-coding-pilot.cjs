@@ -15,6 +15,10 @@ const REPORT_VERSION = "bounded.controlled-coding-pilot-report/v1";
 const DEFINITION_VERSION = "bounded.controlled-coding-pilot/v1";
 const TARGET = "apps/cli/src/model-worker-runpod-live-smoke.ts";
 const DEFINITION = "pilots/controlled-real-coding-v1/runpod-live-help/task.json";
+const INSERTION_OUTPUT_VERSION = "bounded.controlled-insertion-output/v1";
+const INSERTION_ANCHOR = "const reportName = \"model-worker-runpod-live-smoke-v1\";";
+const PILOT_MAX_INSERTION_LINES = 60;
+const PILOT_MAX_INSERTION_BYTES = 20_000;
 const PILOT_MODEL_CONTEXT_TOKEN_LIMIT = 16_384;
 const PILOT_EXECUTION_RUNTIME_MS = 120_000;
 const PILOT_EXECUTOR_OUTPUT_TOKEN_LIMIT = 6_144;
@@ -138,6 +142,111 @@ function pilotProviderClientConfiguration(schemaVersion, providerConfig) {
   };
 }
 
+function controlledInsertionOutputSchema() {
+  return {
+    type: "object",
+    additionalProperties: false,
+    required: ["schemaVersion", "content", "summary", "assumptions", "unresolvedQuestions"],
+    properties: {
+      schemaVersion: { type: "string", const: INSERTION_OUTPUT_VERSION },
+      content: { type: "string" },
+      summary: { type: "string" },
+      assumptions: { type: "array", items: { type: "string" } },
+      unresolvedQuestions: { type: "array", items: { type: "string" } }
+    }
+  };
+}
+
+function controlledInsertionInstruction() {
+  return canonical({
+    role: "Return only the bounded insertion content requested by the control plane.",
+    insertionRequirements: [
+      "Handle --help and -h before normal execution.",
+      "Print concise usage to stdout and exit successfully.",
+      "Mention literal command name model-worker-runpod-live-smoke.",
+      "Mention --help, -h, LLM_UPSTREAM_URL, DLLM_UPSTREAM_URL, LLM_MODEL_ID, DLLM_MODEL_ID, RUNPOD_LIVE_REQUIRED, and 127.0.0.1:8790.",
+      "Create no reports, perform no environment validation, start no proxy, bind no port, and make no upstream request.",
+      "Return only code to insert; do not reproduce, replace, or delete existing source text."
+    ],
+    maxInsertionLines: PILOT_MAX_INSERTION_LINES
+  });
+}
+
+function requireStringArray(value) {
+  return Array.isArray(value) && value.every((item) => typeof item === "string");
+}
+
+function validateInsertionOutput(value) {
+  const keys = ["schemaVersion", "content", "summary", "assumptions", "unresolvedQuestions"];
+  if (
+    !value || typeof value !== "object" || Array.isArray(value) ||
+    canonical(Object.keys(value).sort()) !== canonical(keys.sort()) ||
+    value.schemaVersion !== INSERTION_OUTPUT_VERSION ||
+    typeof value.content !== "string" || value.content.trim().length === 0 ||
+    Buffer.byteLength(value.content) > PILOT_MAX_INSERTION_BYTES ||
+    value.content.split(/\r?\n/).length > PILOT_MAX_INSERTION_LINES ||
+    typeof value.summary !== "string" ||
+    !requireStringArray(value.assumptions) || !requireStringArray(value.unresolvedQuestions)
+  ) {
+    const lineExceeded = typeof value?.content === "string" &&
+      value.content.split(/\r?\n/).length > PILOT_MAX_INSERTION_LINES;
+    throw Object.assign(new Error(lineExceeded
+      ? "PILOT_PATCH_LIMIT_EXCEEDED"
+      : "CONTROLLED_INSERTION_OUTPUT_INVALID"), {
+      ...(lineExceeded ? { pilotCode: "PILOT_PATCH_LIMIT_EXCEEDED" } : {}),
+      code: lineExceeded ? "PILOT_PATCH_LIMIT_EXCEEDED" : "RUNPOD_RESPONSE_SCHEMA_INVALID"
+    });
+  }
+  return value;
+}
+
+function materializeControlledInsertion(request, providerOutput) {
+  const insertion = validateInsertionOutput(providerOutput);
+  const bounded = JSON.parse(request.instruction);
+  const source = bounded.workspaceFiles?.find((file) => file.path === TARGET);
+  const allowed = bounded.authorityRules?.allowedChangePaths?.some(
+    (scope) => pathMatchesScope(TARGET, scope)
+  );
+  const forbidden = bounded.authorityRules?.forbiddenPaths?.some(
+    (scope) => pathMatchesScope(TARGET, scope)
+  );
+  if (!source || source.authority !== "change_allowed" || !allowed || forbidden ||
+      hash(source.content) !== source.contentHash) {
+    throw Object.assign(new Error("PILOT_AUTHORITY_VIOLATION"), {
+      pilotCode: "PILOT_AUTHORITY_VIOLATION"
+    });
+  }
+  const firstAnchor = source.content.indexOf(INSERTION_ANCHOR);
+  if (firstAnchor < 0 || source.content.indexOf(INSERTION_ANCHOR,
+    firstAnchor + INSERTION_ANCHOR.length) >= 0) {
+    throw Object.assign(new Error("PILOT_AUTHORITY_VIOLATION"), {
+      pilotCode: "PILOT_AUTHORITY_VIOLATION"
+    });
+  }
+  const content = insertion.content.endsWith("\n") ? insertion.content : `${insertion.content}\n`;
+  const newContent = source.content.slice(0, firstAnchor) + content +
+    source.content.slice(firstAnchor);
+  return {
+    output: {
+      schemaVersion: "bounded.executor-model-output/v1",
+      mutations: [{
+        path: TARGET,
+        operation: "replace",
+        expectedContentHash: source.contentHash,
+        newContent,
+        relatedPlanStepIds: [bounded.existingPlan.steps[0].stepId],
+        relatedSymbolIds: source.relatedSymbols
+      }],
+      summary: insertion.summary,
+      assumptions: insertion.assumptions,
+      unresolvedQuestions: insertion.unresolvedQuestions
+    },
+    insertionContent: content,
+    sourceContent: source.content,
+    anchorOffset: firstAnchor
+  };
+}
+
 function reportBase(input) {
   return {
     schemaVersion: REPORT_VERSION,
@@ -228,6 +337,14 @@ function patchLines(patch) {
     (line.startsWith("+") && !line.startsWith("+++")) ||
     (line.startsWith("-") && !line.startsWith("---"))
   ).length;
+}
+
+function enforceSemanticPatchLimit(lineCount, maxPatchLines) {
+  if (lineCount > maxPatchLines) {
+    throw Object.assign(new Error("PILOT_PATCH_LIMIT_EXCEEDED"), {
+      pilotCode: "PILOT_PATCH_LIMIT_EXCEEDED"
+    });
+  }
 }
 
 function pathMatchesScope(filePath, scope) {
@@ -386,7 +503,15 @@ async function runControlledCodingPilot(options = {}) {
               providerErrorCode: "RUNPOD_REQUEST_REJECTED"
             };
           }
-          const result = await concreteClient.execute(request, executionOptions);
+          const insertionInstruction = controlledInsertionInstruction();
+          const providerResult = await concreteClient.execute({
+            ...request,
+            instruction: insertionInstruction,
+            instructionHash: hash(insertionInstruction),
+            outputSchema: controlledInsertionOutputSchema()
+          }, executionOptions);
+          const materialized = materializeControlledInsertion(request, providerResult.output);
+          const result = { ...providerResult, output: materialized.output };
           if (
             result?.output &&
             typeof result.output === "object" &&
@@ -407,10 +532,7 @@ async function runControlledCodingPilot(options = {}) {
                 ));
               }
             }
-            if (
-              result.output.mutations.length > definition.maxChangedFiles ||
-              proposedPatchLines > definition.maxPatchLines
-            ) {
+            if (result.output.mutations.length > definition.maxChangedFiles) {
               providerDiagnostic = {
                 proposedPatchLines,
                 maxPatchLines: definition.maxPatchLines,
@@ -421,6 +543,17 @@ async function runControlledCodingPilot(options = {}) {
                 pilotCode: "PILOT_PATCH_LIMIT_EXCEEDED"
               });
             }
+            try {
+              enforceSemanticPatchLimit(proposedPatchLines, definition.maxPatchLines);
+            } catch (error) {
+              providerDiagnostic = {
+                proposedPatchLines,
+                maxPatchLines: definition.maxPatchLines,
+                executorMutationLineBudget
+              };
+              providerPilotFailure = "PILOT_PATCH_LIMIT_EXCEEDED";
+              throw error;
+            }
             providerDiagnostic = {
               proposedPatchLines,
               maxPatchLines: definition.maxPatchLines,
@@ -430,6 +563,9 @@ async function runControlledCodingPilot(options = {}) {
           lifecycle.push("pilot.provider.completed");
           return result;
         } catch (error) {
+          if (FAILURE_CODES.has(error?.pilotCode)) {
+            providerPilotFailure = error.pilotCode;
+          }
           const errorCode = typeof error?.code === "string" &&
             /^RUNPOD_[A-Z0-9_]+$/.test(error.code)
             ? error.code
@@ -578,11 +714,7 @@ async function runControlledCodingPilot(options = {}) {
       await writeFile(absolute, file.content);
     }
     const lineCount = patchLines(generatedPatch);
-    if (lineCount > definition.maxPatchLines) {
-      throw Object.assign(new Error("PILOT_PATCH_LIMIT_EXCEEDED"), {
-        pilotCode: "PILOT_PATCH_LIMIT_EXCEEDED"
-      });
-    }
+    enforceSemanticPatchLimit(lineCount, definition.maxPatchLines);
     lifecycle.push("pilot.verifier.started");
     let verifierStage = "typecheck";
     try {
@@ -731,6 +863,7 @@ module.exports = {
   DEFINITION,
   PILOT_EXECUTION_RUNTIME_MS,
   PILOT_EXECUTOR_OUTPUT_TOKEN_LIMIT,
+  PILOT_MAX_INSERTION_LINES,
   PILOT_MODEL_CONTEXT_TOKEN_LIMIT,
   PILOT_PROVIDER_MAX_OUTPUT_TOKENS,
   PILOT_PROVIDER_TIMEOUT_MS,
@@ -738,8 +871,12 @@ module.exports = {
   TARGET,
   hash,
   patchLines,
+  controlledInsertionInstruction,
+  controlledInsertionOutputSchema,
+  enforceSemanticPatchLimit,
   classifyVerifierFailure,
   deriveExecutorMutationLineBudget,
+  materializeControlledInsertion,
   pilotProviderClientConfiguration,
   runControlledCodingPilot,
   validateDefinition

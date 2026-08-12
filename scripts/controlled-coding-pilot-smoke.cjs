@@ -10,12 +10,17 @@ const { join } = require("node:path");
 const {
   PILOT_EXECUTION_RUNTIME_MS,
   PILOT_EXECUTOR_OUTPUT_TOKEN_LIMIT,
+  PILOT_MAX_INSERTION_LINES,
   PILOT_MODEL_CONTEXT_TOKEN_LIMIT,
   PILOT_PROVIDER_MAX_OUTPUT_TOKENS,
   PILOT_PROVIDER_TIMEOUT_MS,
   TARGET,
   classifyVerifierFailure,
+  controlledInsertionInstruction,
+  controlledInsertionOutputSchema,
   deriveExecutorMutationLineBudget,
+  enforceSemanticPatchLimit,
+  materializeControlledInsertion,
   pilotProviderClientConfiguration,
   runControlledCodingPilot,
   validateDefinition
@@ -28,9 +33,6 @@ function contentHash(content) {
 function outputFor(request, mode = "valid") {
   if (mode === "malformed") return "not-an-object";
   if (mode === "code-fenced") return "```json\n{}\n```";
-  const instruction = JSON.parse(request.instruction);
-  const target = instruction.workspaceFiles.find((file) => file.path === TARGET);
-  assert.ok(target);
   const help = [
     "if (process.argv.includes(\"--help\") || process.argv.includes(\"-h\")) {",
     "  console.log([",
@@ -43,55 +45,24 @@ function outputFor(request, mode = "valid") {
     "}",
     ""
   ].join("\n");
-  const semanticPadding = Array.from(
-    { length: 42 },
-    (_, index) => `// controlled semantic padding ${index + 1}`
-  ).join("\n") + "\n";
-  let path = TARGET;
-  let content = `${help}${semanticPadding}${target.content}`;
-  if (mode === "unauthorized") path = "docs/unauthorized.md";
-  if (mode === "dependency") path = "package-lock.json";
-  if (mode === "patch-limit") {
-    const overLimitPadding = Array.from(
-      { length: 112 },
-      (_, index) => `// controlled over-limit padding ${index + 1}`
-    ).join("\n") + "\n";
-    content = `${help}${overLimitPadding}${target.content}`;
+  let content = help;
+  if (mode === "over-insertion-limit") {
+    content = Array.from({ length: 61 }, (_, index) => `// line ${index + 1}`).join("\n");
   }
-  if (mode === "verifier-failure") {
-    content = `const leaked = process.env.PILOT_SECRET;\n${help}${target.content}`;
-  }
+  if (mode === "verifier-failure") content = "const leaked = process.env.PILOT_SECRET;\n";
   if (mode === "typecheck-failure") {
-    const declarationsStart = target.content.indexOf("type LiveSmokeStatus");
-    const declarationsEnd = target.content.indexOf("const reportName");
-    assert.ok(declarationsStart >= 0 && declarationsEnd > declarationsStart);
-    content = `${help}${target.content.slice(0, declarationsStart)}` +
-      target.content.slice(declarationsEnd);
+    content = "const controlledMissing: ControlledMissingType = {};\n";
   }
-  const mutations = mode === "too-many"
-    ? ["docs/a.md", "docs/b.md", "docs/c.md"].map((mutationPath) => ({
-        path: mutationPath,
-        operation: "replace",
-        expectedContentHash: contentHash(target.content),
-        newContent: content,
-        relatedPlanStepIds: [instruction.existingPlan.steps[0].stepId],
-        relatedSymbolIds: []
-      }))
-    : [{
-        path,
-        operation: "replace",
-        expectedContentHash: contentHash(target.content),
-        newContent: content,
-        relatedPlanStepIds: [instruction.existingPlan.steps[0].stepId],
-        relatedSymbolIds: path === TARGET ? target.relatedSymbols : []
-      }];
-  return {
-    schemaVersion: "bounded.executor-model-output/v1",
-    mutations,
+  const output = {
+    schemaVersion: "bounded.controlled-insertion-output/v1",
+    content,
     summary: "Controlled fake-provider patch.",
     assumptions: [],
     unresolvedQuestions: []
   };
+  if (mode === "path-selection") output.path = "docs/unauthorized.md";
+  if (mode === "operation-selection") output.operation = "delete";
+  return output;
 }
 
 function client(mode, counter) {
@@ -108,6 +79,85 @@ function client(mode, counter) {
   const root = process.cwd();
   const temporary = await mkdtemp(join(tmpdir(), "controlled-pilot-smoke-"));
   const sourceBefore = await readFile(join(root, TARGET), "utf8");
+  const anchor = "const reportName = \"model-worker-runpod-live-smoke-v1\";";
+  const canonicalRequest = (content = sourceBefore, overrides = {}) => ({
+    instruction: JSON.stringify({
+      existingPlan: { steps: [{ stepId: "step-1" }] },
+      workspaceFiles: [{
+        path: TARGET,
+        content,
+        contentHash: contentHash(content),
+        authority: "change_allowed",
+        relatedSymbols: ["symbol:main"]
+      }],
+      authorityRules: {
+        allowedChangePaths: [TARGET],
+        forbiddenPaths: []
+      },
+      ...overrides
+    })
+  });
+  const validInsertion = outputFor({}, "valid");
+  const materialized = materializeControlledInsertion(canonicalRequest(), validInsertion);
+  const mutation = materialized.output.mutations[0];
+  assert.equal(mutation.path, TARGET);
+  assert.equal(mutation.operation, "replace");
+  assert.equal(mutation.expectedContentHash, contentHash(sourceBefore));
+  assert.equal(materialized.sourceContent.slice(0, materialized.anchorOffset),
+    sourceBefore.slice(0, sourceBefore.indexOf(anchor)));
+  assert.equal(mutation.newContent.slice(0, materialized.anchorOffset),
+    sourceBefore.slice(0, sourceBefore.indexOf(anchor)));
+  assert.equal(mutation.newContent.slice(
+    materialized.anchorOffset + materialized.insertionContent.length
+  ), sourceBefore.slice(sourceBefore.indexOf(anchor)));
+  for (const declaration of ["type LiveSmokeStatus", "type LiveSmokeReport"]) {
+    const start = sourceBefore.indexOf(declaration);
+    const end = sourceBefore.indexOf("\n};", start) + 3;
+    assert.ok(start >= 0 && end > start);
+    assert.ok(mutation.newContent.includes(sourceBefore.slice(start, end)));
+  }
+  assert.throws(
+    () => materializeControlledInsertion(canonicalRequest(sourceBefore.replace(anchor, "")),
+      validInsertion),
+    (error) => error.pilotCode === "PILOT_AUTHORITY_VIOLATION"
+  );
+  assert.throws(
+    () => materializeControlledInsertion(canonicalRequest(`${sourceBefore}\n${anchor}\n`),
+      validInsertion),
+    (error) => error.pilotCode === "PILOT_AUTHORITY_VIOLATION"
+  );
+  assert.throws(
+    () => materializeControlledInsertion(canonicalRequest(sourceBefore, {
+      authorityRules: { allowedChangePaths: [TARGET], forbiddenPaths: [TARGET] }
+    }), validInsertion),
+    (error) => error.pilotCode === "PILOT_AUTHORITY_VIOLATION"
+  );
+  assert.throws(
+    () => materializeControlledInsertion(canonicalRequest(), outputFor({},
+      "over-insertion-limit")),
+    (error) => error.pilotCode === "PILOT_PATCH_LIMIT_EXCEEDED"
+  );
+  assert.throws(
+    () => materializeControlledInsertion(canonicalRequest(), {
+      ...validInsertion,
+      content: "x".repeat(20_001)
+    }),
+    (error) => error.code === "RUNPOD_RESPONSE_SCHEMA_INVALID"
+  );
+  assert.throws(() => enforceSemanticPatchLimit(121, 120),
+    (error) => error.pilotCode === "PILOT_PATCH_LIMIT_EXCEEDED");
+  assert.doesNotThrow(() => enforceSemanticPatchLimit(120, 120));
+  const insertionSchema = controlledInsertionOutputSchema();
+  assert.equal(insertionSchema.additionalProperties, false);
+  assert.deepEqual(Object.keys(insertionSchema.properties).sort(), [
+    "assumptions", "content", "schemaVersion", "summary", "unresolvedQuestions"
+  ]);
+  assert.equal("path" in insertionSchema.properties, false);
+  assert.equal("operation" in insertionSchema.properties, false);
+  const insertionInstruction = controlledInsertionInstruction();
+  assert.equal(insertionInstruction.includes(sourceBefore), false);
+  assert.equal(insertionInstruction.includes(TARGET), false);
+  assert.ok(insertionInstruction.includes("model-worker-runpod-live-smoke"));
   const definition = validateDefinition(JSON.parse(await readFile(join(
     root, "pilots/controlled-real-coding-v1/runpod-live-help/task.json"
   ), "utf8")));
@@ -139,6 +189,7 @@ function client(mode, counter) {
     ]);
   }
   assert.equal(PILOT_EXECUTOR_OUTPUT_TOKEN_LIMIT, 6_144);
+  assert.equal(PILOT_MAX_INSERTION_LINES, 60);
   assert.equal(PILOT_PROVIDER_MAX_OUTPUT_TOKENS, 6_000);
   assert.equal(PILOT_MODEL_CONTEXT_TOKEN_LIMIT, 16_384);
   assert.ok(PILOT_PROVIDER_TIMEOUT_MS <= PILOT_EXECUTION_RUNTIME_MS);
@@ -301,11 +352,31 @@ function client(mode, counter) {
   });
   assert.equal(missingProvider.failureCode, "PILOT_PROVIDER_CONFIGURATION_MISSING");
 
+  const truncatedCounter = { calls: 0 };
+  const truncatedPilot = await runControlledCodingPilot({
+    sourceRoot: root,
+    output: join(temporary, "truncated-provider"),
+    executeProvider: true,
+    confirmLive: true,
+    modelId: "fake-qwen2.5-coder-7b",
+    modelClient: {
+      async execute() {
+        truncatedCounter.calls += 1;
+        const error = new Error("truncated content must not be accepted");
+        error.code = "RUNPOD_RESPONSE_TRUNCATED";
+        throw error;
+      }
+    }
+  });
+  assert.equal(truncatedCounter.calls, 1);
+  assert.equal(truncatedPilot.failureCode, "PILOT_MODEL_RESPONSE_INVALID");
+  assert.equal(truncatedPilot.providerDiagnostic.providerErrorCode,
+    "RUNPOD_RESPONSE_TRUNCATED");
+
   for (const [mode, expected] of [
-    ["unauthorized", "PILOT_AUTHORITY_VIOLATION"],
-    ["dependency", "PILOT_AUTHORITY_VIOLATION"],
-    ["too-many", "PILOT_PATCH_LIMIT_EXCEEDED"],
-    ["patch-limit", "PILOT_PATCH_LIMIT_EXCEEDED"],
+    ["path-selection", "PILOT_MODEL_RESPONSE_INVALID"],
+    ["operation-selection", "PILOT_MODEL_RESPONSE_INVALID"],
+    ["over-insertion-limit", "PILOT_PATCH_LIMIT_EXCEEDED"],
     ["malformed", "PILOT_MODEL_RESPONSE_INVALID"],
     ["code-fenced", "PILOT_MODEL_RESPONSE_INVALID"],
     ["verifier-failure", "PILOT_VERIFICATION_FAILED"],
@@ -326,13 +397,6 @@ function client(mode, counter) {
     assert.equal(failed.artifactValid, false);
     assert.equal(failed.cleanupCompleted, true);
     assert.equal(failed.githubMutationObserved, false);
-    if (mode === "patch-limit") {
-      assert.deepEqual(failed.providerDiagnostic, {
-        proposedPatchLines: 121,
-        maxPatchLines: 120,
-        executorMutationLineBudget: 2 * sourceBefore.split(/\r?\n/).length + 120
-      });
-    }
     if (mode === "typecheck-failure") {
       assert.equal(failed.verifierDiagnostic.verifierStage, "typecheck");
       assert.equal(failed.verifierDiagnostic.verifierCode, "COMMAND_FAILED");
@@ -379,23 +443,25 @@ function client(mode, counter) {
     PILOT_EXECUTOR_OUTPUT_TOKEN_LIMIT
   );
   assert.deepEqual(validCounter.lastRequest.outputSchema.required, [
-    "schemaVersion", "mutations", "summary", "assumptions", "unresolvedQuestions"
+    "schemaVersion", "content", "summary", "assumptions", "unresolvedQuestions"
   ]);
   assert.equal(
     validCounter.lastRequest.outputSchema.properties.schemaVersion.const,
-    integrations.CODING_EXECUTOR_MODEL_OUTPUT_VERSION
+    "bounded.controlled-insertion-output/v1"
   );
+  assert.equal("mutations" in validCounter.lastRequest.outputSchema.properties, false);
+  assert.equal(validCounter.lastRequest.instruction.includes(sourceBefore), false);
   assert.ok(PILOT_PROVIDER_TIMEOUT_MS <= validCounter.lastRequest.remainingRuntimeMs);
   assert.ok(
     PILOT_PROVIDER_MAX_OUTPUT_TOKENS <= validCounter.lastRequest.outputTokenLimit
   );
   assert.deepEqual(valid.changedFiles, [TARGET]);
-  assert.equal(valid.patchLineCount, 51);
+  assert.ok(valid.patchLineCount > 0 && valid.patchLineCount <= 60);
   const targetSourceLines = sourceBefore.split(/\r?\n/).length;
   const expectedMaterializationBudget = 2 * targetSourceLines + 120;
-  assert.ok(2 * targetSourceLines + 51 > 120);
+  assert.equal(expectedMaterializationBudget, 820);
   assert.deepEqual(valid.providerDiagnostic, {
-    proposedPatchLines: 51,
+    proposedPatchLines: valid.patchLineCount,
     maxPatchLines: 120,
     executorMutationLineBudget: expectedMaterializationBudget
   });
@@ -475,7 +541,13 @@ function client(mode, counter) {
       "pilot-provider-budget-compatible",
       "derived-full-file-materialization-budget",
       "read-only-forbidden-lines-excluded",
-      "semantic-51-line-replacement-accepted",
+      "insert-only-provider-schema",
+      "provider-cannot-select-path-or-operation",
+      "unique-authorized-anchor",
+      "deterministic-canonical-materialization",
+      "declarations-byte-preserved",
+      "max-insertion-lines-60",
+      "semantic-121-lines-rejected",
       "safe-provider-debug-diagnostic",
       "precise-minimal-additive-task-prompt",
       "verifier-stage-failure-classification",
