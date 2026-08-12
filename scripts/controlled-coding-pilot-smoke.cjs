@@ -223,6 +223,12 @@ function client(mode, counter) {
     "raw multiline text inside single-quoted or double-quoted string literals",
     "array of strings joined with \"\\n\"", "explicit escaped \"\\n\" sequences",
     "shell/bash heredoc or string syntax", "do not use markdown code fences",
+    "complete conditional early-exit help branch",
+    "process.argv.includes(\"--help\") || process.argv.includes(\"-h\")",
+    "help output only inside that conditional branch",
+    "standalone or unconditional console.log help output is invalid",
+    "call process.exit(0) inside the same branch",
+    "When neither help flag is present, leave normal execution untouched",
     "help text printed to stdout must itself visibly include both literal flags --help and -h",
     "process.argv includes checks do not satisfy this printed-help requirement",
     "placeholder/example commands", "unrelated explanatory comments",
@@ -235,6 +241,10 @@ function client(mode, counter) {
   assert.ok(parsedInsertionInstruction.preferredTypeScriptPattern.includes(
     "].join(\"\\n\")"
   ));
+  assert.ok(parsedInsertionInstruction.preferredTypeScriptPattern.startsWith(
+    "if (process.argv.includes(\"--help\") || process.argv.includes(\"-h\")) {"
+  ));
+  assert.ok(parsedInsertionInstruction.preferredTypeScriptPattern.includes("process.exit(0)"));
   assert.ok(parsedInsertionInstruction.preferredTypeScriptPattern.includes("--help, -h"));
   const definition = validateDefinition(JSON.parse(await readFile(join(
     root, "pilots/controlled-real-coding-v1/runpod-live-help/task.json"

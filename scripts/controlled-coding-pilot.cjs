@@ -206,8 +206,10 @@ function controlledInsertionInstruction(request) {
       }
     },
     insertionRequirements: [
-      "Handle --help and -h before normal execution.",
-      "Print concise usage to stdout and exit successfully.",
+      "Return a complete conditional early-exit help branch that tests process.argv.includes(\"--help\") || process.argv.includes(\"-h\").",
+      "Execute the help output only inside that conditional branch when either flag is present; a standalone or unconditional console.log help output is invalid.",
+      "Print the required concise usage inside the conditional branch and call process.exit(0) inside the same branch.",
+      "When neither help flag is present, leave normal execution untouched.",
       "Mention literal command name model-worker-runpod-live-smoke.",
       "The help text printed to stdout must itself visibly include both literal flags --help and -h; process.argv includes checks do not satisfy this printed-help requirement.",
       "The printed help text must mention LLM_UPSTREAM_URL, DLLM_UPSTREAM_URL, LLM_MODEL_ID, DLLM_MODEL_ID, RUNPOD_LIVE_REQUIRED, and default proxy 127.0.0.1:8790.",
@@ -221,7 +223,7 @@ function controlledInsertionInstruction(request) {
       "Do not delete, replace, reorder, or rewrite existing declarations.",
       "Produce the smallest additive implementation; content must contain only code intended for insertion immediately before the authorized anchor."
     ],
-    preferredTypeScriptPattern: "console.log([\"Usage: model-worker-runpod-live-smoke [options]\", \"\", \"Options:\", \"  --help, -h               Show this help message.\"].join(\"\\n\"));",
+    preferredTypeScriptPattern: "if (process.argv.includes(\"--help\") || process.argv.includes(\"-h\")) { console.log([\"Usage: model-worker-runpod-live-smoke [options]\", \"\", \"Options:\", \"  --help, -h               Show this help message.\", \"... required environment variables ...\", \"Default proxy: 127.0.0.1:8790\"].join(\"\\n\")); process.exit(0); }",
     maxInsertionLines: PILOT_MAX_INSERTION_LINES
   });
 }
