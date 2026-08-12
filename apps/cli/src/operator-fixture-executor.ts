@@ -119,7 +119,8 @@ export class FixtureOperatorExecutionAdapter implements OperatorExecutionAdapter
       path: string;
       beforeContent: string;
       afterContent: string;
-    }) => string = (input) => input.afterContent
+    }) => string = (input) => input.afterContent,
+    private readonly reservedOutputTokens?: number
   ) {}
 
   async execute(input: Parameters<OperatorExecutionAdapter["execute"]>[0]) {
@@ -384,6 +385,7 @@ export class FixtureOperatorExecutionAdapter implements OperatorExecutionAdapter
       authorityPresent: true,
       policyPresent: true,
       hardTotalBudgetTokens: Math.max(1000, request.executionBudget.maxToolCalls * 400),
+      reservedOutputTokens: this.reservedOutputTokens,
       plannerMinimalityProvider: async () => ({
         proposal: { ...proposalCore, proposalHash: hashCanonicalJson(proposalCore) },
         minimalityPlan: {

@@ -89,6 +89,8 @@ function client(mode, counter) {
   const root = process.cwd();
   const temporary = await mkdtemp(join(tmpdir(), "controlled-pilot-smoke-"));
   const sourceBefore = await readFile(join(root, TARGET), "utf8");
+  assert.equal(PILOT_EXECUTOR_OUTPUT_TOKEN_LIMIT, 2_048);
+  assert.equal(PILOT_PROVIDER_MAX_OUTPUT_TOKENS, 2_000);
   assert.ok(PILOT_PROVIDER_TIMEOUT_MS <= PILOT_EXECUTION_RUNTIME_MS);
   assert.ok(PILOT_PROVIDER_MAX_OUTPUT_TOKENS <= PILOT_EXECUTOR_OUTPUT_TOKEN_LIMIT);
   const integrations = await import("../dist/packages/integrations/src/index.js");
@@ -127,6 +129,40 @@ function client(mode, counter) {
     ).execute(modelRequest, {}),
     (error) => error.code === "RUNPOD_REQUEST_REJECTED"
   );
+  const originalFetch = globalThis.fetch;
+  let providerRequestBody;
+  globalThis.fetch = async (url, init) => {
+    const request = url instanceof Request ? url : new Request(url, init);
+    providerRequestBody = JSON.parse(await request.text());
+    return new Response(JSON.stringify({
+      id: "chatcmpl_truncated",
+      object: "chat.completion",
+      created: 1,
+      model: "budget-fixture",
+      choices: [{
+        index: 0,
+        message: { role: "assistant", content: "{\"schemaVersion\":" },
+        finish_reason: "length",
+        logprobs: null
+      }],
+      usage: {
+        prompt_tokens: 10,
+        completion_tokens: PILOT_PROVIDER_MAX_OUTPUT_TOKENS,
+        total_tokens: 10 + PILOT_PROVIDER_MAX_OUTPUT_TOKENS
+      }
+    }), { headers: { "content-type": "application/json" } });
+  };
+  try {
+    await assert.rejects(
+      new integrations.RunpodOpenAICompatibleModelClient(
+        clientConfiguration(), credential
+      ).execute(modelRequest, {}),
+      (error) => error.code === "RUNPOD_RESPONSE_TRUNCATED"
+    );
+    assert.equal(providerRequestBody.max_tokens, 2_000);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
   const validOnly = process.env.CONTROLLED_PILOT_VALID_ONLY === "1";
   if (!validOnly) {
   const noCalls = { calls: 0 };
@@ -297,6 +333,7 @@ function client(mode, counter) {
     checks: [
       "dry-run-zero-provider-calls",
       "provider-budget-fail-closed",
+      "truncated-provider-response-rejected",
       "pilot-provider-budget-compatible",
       "safe-provider-debug-diagnostic",
       "two-flag-guard",
