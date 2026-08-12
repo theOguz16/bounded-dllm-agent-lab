@@ -89,8 +89,8 @@ function client(mode, counter) {
   const root = process.cwd();
   const temporary = await mkdtemp(join(tmpdir(), "controlled-pilot-smoke-"));
   const sourceBefore = await readFile(join(root, TARGET), "utf8");
-  assert.equal(PILOT_EXECUTOR_OUTPUT_TOKEN_LIMIT, 2_048);
-  assert.equal(PILOT_PROVIDER_MAX_OUTPUT_TOKENS, 2_000);
+  assert.equal(PILOT_EXECUTOR_OUTPUT_TOKEN_LIMIT, 4_096);
+  assert.equal(PILOT_PROVIDER_MAX_OUTPUT_TOKENS, 4_000);
   assert.ok(PILOT_PROVIDER_TIMEOUT_MS <= PILOT_EXECUTION_RUNTIME_MS);
   assert.ok(PILOT_PROVIDER_MAX_OUTPUT_TOKENS <= PILOT_EXECUTOR_OUTPUT_TOKEN_LIMIT);
   const integrations = await import("../dist/packages/integrations/src/index.js");
@@ -159,7 +159,7 @@ function client(mode, counter) {
       ).execute(modelRequest, {}),
       (error) => error.code === "RUNPOD_RESPONSE_TRUNCATED"
     );
-    assert.equal(providerRequestBody.max_tokens, 2_000);
+    assert.equal(providerRequestBody.max_tokens, 4_000);
   } finally {
     globalThis.fetch = originalFetch;
   }
