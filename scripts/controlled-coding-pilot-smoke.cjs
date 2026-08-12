@@ -10,6 +10,7 @@ const { join } = require("node:path");
 const {
   PILOT_EXECUTION_RUNTIME_MS,
   PILOT_EXECUTOR_OUTPUT_TOKEN_LIMIT,
+  PILOT_MODEL_CONTEXT_TOKEN_LIMIT,
   PILOT_PROVIDER_MAX_OUTPUT_TOKENS,
   PILOT_PROVIDER_TIMEOUT_MS,
   TARGET,
@@ -99,8 +100,9 @@ function client(mode, counter) {
   const root = process.cwd();
   const temporary = await mkdtemp(join(tmpdir(), "controlled-pilot-smoke-"));
   const sourceBefore = await readFile(join(root, TARGET), "utf8");
-  assert.equal(PILOT_EXECUTOR_OUTPUT_TOKEN_LIMIT, 4_096);
-  assert.equal(PILOT_PROVIDER_MAX_OUTPUT_TOKENS, 4_000);
+  assert.equal(PILOT_EXECUTOR_OUTPUT_TOKEN_LIMIT, 6_144);
+  assert.equal(PILOT_PROVIDER_MAX_OUTPUT_TOKENS, 6_000);
+  assert.equal(PILOT_MODEL_CONTEXT_TOKEN_LIMIT, 16_384);
   assert.ok(PILOT_PROVIDER_TIMEOUT_MS <= PILOT_EXECUTION_RUNTIME_MS);
   assert.ok(PILOT_PROVIDER_MAX_OUTPUT_TOKENS <= PILOT_EXECUTOR_OUTPUT_TOKEN_LIMIT);
   assert.equal(deriveExecutorMutationLineBudget({
@@ -197,7 +199,7 @@ function client(mode, counter) {
       ).execute(modelRequest, {}),
       (error) => error.code === "RUNPOD_RESPONSE_TRUNCATED"
     );
-    assert.equal(providerRequestBody.max_tokens, 4_000);
+    assert.equal(providerRequestBody.max_tokens, 6_000);
     assert.equal(providerRequestBody.response_format.type, "json_schema");
     assert.deepEqual(
       providerRequestBody.response_format.json_schema.schema,

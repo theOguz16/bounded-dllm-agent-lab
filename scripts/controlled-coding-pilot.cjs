@@ -15,10 +15,11 @@ const REPORT_VERSION = "bounded.controlled-coding-pilot-report/v1";
 const DEFINITION_VERSION = "bounded.controlled-coding-pilot/v1";
 const TARGET = "apps/cli/src/model-worker-runpod-live-smoke.ts";
 const DEFINITION = "pilots/controlled-real-coding-v1/runpod-live-help/task.json";
+const PILOT_MODEL_CONTEXT_TOKEN_LIMIT = 16_384;
 const PILOT_EXECUTION_RUNTIME_MS = 120_000;
-const PILOT_EXECUTOR_OUTPUT_TOKEN_LIMIT = 4_096;
+const PILOT_EXECUTOR_OUTPUT_TOKEN_LIMIT = 6_144;
 const PILOT_PROVIDER_TIMEOUT_MS = 45_000;
-const PILOT_PROVIDER_MAX_OUTPUT_TOKENS = 4_000;
+const PILOT_PROVIDER_MAX_OUTPUT_TOKENS = 6_000;
 if (
   PILOT_PROVIDER_TIMEOUT_MS > PILOT_EXECUTION_RUNTIME_MS ||
   PILOT_PROVIDER_MAX_OUTPUT_TOKENS > PILOT_EXECUTOR_OUTPUT_TOKEN_LIMIT
@@ -441,7 +442,8 @@ async function runControlledCodingPilot(options = {}) {
           .filter((line) => !beforeLines.has(line))
           .join("\n");
       },
-      PILOT_EXECUTOR_OUTPUT_TOKEN_LIMIT
+      PILOT_EXECUTOR_OUTPUT_TOKEN_LIMIT,
+      PILOT_MODEL_CONTEXT_TOKEN_LIMIT
     );
     executionAdapter.preflightConfiguration = async () => ({
       ready: true,
@@ -698,6 +700,7 @@ module.exports = {
   DEFINITION,
   PILOT_EXECUTION_RUNTIME_MS,
   PILOT_EXECUTOR_OUTPUT_TOKEN_LIMIT,
+  PILOT_MODEL_CONTEXT_TOKEN_LIMIT,
   PILOT_PROVIDER_MAX_OUTPUT_TOKENS,
   PILOT_PROVIDER_TIMEOUT_MS,
   REPORT_VERSION,
