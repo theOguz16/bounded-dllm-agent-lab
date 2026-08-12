@@ -14,6 +14,7 @@ const {
   PILOT_PROVIDER_MAX_OUTPUT_TOKENS,
   PILOT_PROVIDER_TIMEOUT_MS,
   TARGET,
+  classifyVerifierFailure,
   deriveExecutorMutationLineBudget,
   pilotProviderClientConfiguration,
   runControlledCodingPilot,
@@ -60,6 +61,13 @@ function outputFor(request, mode = "valid") {
   if (mode === "verifier-failure") {
     content = `const leaked = process.env.PILOT_SECRET;\n${help}${target.content}`;
   }
+  if (mode === "typecheck-failure") {
+    const declarationsStart = target.content.indexOf("type LiveSmokeStatus");
+    const declarationsEnd = target.content.indexOf("const reportName");
+    assert.ok(declarationsStart >= 0 && declarationsEnd > declarationsStart);
+    content = `${help}${target.content.slice(0, declarationsStart)}` +
+      target.content.slice(declarationsEnd);
+  }
   const mutations = mode === "too-many"
     ? ["docs/a.md", "docs/b.md", "docs/c.md"].map((mutationPath) => ({
         path: mutationPath,
@@ -100,6 +108,36 @@ function client(mode, counter) {
   const root = process.cwd();
   const temporary = await mkdtemp(join(tmpdir(), "controlled-pilot-smoke-"));
   const sourceBefore = await readFile(join(root, TARGET), "utf8");
+  const definition = validateDefinition(JSON.parse(await readFile(join(
+    root, "pilots/controlled-real-coding-v1/runpod-live-help/task.json"
+  ), "utf8")));
+  for (const requiredPromptText of [
+    "LiveSmokeStatus", "LiveSmokeReport", "smallest additive change",
+    "Do not delete, rename, reorder, or rewrite unrelated declarations or functions",
+    "Do not refactor or reformat unrelated code",
+    "Do not remove existing behavior merely to reduce output size"
+  ]) {
+    assert.ok(definition.taskPrompt.includes(requiredPromptText), requiredPromptText);
+  }
+  for (const stage of [
+    "typecheck", "help_acceptance", "normal_missing_env", "runpod_proxy_smoke"
+  ]) {
+    const unsafeError = Object.assign(new Error("secret verifier output"), {
+      code: 2,
+      stdout: "prompt and source contents",
+      stderr: "authorization header"
+    });
+    const classified = classifyVerifierFailure(stage, unsafeError);
+    assert.equal(classified.pilotCode, "PILOT_VERIFICATION_FAILED");
+    assert.deepEqual(classified.verifierDiagnostic, {
+      verifierStage: stage,
+      verifierExitCode: 2,
+      verifierCode: "COMMAND_FAILED"
+    });
+    assert.deepEqual(Object.keys(classified.verifierDiagnostic).sort(), [
+      "verifierCode", "verifierExitCode", "verifierStage"
+    ]);
+  }
   assert.equal(PILOT_EXECUTOR_OUTPUT_TOKEN_LIMIT, 6_144);
   assert.equal(PILOT_PROVIDER_MAX_OUTPUT_TOKENS, 6_000);
   assert.equal(PILOT_MODEL_CONTEXT_TOKEN_LIMIT, 16_384);
@@ -270,7 +308,8 @@ function client(mode, counter) {
     ["patch-limit", "PILOT_PATCH_LIMIT_EXCEEDED"],
     ["malformed", "PILOT_MODEL_RESPONSE_INVALID"],
     ["code-fenced", "PILOT_MODEL_RESPONSE_INVALID"],
-    ["verifier-failure", "PILOT_VERIFICATION_FAILED"]
+    ["verifier-failure", "PILOT_VERIFICATION_FAILED"],
+    ["typecheck-failure", "PILOT_VERIFICATION_FAILED"]
   ]) {
     const counter = { calls: 0 };
     const failed = await runControlledCodingPilot({
@@ -293,6 +332,14 @@ function client(mode, counter) {
         maxPatchLines: 120,
         executorMutationLineBudget: 2 * sourceBefore.split(/\r?\n/).length + 120
       });
+    }
+    if (mode === "typecheck-failure") {
+      assert.equal(failed.verifierDiagnostic.verifierStage, "typecheck");
+      assert.equal(failed.verifierDiagnostic.verifierCode, "COMMAND_FAILED");
+      assert.equal(Number.isSafeInteger(failed.verifierDiagnostic.verifierExitCode), true);
+      assert.deepEqual(Object.keys(failed.verifierDiagnostic).sort(), [
+        "verifierCode", "verifierExitCode", "verifierStage"
+      ]);
     }
   }
 
@@ -430,6 +477,9 @@ function client(mode, counter) {
       "read-only-forbidden-lines-excluded",
       "semantic-51-line-replacement-accepted",
       "safe-provider-debug-diagnostic",
+      "precise-minimal-additive-task-prompt",
+      "verifier-stage-failure-classification",
+      "safe-verifier-diagnostic",
       "two-flag-guard",
       "provider-configuration",
       "disposable-current-head-checkout",

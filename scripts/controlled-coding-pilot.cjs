@@ -34,6 +34,9 @@ const FAILURE_CODES = new Set([
   "PILOT_ARTIFACT_INVALID", "PILOT_SOURCE_WORKTREE_MUTATED",
   "PILOT_CLEANUP_FAILED", "PILOT_CANCELLED"
 ]);
+const VERIFIER_STAGES = new Set([
+  "typecheck", "help_acceptance", "normal_missing_env", "runpod_proxy_smoke"
+]);
 
 function argument(name) {
   const index = process.argv.indexOf(name);
@@ -159,6 +162,7 @@ function reportBase(input) {
     cleanupCompleted: input.cleanupCompleted ?? false,
     failureCode: input.failureCode ?? null,
     providerDiagnostic: input.providerDiagnostic ?? null,
+    verifierDiagnostic: input.verifierDiagnostic ?? null,
     lifecycle: input.lifecycle ?? []
   };
 }
@@ -240,6 +244,21 @@ function deriveExecutorMutationLineBudget(input) {
   return 2 * totalAuthorizedSourceLines + input.maxPatchLines;
 }
 
+function classifyVerifierFailure(stage, error) {
+  if (FAILURE_CODES.has(error?.pilotCode)) return error;
+  if (!VERIFIER_STAGES.has(stage)) {
+    throw new Error("Controlled pilot verifier stage is invalid.");
+  }
+  const verifierExitCode = Number.isSafeInteger(error?.code) ? error.code : null;
+  const verifierCode = ["ETIMEDOUT", "ABORT_ERR"].includes(error?.code)
+    ? "COMMAND_TIMEOUT"
+    : "COMMAND_FAILED";
+  return Object.assign(new Error("PILOT_VERIFICATION_FAILED"), {
+    pilotCode: "PILOT_VERIFICATION_FAILED",
+    verifierDiagnostic: { verifierStage: stage, verifierExitCode, verifierCode }
+  });
+}
+
 function mapFailure(error) {
   if (FAILURE_CODES.has(error?.pilotCode)) return error.pilotCode;
   const code = error?.code ?? error?.message ?? "";
@@ -270,6 +289,7 @@ async function runControlledCodingPilot(options = {}) {
   let retryCount = 0;
   let providerPilotFailure = null;
   let providerDiagnostic = null;
+  let verifierDiagnostic = null;
   let activeModelId = options.modelId ?? null;
   let cleanupCompleted = false;
   let workingReport;
@@ -564,33 +584,41 @@ async function runControlledCodingPilot(options = {}) {
       });
     }
     lifecycle.push("pilot.verifier.started");
-    await symlink(join(sourceRoot, "node_modules"), join(checkout, "node_modules"), "dir");
-    const tsc = join(sourceRoot, "node_modules/.bin/tsc");
-    await exec(tsc, ["-p", join(checkout, "tsconfig.json")], {
-      cwd: checkout,
-      env: { ...process.env, NODE_OPTIONS: "" },
-      maxBuffer: 10_000_000
-    });
-    const { checkHelpAcceptance } = require("./controlled-coding-pilot-help-check.cjs");
-    await checkHelpAcceptance(checkout);
-    const normal = await exec(process.execPath, [
-      join(checkout, "dist/apps/cli/src/model-worker-runpod-live-smoke.js")
-    ], {
-      cwd: checkout,
-      env: {
-        PATH: process.env.PATH,
-        HOME: process.env.HOME,
-        NODE_OPTIONS: ""
-      }
-    });
-    if (!normal.stdout.includes("\"status\": \"skipped\"")) {
-      throw Object.assign(new Error("PILOT_VERIFICATION_FAILED"), {
-        pilotCode: "PILOT_VERIFICATION_FAILED"
+    let verifierStage = "typecheck";
+    try {
+      await symlink(join(sourceRoot, "node_modules"), join(checkout, "node_modules"), "dir");
+      const tsc = join(sourceRoot, "node_modules/.bin/tsc");
+      await exec(tsc, ["-p", join(checkout, "tsconfig.json")], {
+        cwd: checkout,
+        env: { ...process.env, NODE_OPTIONS: "" },
+        maxBuffer: 10_000_000
       });
+      verifierStage = "help_acceptance";
+      const { checkHelpAcceptance } = require("./controlled-coding-pilot-help-check.cjs");
+      await checkHelpAcceptance(checkout);
+      verifierStage = "normal_missing_env";
+      const normal = await exec(process.execPath, [
+        join(checkout, "dist/apps/cli/src/model-worker-runpod-live-smoke.js")
+      ], {
+        cwd: checkout,
+        env: {
+          PATH: process.env.PATH,
+          HOME: process.env.HOME,
+          NODE_OPTIONS: ""
+        }
+      });
+      if (!normal.stdout.includes("\"status\": \"skipped\"")) {
+        throw new Error("Controlled pilot normal missing-environment behavior changed.");
+      }
+      verifierStage = "runpod_proxy_smoke";
+      await exec(process.execPath, [
+        join(checkout, "dist/apps/cli/src/model-worker-runpod-proxy-smoke.js")
+      ], { cwd: checkout, env: { ...process.env, NODE_OPTIONS: "" } });
+    } catch (error) {
+      const classified = classifyVerifierFailure(verifierStage, error);
+      verifierDiagnostic = classified.verifierDiagnostic ?? null;
+      throw classified;
     }
-    await exec(process.execPath, [
-      join(checkout, "dist/apps/cli/src/model-worker-runpod-proxy-smoke.js")
-    ], { cwd: checkout, env: { ...process.env, NODE_OPTIONS: "" } });
     lifecycle.push("pilot.verifier.completed");
 
     const artifact = JSON.parse(
@@ -641,12 +669,14 @@ async function runControlledCodingPilot(options = {}) {
       artifactValid: true,
       budgetExceeded: false,
       providerDiagnostic,
+      verifierDiagnostic,
       lifecycle
     });
   } catch (error) {
     if (process.env.CONTROLLED_PILOT_DEBUG === "1") {
       process.stderr.write(`${JSON.stringify(
-        providerDiagnostic ?? { failureCode: providerPilotFailure ?? mapFailure(error) }
+        verifierDiagnostic ?? providerDiagnostic ??
+          { failureCode: providerPilotFailure ?? mapFailure(error) }
       )}\n`);
     }
     const failureCode = providerPilotFailure ?? mapFailure(error);
@@ -664,6 +694,7 @@ async function runControlledCodingPilot(options = {}) {
       retryCount,
       failureCode,
       providerDiagnostic,
+      verifierDiagnostic,
       lifecycle
     });
   } finally {
@@ -707,6 +738,7 @@ module.exports = {
   TARGET,
   hash,
   patchLines,
+  classifyVerifierFailure,
   deriveExecutorMutationLineBudget,
   pilotProviderClientConfiguration,
   runControlledCodingPilot,
