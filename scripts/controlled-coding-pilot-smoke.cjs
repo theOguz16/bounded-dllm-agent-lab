@@ -22,8 +22,10 @@ const {
   enforceSemanticPatchLimit,
   materializeControlledInsertion,
   pilotProviderClientConfiguration,
+  renderControlledHelpInsertion,
   resolveControlledInsertionAuthority,
   runControlledCodingPilot,
+  validateRenderedInsertion,
   validateDefinition
 } = require("./controlled-coding-pilot.cjs");
 
@@ -34,32 +36,25 @@ function contentHash(content) {
 function outputFor(request, mode = "valid") {
   if (mode === "malformed") return "not-an-object";
   if (mode === "code-fenced") return "```json\n{}\n```";
-  const help = [
-    "if (process.argv.includes(\"--help\") || process.argv.includes(\"-h\")) {",
-    "  console.log([",
-    "    \"Usage: model-worker-runpod-live-smoke [--help|-h]\",",
-    "    \"Environment: LLM_UPSTREAM_URL DLLM_UPSTREAM_URL\",",
-    "    \"LLM_MODEL_ID DLLM_MODEL_ID RUNPOD_LIVE_REQUIRED\",",
-    "    \"Default proxy: 127.0.0.1:8790\"",
-    "  ].join(\"\\n\"));",
-    "  process.exit(0);",
-    "}",
-    ""
-  ].join("\n");
-  let content = help;
-  if (mode === "over-insertion-limit") {
-    content = Array.from({ length: 61 }, (_, index) => `// line ${index + 1}`).join("\n");
-  }
-  if (mode === "verifier-failure") content = "const leaked = process.env.PILOT_SECRET;\n";
-  if (mode === "typecheck-failure") {
-    content = "const controlledMissing: ControlledMissingType = {};\n";
-  }
   const output = {
-    schemaVersion: "bounded.controlled-insertion-output/v1",
-    content
+    schemaVersion: "bounded.controlled-help-copy-output/v1",
+    descriptions: {
+      help: "Show this help message.",
+      llmUpstreamUrl: "OpenAI-compatible LLM upstream URL.",
+      dllmUpstreamUrl: "OpenAI-compatible DLLM upstream URL.",
+      llmModelId: "LLM model identifier.",
+      dllmModelId: "DLLM model identifier.",
+      runpodLiveRequired: "Require live Runpod acceptance."
+    }
   };
   if (mode === "path-selection") output.path = "docs/unauthorized.md";
   if (mode === "operation-selection") output.operation = "delete";
+  if (mode === "hash-selection") output.expectedContentHash = `sha256:${"0".repeat(64)}`;
+  if (mode === "anchor-selection") output.anchor = "model-selected-anchor";
+  if (mode === "description-newline") output.descriptions.help = "invalid\ncopy";
+  if (mode === "description-empty") output.descriptions.help = "  ";
+  if (mode === "description-overlength") output.descriptions.help = "x".repeat(121);
+  if (mode === "description-extra") output.descriptions.extra = "not allowed";
   return output;
 }
 
@@ -157,11 +152,28 @@ function client(mode, counter) {
     })),
     (error) => error.pilotCode === "PILOT_AUTHORITY_VIOLATION"
   );
+  const missingDescription = structuredClone(validInsertion);
+  delete missingDescription.descriptions.help;
+  const unexpectedDescription = structuredClone(validInsertion);
+  unexpectedDescription.descriptions.extra = "not allowed";
   for (const invalidInsertion of [
     { content: "const value = true;" },
-    { schemaVersion: "bounded.controlled-insertion-output/v1" },
-    { schemaVersion: "bounded.controlled-insertion-output/v1", content: "" },
-    { ...validInsertion, extra: true }
+    { schemaVersion: "bounded.controlled-help-copy-output/v1" },
+    { ...validInsertion, extra: true },
+    missingDescription,
+    unexpectedDescription,
+    outputFor({}, "description-empty"),
+    outputFor({}, "description-newline"),
+    { ...structuredClone(validInsertion), descriptions: {
+      ...validInsertion.descriptions, help: "invalid\rcopy"
+    } },
+    { ...structuredClone(validInsertion), descriptions: {
+      ...validInsertion.descriptions, help: "invalid\u0000copy"
+    } },
+    outputFor({}, "description-overlength"),
+    { ...structuredClone(validInsertion), descriptions: {
+      ...validInsertion.descriptions, help: "```invalid```"
+    } }
   ]) {
     assert.throws(
       () => materializeControlledInsertion(canonicalRequest(), invalidInsertion),
@@ -169,28 +181,58 @@ function client(mode, counter) {
     );
   }
   assert.throws(
-    () => materializeControlledInsertion(canonicalRequest(), outputFor({},
-      "over-insertion-limit")),
+    () => validateRenderedInsertion(Array.from(
+      { length: PILOT_MAX_INSERTION_LINES + 1 }, () => "line"
+    ).join("\n")),
     (error) => error.pilotCode === "PILOT_PATCH_LIMIT_EXCEEDED"
   );
   assert.throws(
-    () => materializeControlledInsertion(canonicalRequest(), {
-      ...validInsertion,
-      content: "x".repeat(20_001)
-    }),
-    (error) => error.code === "RUNPOD_RESPONSE_SCHEMA_INVALID"
+    () => validateRenderedInsertion("x".repeat(20_001)),
+    (error) => error.pilotCode === "PILOT_PATCH_LIMIT_EXCEEDED"
   );
+  const escapedInsertion = renderControlledHelpInsertion({
+    ...structuredClone(validInsertion),
+    descriptions: {
+      ...validInsertion.descriptions,
+      help: "Show a \"quoted\" path \\ safely."
+    }
+  });
+  assert.ok(escapedInsertion.includes(JSON.stringify(
+    "  --help, -h               Show a \"quoted\" path \\ safely."
+  )));
+  const renderedInsertion = renderControlledHelpInsertion(validInsertion);
+  for (const literal of [
+    "process.argv.includes(\"--help\")", "process.argv.includes(\"-h\")",
+    "console.log", "process.exit(0)", "model-worker-runpod-live-smoke",
+    "--help", "-h", "LLM_UPSTREAM_URL", "DLLM_UPSTREAM_URL", "LLM_MODEL_ID",
+    "DLLM_MODEL_ID", "RUNPOD_LIVE_REQUIRED", "127.0.0.1:8790"
+  ]) assert.ok(renderedInsertion.includes(literal), literal);
   assert.throws(() => enforceSemanticPatchLimit(121, 120),
     (error) => error.pilotCode === "PILOT_PATCH_LIMIT_EXCEEDED");
   assert.doesNotThrow(() => enforceSemanticPatchLimit(120, 120));
   const insertionSchema = controlledInsertionOutputSchema();
   assert.equal(insertionSchema.additionalProperties, false);
   assert.deepEqual(Object.keys(insertionSchema.properties).sort(), [
-    "content", "schemaVersion"
+    "descriptions", "schemaVersion"
   ]);
-  assert.deepEqual(insertionSchema.required, ["schemaVersion", "content"]);
+  assert.deepEqual(insertionSchema.required, ["schemaVersion", "descriptions"]);
+  assert.equal(insertionSchema.properties.schemaVersion.const,
+    "bounded.controlled-help-copy-output/v1");
+  const descriptionsSchema = insertionSchema.properties.descriptions;
+  assert.equal(descriptionsSchema.additionalProperties, false);
+  assert.deepEqual(descriptionsSchema.required, [
+    "help", "llmUpstreamUrl", "dllmUpstreamUrl", "llmModelId",
+    "dllmModelId", "runpodLiveRequired"
+  ]);
+  assert.deepEqual(Object.keys(descriptionsSchema.properties).sort(), [
+    "dllmModelId", "dllmUpstreamUrl", "help", "llmModelId",
+    "llmUpstreamUrl", "runpodLiveRequired"
+  ]);
+  assert.equal("content" in insertionSchema.properties, false);
   assert.equal("path" in insertionSchema.properties, false);
   assert.equal("operation" in insertionSchema.properties, false);
+  assert.equal("expectedContentHash" in insertionSchema.properties, false);
+  assert.equal("anchor" in insertionSchema.properties, false);
   assert.equal("summary" in insertionSchema.properties, false);
   assert.equal("assumptions" in insertionSchema.properties, false);
   assert.equal("unresolvedQuestions" in insertionSchema.properties, false);
@@ -198,54 +240,30 @@ function client(mode, counter) {
   const insertionInstruction = controlledInsertionInstruction(canonicalRequest());
   const parsedInsertionInstruction = JSON.parse(insertionInstruction);
   assert.equal(insertionInstruction.includes(sourceBefore), false);
-  assert.equal(parsedInsertionInstruction.target.path, TARGET);
-  assert.equal(parsedInsertionInstruction.target.language, "TypeScript");
-  assert.equal(parsedInsertionInstruction.target.authorizedAnchor, anchor);
-  assert.equal(parsedInsertionInstruction.target.insertionPosition,
-    "immediately before the authorized anchor");
-  assert.equal(parsedInsertionInstruction.target.sourceExcerpt.content,
-    authorityContext.excerpt);
   const sourceLines = sourceBefore.split(/\r?\n/);
   const anchorLine = sourceBefore.slice(0, sourceBefore.indexOf(anchor)).split(/\r?\n/).length - 1;
   assert.equal(authorityContext.excerpt,
     sourceLines.slice(Math.max(0, anchorLine - 8), anchorLine + 5).join("\n"));
   assert.ok(authorityContext.excerpt.split(/\r?\n/).length <= 13);
   assert.ok(authorityContext.excerpt.length < sourceBefore.length);
-  assert.ok(insertionInstruction.includes("model-worker-runpod-live-smoke"));
-  for (const forbiddenField of [
-    "operation", "expectedContentHash", "relatedPlanStepIds", "relatedSymbolIds"
-  ]) {
-    assert.equal(forbiddenField in parsedInsertionInstruction.target, false);
-  }
-  const requirements = parsedInsertionInstruction.insertionRequirements.join(" ");
+  assert.deepEqual(Object.keys(parsedInsertionInstruction).sort(), [
+    "fields", "requirements", "role"
+  ]);
+  assert.equal(parsedInsertionInstruction.role,
+    "Return only bounded help-copy descriptions matching the strict schema.");
+  const requirements = parsedInsertionInstruction.requirements.join(" ");
   for (const phrase of [
-    "Return syntactically valid TypeScript source only",
-    "raw multiline text inside single-quoted or double-quoted string literals",
-    "array of strings joined with \"\\n\"", "explicit escaped \"\\n\" sequences",
-    "shell/bash heredoc or string syntax", "do not use markdown code fences",
-    "complete conditional early-exit help branch",
-    "process.argv.includes(\"--help\") || process.argv.includes(\"-h\")",
-    "help output only inside that conditional branch",
-    "standalone or unconditional console.log help output is invalid",
-    "call process.exit(0) inside the same branch",
-    "When neither help flag is present, leave normal execution untouched",
-    "help text printed to stdout must itself visibly include both literal flags --help and -h",
-    "process.argv includes checks do not satisfy this printed-help requirement",
-    "placeholder/example commands", "unrelated explanatory comments",
-    "duplicate blocks", "Do not reproduce the anchor", "existing source text",
-    "Do not delete, replace, reorder, or rewrite existing declarations",
-    "smallest additive implementation"
+    "Do not return TypeScript or control flow",
+    "Do not return flags, paths, anchors, mutations, hashes, operations, or source text",
+    "short human-readable single-line description",
+    "non-empty", "no control characters or markdown fences", "at most 120 UTF-8 bytes"
   ]) {
     assert.ok(requirements.includes(phrase), phrase);
   }
-  assert.ok(parsedInsertionInstruction.preferredTypeScriptPattern.includes(
-    "].join(\"\\n\")"
-  ));
-  assert.ok(parsedInsertionInstruction.preferredTypeScriptPattern.startsWith(
-    "if (process.argv.includes(\"--help\") || process.argv.includes(\"-h\")) {"
-  ));
-  assert.ok(parsedInsertionInstruction.preferredTypeScriptPattern.includes("process.exit(0)"));
-  assert.ok(parsedInsertionInstruction.preferredTypeScriptPattern.includes("--help, -h"));
+  assert.deepEqual(Object.keys(parsedInsertionInstruction.fields).sort(), [
+    "dllmModelId", "dllmUpstreamUrl", "help", "llmModelId",
+    "llmUpstreamUrl", "runpodLiveRequired"
+  ]);
   const definition = validateDefinition(JSON.parse(await readFile(join(
     root, "pilots/controlled-real-coding-v1/runpod-live-help/task.json"
   ), "utf8")));
@@ -464,11 +482,14 @@ function client(mode, counter) {
   for (const [mode, expected] of [
     ["path-selection", "PILOT_MODEL_RESPONSE_INVALID"],
     ["operation-selection", "PILOT_MODEL_RESPONSE_INVALID"],
-    ["over-insertion-limit", "PILOT_PATCH_LIMIT_EXCEEDED"],
+    ["hash-selection", "PILOT_MODEL_RESPONSE_INVALID"],
+    ["anchor-selection", "PILOT_MODEL_RESPONSE_INVALID"],
+    ["description-newline", "PILOT_MODEL_RESPONSE_INVALID"],
+    ["description-empty", "PILOT_MODEL_RESPONSE_INVALID"],
+    ["description-overlength", "PILOT_MODEL_RESPONSE_INVALID"],
+    ["description-extra", "PILOT_MODEL_RESPONSE_INVALID"],
     ["malformed", "PILOT_MODEL_RESPONSE_INVALID"],
-    ["code-fenced", "PILOT_MODEL_RESPONSE_INVALID"],
-    ["verifier-failure", "PILOT_VERIFICATION_FAILED"],
-    ["typecheck-failure", "PILOT_VERIFICATION_FAILED"]
+    ["code-fenced", "PILOT_MODEL_RESPONSE_INVALID"]
   ]) {
     const counter = { calls: 0 };
     const failed = await runControlledCodingPilot({
@@ -485,14 +506,6 @@ function client(mode, counter) {
     assert.equal(failed.artifactValid, false);
     assert.equal(failed.cleanupCompleted, true);
     assert.equal(failed.githubMutationObserved, false);
-    if (mode === "typecheck-failure") {
-      assert.equal(failed.verifierDiagnostic.verifierStage, "typecheck");
-      assert.equal(failed.verifierDiagnostic.verifierCode, "COMMAND_FAILED");
-      assert.equal(Number.isSafeInteger(failed.verifierDiagnostic.verifierExitCode), true);
-      assert.deepEqual(Object.keys(failed.verifierDiagnostic).sort(), [
-        "verifierCode", "verifierExitCode", "verifierStage"
-      ]);
-    }
   }
 
   const cancelledController = new AbortController();
@@ -525,27 +538,30 @@ function client(mode, counter) {
   });
   assert.equal(valid.status, "completed", JSON.stringify(valid));
   assert.equal(validCounter.calls, 1);
+  assert.equal(valid.providerCallCount, 1);
+  assert.equal(valid.retryCount, 0);
   assert.equal(validCounter.lastRequest.remainingRuntimeMs, PILOT_EXECUTION_RUNTIME_MS);
   assert.equal(
     validCounter.lastRequest.outputTokenLimit,
     PILOT_EXECUTOR_OUTPUT_TOKEN_LIMIT
   );
   assert.deepEqual(validCounter.lastRequest.outputSchema.required, [
-    "schemaVersion", "content"
+    "schemaVersion", "descriptions"
   ]);
   assert.equal(
     validCounter.lastRequest.outputSchema.properties.schemaVersion.const,
-    "bounded.controlled-insertion-output/v1"
+    "bounded.controlled-help-copy-output/v1"
   );
   assert.equal("mutations" in validCounter.lastRequest.outputSchema.properties, false);
   assert.deepEqual(Object.keys(validCounter.lastRequest.outputSchema.properties).sort(), [
-    "content", "schemaVersion"
+    "descriptions", "schemaVersion"
   ]);
+  assert.equal(validCounter.lastRequest.outputSchema.properties.descriptions
+    .additionalProperties, false);
   assert.equal(validCounter.lastRequest.instruction.includes(sourceBefore), false);
   const liveInsertionInstruction = JSON.parse(validCounter.lastRequest.instruction);
-  assert.equal(liveInsertionInstruction.target.path, TARGET);
-  assert.equal(liveInsertionInstruction.target.language, "TypeScript");
-  assert.equal(liveInsertionInstruction.target.authorizedAnchor, anchor);
+  assert.equal(liveInsertionInstruction.role,
+    "Return only bounded help-copy descriptions matching the strict schema.");
   assert.ok(PILOT_PROVIDER_TIMEOUT_MS <= validCounter.lastRequest.remainingRuntimeMs);
   assert.ok(
     PILOT_PROVIDER_MAX_OUTPUT_TOKENS <= validCounter.lastRequest.outputTokenLimit
@@ -636,8 +652,8 @@ function client(mode, counter) {
       "pilot-provider-budget-compatible",
       "derived-full-file-materialization-budget",
       "read-only-forbidden-lines-excluded",
-      "insert-only-provider-schema",
-      "provider-cannot-select-path-or-operation",
+      "bounded-help-copy-provider-schema",
+      "provider-cannot-select-path-operation-hash-or-anchor",
       "unique-authorized-anchor",
       "deterministic-canonical-materialization",
       "declarations-byte-preserved",
@@ -655,6 +671,7 @@ function client(mode, counter) {
       "patch-limit",
       "dependency-rejection",
       "strict-model-output",
+      "deterministic-help-renderer-safe-escaping",
       "verifier-gate",
       "cleanup-failure-and-cancellation",
       "credential-redaction",

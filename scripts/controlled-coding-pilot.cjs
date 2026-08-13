@@ -15,10 +15,11 @@ const REPORT_VERSION = "bounded.controlled-coding-pilot-report/v1";
 const DEFINITION_VERSION = "bounded.controlled-coding-pilot/v1";
 const TARGET = "apps/cli/src/model-worker-runpod-live-smoke.ts";
 const DEFINITION = "pilots/controlled-real-coding-v1/runpod-live-help/task.json";
-const INSERTION_OUTPUT_VERSION = "bounded.controlled-insertion-output/v1";
+const INSERTION_OUTPUT_VERSION = "bounded.controlled-help-copy-output/v1";
 const INSERTION_ANCHOR = "const reportName = \"model-worker-runpod-live-smoke-v1\";";
 const PILOT_MAX_INSERTION_LINES = 60;
 const PILOT_MAX_INSERTION_BYTES = 20_000;
+const PILOT_MAX_DESCRIPTION_BYTES = 120;
 const PILOT_MODEL_CONTEXT_TOKEN_LIMIT = 16_384;
 const PILOT_EXECUTION_RUNTIME_MS = 120_000;
 const PILOT_EXECUTOR_OUTPUT_TOKEN_LIMIT = 6_144;
@@ -143,13 +144,29 @@ function pilotProviderClientConfiguration(schemaVersion, providerConfig) {
 }
 
 function controlledInsertionOutputSchema() {
+  const description = { type: "string" };
   return {
     type: "object",
     additionalProperties: false,
-    required: ["schemaVersion", "content"],
+    required: ["schemaVersion", "descriptions"],
     properties: {
       schemaVersion: { type: "string", const: INSERTION_OUTPUT_VERSION },
-      content: { type: "string" }
+      descriptions: {
+        type: "object",
+        additionalProperties: false,
+        required: [
+          "help", "llmUpstreamUrl", "dllmUpstreamUrl", "llmModelId",
+          "dllmModelId", "runpodLiveRequired"
+        ],
+        properties: {
+          help: description,
+          llmUpstreamUrl: description,
+          dllmUpstreamUrl: description,
+          llmModelId: description,
+          dllmModelId: description,
+          runpodLiveRequired: description
+        }
+      }
     }
   };
 }
@@ -191,69 +208,105 @@ function resolveControlledInsertionAuthority(request) {
 }
 
 function controlledInsertionInstruction(request) {
-  const authority = resolveControlledInsertionAuthority(request);
+  resolveControlledInsertionAuthority(request);
   return canonical({
-    role: "Return only the bounded insertion content requested by the control plane.",
-    target: {
-      path: TARGET,
-      language: "TypeScript",
-      authorizedAnchor: INSERTION_ANCHOR,
-      insertionPosition: "immediately before the authorized anchor",
-      sourceExcerpt: {
-        startLine: authority.excerptStartLine,
-        endLine: authority.excerptEndLine,
-        content: authority.excerpt
-      }
-    },
-    insertionRequirements: [
-      "Return a complete conditional early-exit help branch that tests process.argv.includes(\"--help\") || process.argv.includes(\"-h\").",
-      "Execute the help output only inside that conditional branch when either flag is present; a standalone or unconditional console.log help output is invalid.",
-      "Print the required concise usage inside the conditional branch and call process.exit(0) inside the same branch.",
-      "When neither help flag is present, leave normal execution untouched.",
-      "Mention literal command name model-worker-runpod-live-smoke.",
-      "The help text printed to stdout must itself visibly include both literal flags --help and -h; process.argv includes checks do not satisfy this printed-help requirement.",
-      "The printed help text must mention LLM_UPSTREAM_URL, DLLM_UPSTREAM_URL, LLM_MODEL_ID, DLLM_MODEL_ID, RUNPOD_LIVE_REQUIRED, and default proxy 127.0.0.1:8790.",
-      "Run help handling before environment validation, report creation, proxy startup, port binding, or upstream requests; leave normal non-help behavior unchanged.",
-      "Return syntactically valid TypeScript source only in content.",
-      "Do not put raw multiline text inside single-quoted or double-quoted string literals.",
-      "Represent multiline help text using an array of strings joined with \"\\n\" (preferred) or explicit escaped \"\\n\" sequences.",
-      "Do not use shell/bash heredoc or string syntax, and do not use markdown code fences.",
-      "Do not output placeholder/example commands, unrelated explanatory comments, duplicate blocks, or repeated implementation.",
-      "Do not reproduce the anchor or existing source text.",
-      "Do not delete, replace, reorder, or rewrite existing declarations.",
-      "Produce the smallest additive implementation; content must contain only code intended for insertion immediately before the authorized anchor."
+    role: "Return only bounded help-copy descriptions matching the strict schema.",
+    requirements: [
+      "Do not return TypeScript or control flow.",
+      "Do not return flags, paths, anchors, mutations, hashes, operations, or source text.",
+      "Provide one short human-readable single-line description for each required field.",
+      "Each description must be non-empty, contain no control characters or markdown fences, and be at most 120 UTF-8 bytes."
     ],
-    preferredTypeScriptPattern: "if (process.argv.includes(\"--help\") || process.argv.includes(\"-h\")) { console.log([\"Usage: model-worker-runpod-live-smoke [options]\", \"\", \"Options:\", \"  --help, -h               Show this help message.\", \"... required environment variables ...\", \"Default proxy: 127.0.0.1:8790\"].join(\"\\n\")); process.exit(0); }",
-    maxInsertionLines: PILOT_MAX_INSERTION_LINES
+    fields: {
+      help: "Description for the help flags.",
+      llmUpstreamUrl: "Description for LLM_UPSTREAM_URL.",
+      dllmUpstreamUrl: "Description for DLLM_UPSTREAM_URL.",
+      llmModelId: "Description for LLM_MODEL_ID.",
+      dllmModelId: "Description for DLLM_MODEL_ID.",
+      runpodLiveRequired: "Description for RUNPOD_LIVE_REQUIRED."
+    }
   });
 }
 
 function validateInsertionOutput(value) {
-  const keys = ["schemaVersion", "content"];
+  const keys = ["schemaVersion", "descriptions"];
+  const descriptionKeys = [
+    "help", "llmUpstreamUrl", "dllmUpstreamUrl", "llmModelId",
+    "dllmModelId", "runpodLiveRequired"
+  ];
   if (
     !value || typeof value !== "object" || Array.isArray(value) ||
     canonical(Object.keys(value).sort()) !== canonical(keys.sort()) ||
     value.schemaVersion !== INSERTION_OUTPUT_VERSION ||
-    typeof value.content !== "string" || value.content.trim().length === 0 ||
-    Buffer.byteLength(value.content) > PILOT_MAX_INSERTION_BYTES ||
-    value.content.split(/\r?\n/).length > PILOT_MAX_INSERTION_LINES
+    !value.descriptions || typeof value.descriptions !== "object" ||
+    Array.isArray(value.descriptions) ||
+    canonical(Object.keys(value.descriptions).sort()) !== canonical(descriptionKeys.sort())
   ) {
-    const lineExceeded = typeof value?.content === "string" &&
-      value.content.split(/\r?\n/).length > PILOT_MAX_INSERTION_LINES;
-    throw Object.assign(new Error(lineExceeded
-      ? "PILOT_PATCH_LIMIT_EXCEEDED"
-      : "CONTROLLED_INSERTION_OUTPUT_INVALID"), {
-      ...(lineExceeded ? { pilotCode: "PILOT_PATCH_LIMIT_EXCEEDED" } : {}),
-      code: lineExceeded ? "PILOT_PATCH_LIMIT_EXCEEDED" : "RUNPOD_RESPONSE_SCHEMA_INVALID"
+    throw Object.assign(new Error("CONTROLLED_HELP_COPY_OUTPUT_INVALID"), {
+      code: "RUNPOD_RESPONSE_SCHEMA_INVALID"
     });
   }
-  return value;
+  const descriptions = {};
+  for (const key of descriptionKeys) {
+    const description = value.descriptions[key];
+    if (
+      typeof description !== "string" || description.trim().length === 0 ||
+      /[\x00-\x1f\x7f]/.test(description) ||
+      Buffer.byteLength(description) > PILOT_MAX_DESCRIPTION_BYTES ||
+      description.includes("```")
+    ) {
+      throw Object.assign(new Error("CONTROLLED_HELP_COPY_OUTPUT_INVALID"), {
+        code: "RUNPOD_RESPONSE_SCHEMA_INVALID"
+      });
+    }
+    descriptions[key] = description.trim();
+  }
+  return descriptions;
+}
+
+function validateRenderedInsertion(content) {
+  if (
+    Buffer.byteLength(content) > PILOT_MAX_INSERTION_BYTES ||
+    content.split(/\r?\n/).length > PILOT_MAX_INSERTION_LINES
+  ) {
+    throw Object.assign(new Error("PILOT_PATCH_LIMIT_EXCEEDED"), {
+      pilotCode: "PILOT_PATCH_LIMIT_EXCEEDED"
+    });
+  }
+  return content;
+}
+
+function renderControlledHelpInsertion(providerOutput) {
+  const descriptions = validateInsertionOutput(providerOutput);
+  const helpLines = [
+    "Usage: model-worker-runpod-live-smoke [options]",
+    "",
+    "Options:",
+    `  --help, -h               ${descriptions.help}`,
+    "",
+    "Environment variables:",
+    `  LLM_UPSTREAM_URL         ${descriptions.llmUpstreamUrl}`,
+    `  DLLM_UPSTREAM_URL        ${descriptions.dllmUpstreamUrl}`,
+    `  LLM_MODEL_ID             ${descriptions.llmModelId}`,
+    `  DLLM_MODEL_ID            ${descriptions.dllmModelId}`,
+    `  RUNPOD_LIVE_REQUIRED     ${descriptions.runpodLiveRequired}`,
+    "",
+    "Default proxy: 127.0.0.1:8790"
+  ];
+  return validateRenderedInsertion([
+    "if (process.argv.includes(\"--help\") || process.argv.includes(\"-h\")) {",
+    "  console.log([",
+    ...helpLines.map((line) => `    ${JSON.stringify(line)},`),
+    "  ].join(\"\\n\"));",
+    "  process.exit(0);",
+    "}",
+    ""
+  ].join("\n"));
 }
 
 function materializeControlledInsertion(request, providerOutput) {
-  const insertion = validateInsertionOutput(providerOutput);
   const { bounded, source, anchorOffset } = resolveControlledInsertionAuthority(request);
-  const content = insertion.content.endsWith("\n") ? insertion.content : `${insertion.content}\n`;
+  const content = renderControlledHelpInsertion(providerOutput);
   const newContent = source.content.slice(0, anchorOffset) + content +
     source.content.slice(anchorOffset);
   return {
@@ -908,8 +961,10 @@ module.exports = {
   deriveExecutorMutationLineBudget,
   materializeControlledInsertion,
   pilotProviderClientConfiguration,
+  renderControlledHelpInsertion,
   resolveControlledInsertionAuthority,
   runControlledCodingPilot,
+  validateRenderedInsertion,
   validateDefinition
 };
 
