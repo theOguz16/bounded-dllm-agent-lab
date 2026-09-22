@@ -2,10 +2,13 @@ import {
   closeSync,
   existsSync,
   fsyncSync,
+  linkSync,
   mkdirSync,
   openSync,
   readFileSync,
+  readdirSync,
   renameSync,
+  unlinkSync,
   writeFileSync
 } from "node:fs";
 import { createHash, randomUUID } from "node:crypto";
@@ -125,7 +128,17 @@ function durableWrite(path: string, record: InvocationRecord, exclusive = false)
   } finally {
     closeSync(fd);
   }
-  renameSync(temporary, path);
+  if (exclusive) {
+    try {
+      // link(2) is the commit point: unlike rename, it cannot replace a record
+      // won concurrently by another process.
+      linkSync(temporary, path);
+    } finally {
+      unlinkSync(temporary);
+    }
+  } else {
+    renameSync(temporary, path);
+  }
   const directoryFd = openSync(dirname(path), "r");
   try {
     fsyncSync(directoryFd);
@@ -141,6 +154,16 @@ export function createDurableInvocationJournal(options: Readonly<{
   if (!options.directory) throw new TypeError("Invocation journal directory is required.");
   const now = options.now ?? (() => new Date());
   const pathFor = (identity: InvocationIdentity): string => join(options.directory, `${key(identity)}.json`);
+
+  const priorLogicalAttempts = (identity: InvocationIdentity): InvocationRecord[] => {
+    if (!existsSync(options.directory)) return [];
+    return readdirSync(options.directory)
+      .filter((name) => /^[0-9a-f]{64}\.json$/.test(name))
+      .map((name) => JSON.parse(readFileSync(join(options.directory, name), "utf8")) as InvocationRecord)
+      .filter((record) => record.version === DURABLE_INVOCATION_JOURNAL_VERSION &&
+        record.identity.taskId === identity.taskId && record.identity.arm === identity.arm &&
+        record.identity.stage === identity.stage && record.identity.runId !== identity.runId);
+  };
 
   const read = (identity: InvocationIdentity): InvocationRecord | null => {
     const path = pathFor(identity);
@@ -162,11 +185,20 @@ export function createDurableInvocationJournal(options: Readonly<{
 
   const prepare: InvocationJournal["prepare"] = (identity, prepareOptions = {}) => {
     const existing = read(identity);
-    if (existing !== null) return existing;
+    if (existing !== null) {
+      throw new Error(`Invocation is already ${existing.state}; replay is forbidden.`);
+    }
+    const priorAttempts = priorLogicalAttempts(identity);
+    if (priorAttempts.length > 0 && (!prepareOptions.supersedesRunId || !prepareOptions.explicitRetryDecisionId)) {
+      throw new Error("A later attempt requires an explicit decision, the prior runId, and a new runId.");
+    }
     if (prepareOptions.supersedesRunId !== undefined && prepareOptions.supersedesRunId !== null) {
       assertPart("supersedesRunId", prepareOptions.supersedesRunId);
       if (prepareOptions.supersedesRunId === identity.runId || !prepareOptions.explicitRetryDecisionId) {
         throw new Error("A retry requires an explicit decision and a new runId.");
+      }
+      if (!priorAttempts.some((record) => record.identity.runId === prepareOptions.supersedesRunId)) {
+        throw new Error("supersedesRunId must identify a persisted prior attempt for the same task, arm, and stage.");
       }
     }
     const preparedAt = now().toISOString();
@@ -208,7 +240,9 @@ export function createDurableInvocationJournal(options: Readonly<{
     },
     fail(identity, error, failOptions = {}) {
       return replace(identity, (record) => {
-        if (record.state !== "started") throw new Error(`Cannot fail invocation from ${record.state}.`);
+        if (record.state !== "prepared" && record.state !== "started") {
+          throw new Error(`Cannot fail invocation from ${record.state}.`);
+        }
         const terminalAt = now().toISOString();
         return { ...record, state: "failed", exitedAt: failOptions.exitedAt ?? terminalAt,
           terminalAt, sessionEvidence: failOptions.sessionEvidence ?? record.sessionEvidence,

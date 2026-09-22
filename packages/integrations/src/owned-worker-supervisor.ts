@@ -11,6 +11,8 @@ export type OwnedWorkerTimeline = Readonly<{
 export type OwnedWorkerResult = Readonly<{
   exitCode: number | null;
   signal: NodeJS.Signals | null;
+  stdout: string;
+  stderr: string;
   timeline: OwnedWorkerTimeline;
 }>;
 
@@ -34,6 +36,7 @@ export function createOwnedWorkerSupervisor(dependencies: Readonly<{
   const killGroup = dependencies.killGroup ?? ((pid, signal) => process.kill(-pid, signal));
   let shutdown = false;
   let active: ChildProcess | null = null;
+  let abortActive: (() => void) | null = null;
 
   return Object.freeze({
     async run(command, args, options) {
@@ -57,10 +60,17 @@ export function createOwnedWorkerSupervisor(dependencies: Readonly<{
         throw new Error("Owned child did not expose a process id.");
       }
       const ownedPid = child.pid;
+      let stdout = "";
+      let stderr = "";
+      child.stdout?.setEncoding("utf8");
+      child.stderr?.setEncoding("utf8");
+      child.stdout?.on("data", (chunk: string | Buffer) => { stdout += String(chunk); });
+      child.stderr?.on("data", (chunk: string | Buffer) => { stderr += String(chunk); });
 
       return await new Promise<OwnedWorkerResult>((resolvePromise, rejectPromise) => {
         let killTimer: NodeJS.Timeout | null = null;
-        const deadlineTimer = setTimeout(() => {
+        const requestAbort = (): void => {
+          if (abortRequestedAt !== null) return;
           abortRequestedAt = now().toISOString();
           try { killGroup(ownedPid, "SIGTERM"); } catch { /* child may already be exiting */ }
           killTimer = setTimeout(() => {
@@ -68,29 +78,32 @@ export function createOwnedWorkerSupervisor(dependencies: Readonly<{
               try { killGroup(ownedPid, "SIGKILL"); } catch { /* already exited */ }
             }
           }, options.graceMs);
-        }, options.timeoutMs);
+        };
+        abortActive = requestAbort;
+        const deadlineTimer = setTimeout(requestAbort, options.timeoutMs);
 
         const finish = (exitCode: number | null, signal: NodeJS.Signals | null): void => {
           clearTimeout(deadlineTimer);
           if (killTimer !== null) clearTimeout(killTimer);
           exitedAt = now().toISOString();
           active = null;
-          resolvePromise(Object.freeze({ exitCode, signal, timeline: Object.freeze({ deadlineAt, abortRequestedAt, exitedAt }) }));
+          abortActive = null;
+          resolvePromise(Object.freeze({ exitCode, signal, stdout, stderr,
+            timeline: Object.freeze({ deadlineAt, abortRequestedAt, exitedAt }) }));
         };
         child.once("exit", finish);
         child.once("error", (error) => {
           clearTimeout(deadlineTimer);
           if (killTimer !== null) clearTimeout(killTimer);
           active = null;
+          abortActive = null;
           rejectPromise(error);
         });
       });
     },
     shutdown() {
       shutdown = true;
-      if (active?.pid != null) {
-        try { killGroup(active.pid, "SIGTERM"); } catch { /* already exited */ }
-      }
+      abortActive?.();
     },
     isShutdown() { return shutdown; }
   });

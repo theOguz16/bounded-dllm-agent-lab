@@ -623,7 +623,9 @@ export async function compareCodexCommand(
   const model = await resolveCodexModel(dependencies.model);
   const sourceCommitSha = gitHead(repositoryRoot);
   const sourceBefore = createCanonicalRepositoryContentSnapshot(repositoryRoot);
-  const adapter = dependencies.adapter ?? new CodexAgentAdapter();
+  const adapter = dependencies.adapter ?? new CodexAgentAdapter({
+    invocationJournalDirectory: path.join(repositoryRoot, ".bounded", "invocations")
+  });
 
   let discovery: CodexScopeDiscoveryResult | null = null;
   let discoveryFailure: CodexScopeDiscoveryError | null = null;

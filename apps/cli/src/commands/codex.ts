@@ -450,7 +450,9 @@ export async function codexCommand(
   const recovery = createCodexDurableRecoveryBridge({ repositoryRoot, taskId });
 
   const recordedRuns: RecordedAgentRun[] = [];
-  const adapter = recordingAdapter(dependencies.adapter ?? new CodexAgentAdapter(), recordedRuns);
+  const adapter = recordingAdapter(dependencies.adapter ?? new CodexAgentAdapter({
+    invocationJournalDirectory: path.join(repositoryRoot, ".bounded", "invocations")
+  }), recordedRuns);
   const bridge = createCodexBoundedProvider({
     repositoryPath: repositoryRoot,
     sourceSnapshotHash,

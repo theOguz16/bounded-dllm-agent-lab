@@ -30,6 +30,10 @@ const childStages = [
     script: "scripts/smoke/agent-process-control-smoke.cjs"
   },
   {
+    name: "durable invocation and owned worker smoke",
+    script: "scripts/smoke/durable-invocation-journal-smoke.cjs"
+  },
+  {
     name: "agent telemetry smoke",
     script: "scripts/smoke/agent-telemetry-smoke.cjs"
   },

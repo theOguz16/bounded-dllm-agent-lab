@@ -4,6 +4,7 @@ import {
   type ThreadOptions,
   type TurnOptions
 } from "@openai/codex-sdk";
+import { createHash } from "node:crypto";
 
 import type {
   AgentAdapter,
@@ -34,6 +35,11 @@ import {
   type AgentProcessFailureCode
 } from "./agent-process-control.js";
 import {
+  createDurableInvocationJournal,
+  type InvocationIdentity,
+  type InvocationJournal
+} from "./durable-invocation-journal.js";
+import {
   parseCodexJsonl,
   type CodexEventParserResult,
   type CodexNormalizedCommandEvent
@@ -58,6 +64,8 @@ export type CodexAgentAdapterOptions = Readonly<{
   clientFactory?: () => CodexSdkClientLike;
   environment?: AgentEnvironmentSource;
   now?: () => number;
+  invocationJournal?: InvocationJournal;
+  invocationJournalDirectory?: string;
 }>;
 
 type CommandTiming = {
@@ -262,6 +270,7 @@ export class CodexAgentAdapter implements AgentAdapter {
   private readonly clientFactory: () => CodexSdkClientLike;
   private readonly now: () => number;
   private readonly redactor: AgentOutputRedactor;
+  private readonly invocationJournal: InvocationJournal | null;
 
   constructor(options: CodexAgentAdapterOptions = {}) {
     const environmentSource = options.environment ?? process.env;
@@ -269,10 +278,24 @@ export class CodexAgentAdapter implements AgentAdapter {
     this.redactor = createAgentOutputRedactor({ environment: environmentSource });
     this.clientFactory = options.clientFactory ?? (() => new Codex({ env: { ...environment } }));
     this.now = options.now ?? Date.now;
+    this.invocationJournal = options.invocationJournal ??
+      (options.invocationJournalDirectory
+        ? createDurableInvocationJournal({
+            directory: options.invocationJournalDirectory,
+            now: () => new Date(this.now())
+          })
+        : null);
   }
 
   async run(request: AgentRunRequest): Promise<AgentRunResult> {
     const startedAtMs = this.now();
+    const invocationIdentity: InvocationIdentity = Object.freeze({
+      runId: request.runId,
+      taskId: request.invocation?.taskId ?? createHash("sha256").update(request.task).digest("hex"),
+      arm: request.invocation?.arm ?? request.mode,
+      stage: request.invocation?.stage ?? request.mode,
+      invocationId: request.invocation?.invocationId ?? request.runId
+    });
 
     if (request.agentId !== CODEX_AGENT_ID) {
       return emptyResult(request, "rejected", 0, [
@@ -348,6 +371,25 @@ export class CodexAgentAdapter implements AgentAdapter {
       throw error;
     }
 
+    if (this.invocationJournal !== null) {
+      try {
+        this.invocationJournal.prepare(invocationIdentity, {
+          deadlineAt: new Date(startedAtMs + request.timeoutMs).toISOString(),
+          explicitRetryDecisionId: request.invocation?.explicitRetryDecisionId ?? null,
+          supersedesRunId: request.invocation?.supersedesRunId ?? null
+        });
+      } catch (error) {
+        processControl.close();
+        return emptyResult(request, "rejected", Math.max(0, this.now() - startedAtMs), [
+          diagnostic(
+            "codex_invocation_reservation_failed",
+            "error",
+            this.redactor.redactText(error instanceof Error ? error.message : "Invocation reservation failed.")
+          )
+        ]);
+      }
+    }
+
     const threadOptions: ThreadOptions = {
       workingDirectory: request.workingDirectory,
       model: request.model,
@@ -373,6 +415,7 @@ export class CodexAgentAdapter implements AgentAdapter {
     try {
       const client = this.clientFactory();
       const thread = client.startThread(threadOptions);
+      this.invocationJournal?.start(invocationIdentity);
       const streamed = await thread.runStreamed(request.task, turnOptions);
       for await (const event of streamed.events) {
         processControl.observeEvent();
@@ -470,7 +513,7 @@ export class CodexAgentAdapter implements AgentAdapter {
       this.redactor
     );
 
-    return {
+    const result: AgentRunResult = {
       status: mapRunStatus(parsed, finalTermination),
       failureCode: processFailure?.code ?? null,
       agentId: CODEX_AGENT_ID,
@@ -489,5 +532,32 @@ export class CodexAgentAdapter implements AgentAdapter {
       fileChanges: mapFileChanges(parsed),
       diagnostics
     };
+
+    if (this.invocationJournal !== null) {
+      const exitedAt = new Date(this.now()).toISOString();
+      if (result.status === "completed") {
+        this.invocationJournal.complete(invocationIdentity, { exitedAt });
+      } else if (result.status === "timed_out" || result.status === "aborted") {
+        this.invocationJournal.markOutcomeUnknown(invocationIdentity, {
+          abortRequestedAt: exitedAt,
+          // Abort acknowledgement is not worker-exit evidence. The owned
+          // worker supervisor records exitedAt only from the process event.
+          exitedAt: null,
+          error: {
+            code: result.failureCode ?? `codex_${result.status}`,
+            message: diagnostics.map((entry) => entry.message).join("; ") || `Codex invocation ${result.status}.`,
+            retryable: false
+          }
+        });
+      } else {
+        this.invocationJournal.fail(invocationIdentity, {
+          code: result.failureCode ?? diagnostics.find((entry) => entry.severity === "error")?.code ?? "codex_invocation_failed",
+          message: diagnostics.map((entry) => entry.message).join("; ") || "Codex invocation failed.",
+          retryable: false
+        }, { exitedAt });
+      }
+    }
+
+    return result;
   }
 }

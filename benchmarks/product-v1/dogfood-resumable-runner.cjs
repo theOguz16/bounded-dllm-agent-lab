@@ -6,6 +6,7 @@ const crypto = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
 const { spawnSync } = require("node:child_process");
+const { pathToFileURL } = require("node:url");
 const { classifyProviderFailure } = require("./dogfood-provider-budget.cjs");
 
 const repoRoot = path.resolve(__dirname, "../..");
@@ -64,6 +65,20 @@ function progress(message) {
   process.stderr.write(`[DOGFOOD] ${message}\n`);
 }
 
+function redactedErrorDetail(value) {
+  let output = String(value || "").slice(0, 16_384)
+    .replace(/-----BEGIN [^-\r\n]*PRIVATE KEY-----[\s\S]*?-----END [^-\r\n]*PRIVATE KEY-----/g, "[REDACTED]")
+    .replace(/\b(?:sk-[A-Za-z0-9_-]{16,}|github_pat_[A-Za-z0-9_]{16,}|gh[pousr]_[A-Za-z0-9]{16,}|xox[baprs]-[A-Za-z0-9-]{16,})\b/g, "[REDACTED]")
+    .replace(/(\bAuthorization\s*[:=]\s*)[^\r\n]+/gi, "$1[REDACTED]")
+    .replace(/(\bBearer\s+)[A-Za-z0-9._~+/=-]{8,}/gi, "$1[REDACTED]");
+  for (const [name, secret] of Object.entries(process.env)) {
+    if (!/(?:key|token|secret|password|credential|authorization)/i.test(name) ||
+        typeof secret !== "string" || secret.length < 4) continue;
+    output = output.split(secret).join("[REDACTED]");
+  }
+  return output;
+}
+
 function run(command, args, options = {}) {
   const result = spawnSync(command, args, {
     cwd: options.cwd || repoRoot,
@@ -80,6 +95,36 @@ function run(command, args, options = {}) {
     stdout: typeof result.stdout === "string" ? result.stdout : "",
     stderr: typeof result.stderr === "string" ? result.stderr : ""
   };
+}
+
+async function runOwnedWorker(command, args, options = {}) {
+  const moduleUrl = pathToFileURL(path.join(
+    repoRoot, "dist/packages/integrations/src/owned-worker-supervisor.js"
+  )).href;
+  const { createOwnedWorkerSupervisor } = await import(moduleUrl);
+  const supervisor = createOwnedWorkerSupervisor();
+  try {
+    const result = await supervisor.run(command, args, {
+      timeoutMs: options.timeout || CHILD_TIMEOUT_MS,
+      graceMs: options.graceMs || 5_000,
+      spawnOptions: {
+        cwd: options.cwd || repoRoot,
+        env: options.env || process.env,
+        stdio: ["ignore", "pipe", "pipe"],
+        windowsHide: true
+      }
+    });
+    return {
+      status: result.exitCode,
+      signal: result.signal,
+      error: null,
+      stdout: result.stdout,
+      stderr: result.stderr,
+      timeline: result.timeline
+    };
+  } finally {
+    supervisor.shutdown();
+  }
 }
 
 function requireSuccess(result, label) {
@@ -313,7 +358,7 @@ function finalReport({ suite, tasks, model, accountAlias, startedAt, results }) 
   };
 }
 
-function main() {
+async function main() {
   const args = parseArgs(process.argv.slice(2));
   const { suite, tasks } = loadSuiteTasks();
 
@@ -409,7 +454,7 @@ function main() {
     }));
 
     progress(`START ${index + 1}/${tasks.length} ${task.taskId}`);
-    const child = run(process.execPath, [
+    const child = await runOwnedWorker(process.execPath, [
       canonicalRunner,
       "--live",
       `--model=${args.model}`,
@@ -440,9 +485,11 @@ function main() {
             : "dogfood_agent_execution_failure"),
           exitCode: child.status,
           signal: child.signal,
-          processError: child.error,
+          processError: redactedErrorDetail(child.error),
+          errorDetails: redactedErrorDetail(child.stderr || child.stdout || child.error),
           stdoutHash: sha256(child.stdout),
-          stderrHash: sha256(child.stderr)
+          stderrHash: sha256(child.stderr),
+          workerTimeline: child.timeline
         },
         providerFailureClass: classifyProviderFailure({
           code: reportedFailure?.code,
@@ -455,7 +502,7 @@ function main() {
     }
 
     const entry = validateChildReport(childReport, task, suite, args.model, accountAlias);
-    results.push(entry);
+    results.push({ ...entry, workerTimeline: child.timeline });
     progress(`DONE ${index + 1}/${tasks.length} ${task.taskId}`);
 
     atomicWriteJson(checkpointFile, createCheckpoint({
@@ -479,10 +526,8 @@ function main() {
 module.exports = { createCheckpoint, validateResumeCheckpoint, loadSuiteTasks };
 
 if (require.main === module) {
-  try {
-    main();
-  } catch (error) {
+  main().catch((error) => {
     console.error(error instanceof Error ? error.message : String(error));
     process.exitCode = 1;
-  }
+  });
 }
