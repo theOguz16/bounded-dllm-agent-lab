@@ -196,6 +196,36 @@ export function prefilterCodexDiscoveryFacts(
   })).filter((entry) => entry.score > 0)
     .sort((a, b) => b.score - a.score || a.file.path.localeCompare(b.file.path, "en"));
 
+  // Exact repository paths supplied by the task are stronger evidence than
+  // lexical matches on generic words such as "test" or "index". Keep their
+  // direct imports, and admit reverse importers only when their own metadata
+  // matches the task. An oversized relevant neighborhood still fails closed.
+  const mentioned = eligible.filter((file) => task.includes(file.path));
+  if (mentioned.length > 0) {
+    const roots = new Set(mentioned.map((file) => file.path));
+    const selected = new Set(roots);
+    const byPath = new Map(eligible.map((file) => [file.path, file]));
+    const scoreByPath = new Map(scored.map((entry) => [entry.file.path, entry.score]));
+    if (selected.size > MAX_DISCOVERY_FILES) {
+      throw new CodexScopeDiscoveryError(
+        "Task names too many repository files for bounded discovery.",
+        "codex_scope_discovery_candidates_ambiguous"
+      );
+    }
+    for (const edge of dependencyEdges) {
+      if (roots.has(edge.from) && byPath.has(edge.to)) selected.add(edge.to);
+      if (roots.has(edge.to) && byPath.has(edge.from) &&
+          (scoreByPath.get(edge.from) ?? 0) >= 4) selected.add(edge.from);
+    }
+    if (selected.size > MAX_DISCOVERY_FILES) {
+      throw new CodexScopeDiscoveryError(
+        "Task-grounded dependency neighborhood exceeds the bounded inventory.",
+        "codex_scope_discovery_candidates_ambiguous"
+      );
+    }
+    return eligible.filter((file) => selected.has(file.path));
+  }
+
   if (scored.length === 0 || scored[0]!.score < 4) {
     throw new CodexScopeDiscoveryError(
       "No reliable metadata candidate was found; discovery will not send the whole repository.",

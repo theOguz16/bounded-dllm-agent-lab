@@ -350,6 +350,39 @@ async function main() {
       "packages/workspace-core/src/index.ts", "tests/smoke/contracts.ts"]) {
       assert.equal(requestCandidates.includes(required), true, required);
     }
+    const requestTask = JSON.parse(await fs.readFile(path.join(
+      repoRoot, "pilots/controlled-real-coding-v2/worker-request-id-correlation/task.json"
+    ), "utf8")).taskPrompt;
+    const unrelatedImporters = Array.from({ length: 70 }, (_, index) =>
+      fact(`packages/noise/src/dependent-${index}.ts`));
+    const boundedRequestCandidates = discoveryModule.prefilterCodexDiscoveryFacts(
+      requestTask,
+      [...requestFacts, ...unrelatedImporters],
+      [...requestEdges, ...unrelatedImporters.map((entry) => ({
+        from: entry.path, to: "packages/worker-contract/src/index.ts",
+        kind: "import", specifier: "worker-contract"
+      }))]
+    ).map((entry) => entry.path);
+    for (const required of ["packages/worker-contract/src/index.ts", "packages/providers/src/index.ts",
+      "packages/workspace-core/src/index.ts", "tests/smoke/contracts.ts"]) {
+      assert.equal(boundedRequestCandidates.includes(required), true, required);
+    }
+    assert.equal(boundedRequestCandidates.length <= 64, true);
+    assert.equal(boundedRequestCandidates.length < requestFacts.length + unrelatedImporters.length,
+      true, "discovery must not fall back to the full inventory");
+    assert.equal(boundedRequestCandidates.some((entry) => entry.startsWith("packages/noise/")), false);
+    const relevantImporters = unrelatedImporters.map((entry, index) =>
+      fact(entry.path, [index < 35 ? "resolveConflict" : "requestId"]));
+    assert.throws(
+      () => discoveryModule.prefilterCodexDiscoveryFacts(requestTask,
+        [...requestFacts, ...relevantImporters],
+        [...requestEdges, ...relevantImporters.map((entry) => ({
+          from: entry.path, to: "packages/worker-contract/src/index.ts",
+          kind: "import", specifier: "worker-contract"
+        }))]),
+      (error) => error.failureCode === "codex_scope_discovery_candidates_ambiguous",
+      "a genuinely relevant reverse neighborhood must still fail closed"
+    );
     await assert.rejects(
       async () => contract.parseScopeDiscoveryProposal({ ...discoveryProposal(), unexpected: true }),
       /exact contract fields/
